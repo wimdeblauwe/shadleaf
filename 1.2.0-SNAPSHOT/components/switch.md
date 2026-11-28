@@ -67,3 +67,28 @@ Attributes of `<sl:switch>`: A switch: a checkbox with `role="switch"`, announce
 | `size` | `sm`, `default` | `default` | Size of the switch. |
 
 Every prop can also be set from an expression: `th:size="${...}"`. Any other attribute passes through to the rendered element, and `class` is appended.
+
+## Styling hooks
+
+The classes and attributes your own CSS can select to restyle the component, as explained in
+[your own CSS rules](https://shadleaf.dev/1.2.0-SNAPSHOT/guides/adjustability.md#5-your-own-css-rules).
+
+Styling hooks of `<sl:switch>`.
+
+**Parts**
+
+| Class | Element |
+| --- | --- |
+| `.switch` | `<input>` |
+
+**Props**
+
+| Prop | Selector | Values |
+| --- | --- | --- |
+| `size` | `.switch[data-size="…"]`, `.switch:not([data-size])` | `sm`; `default` (default) |
+
+**States**
+
+| Selector | Values |
+| --- | --- |
+| `.switch[aria-invalid="…"]` | `true` |

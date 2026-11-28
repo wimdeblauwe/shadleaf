@@ -1495,6 +1495,303 @@ Attributes of `<sl:sidebar-menu-sub-button>`: A link (or button) in a `sl:sideba
 
 Every prop can also be set from an expression: `th:as="${...}"`. Any other attribute passes through to the rendered element, and `class` is appended.
 
+## Styling hooks
+
+The classes and attributes your own CSS can select to restyle the component, as explained in
+[your own CSS rules](https://shadleaf.dev/1.2.0-SNAPSHOT/guides/adjustability.md#5-your-own-css-rules).
+
+### sl:sidebar-provider
+
+Styling hooks of `<sl:sidebar-provider>`.
+
+**Parts**
+
+| Class | Element |
+| --- | --- |
+| `.sidebar-provider` | `<div>` |
+
+**Props**
+
+| Prop | Selector | Values |
+| --- | --- | --- |
+| `state` | `.sidebar-provider[data-state="…"]`, `.sidebar-provider:not([data-state])` | `expanded`, `collapsed`; `default` (default) |
+
+### sl:sidebar
+
+Styling hooks of `<sl:sidebar>`.
+
+**Parts**
+
+| Class | Element |
+| --- | --- |
+| `.sidebar` | `<nav>` |
+
+**Props**
+
+| Prop | Selector | Values |
+| --- | --- | --- |
+| `collapsible` | `.sidebar[data-collapsible="…"]`, `.sidebar:not([data-collapsible])` | `icon`, `none`; `offcanvas` (default) |
+| `placement` | `.sidebar[data-placement="…"]`, `.sidebar:not([data-placement])` | `header`; `sidebar` (default) |
+| `side` | `.sidebar[data-side="…"]`, `.sidebar:not([data-side])` | `right`; `left` (default) |
+| `variant` | `.sidebar[data-variant="…"]`, `.sidebar:not([data-variant])` | `floating`, `inset`; `sidebar` (default) |
+
+### sl:sidebar-trigger
+
+Styling hooks of `<sl:sidebar-trigger>`.
+
+**Parts**
+
+| Class | Element |
+| --- | --- |
+| `.sidebar-trigger` | `<button>` |
+| `.sidebar-trigger-icon` | `<svg>` |
+
+### sl:sidebar-inset
+
+Styling hooks of `<sl:sidebar-inset>`.
+
+**Parts**
+
+| Class | Element |
+| --- | --- |
+| `.sidebar-inset` | `<main>` |
+
+### sl:sidebar-header
+
+Styling hooks of `<sl:sidebar-header>`.
+
+**Parts**
+
+| Class | Element |
+| --- | --- |
+| `.sidebar-header` | `<div>` |
+
+**Props**
+
+| Prop | Selector | Values |
+| --- | --- | --- |
+| `panel-only` | `.sidebar-header[data-panel-only="…"]`, `.sidebar-header:not([data-panel-only])` | `true`; `false` (default) |
+
+### sl:sidebar-content
+
+Styling hooks of `<sl:sidebar-content>`.
+
+**Parts**
+
+| Class | Element |
+| --- | --- |
+| `.sidebar-content` | `<div>` |
+
+### sl:sidebar-footer
+
+Styling hooks of `<sl:sidebar-footer>`.
+
+**Parts**
+
+| Class | Element |
+| --- | --- |
+| `.sidebar-footer` | `<div>` |
+
+**Props**
+
+| Prop | Selector | Values |
+| --- | --- | --- |
+| `panel-only` | `.sidebar-footer[data-panel-only="…"]`, `.sidebar-footer:not([data-panel-only])` | `true`; `false` (default) |
+
+### sl:sidebar-separator
+
+Styling hooks of `<sl:sidebar-separator>`.
+
+**Parts**
+
+| Class | Element |
+| --- | --- |
+| `.sidebar-separator` | `<div>` |
+
+### sl:sidebar-group
+
+Styling hooks of `<sl:sidebar-group>`.
+
+**Parts**
+
+| Class | Element |
+| --- | --- |
+| `.sidebar-group` | `<div>` |
+| `.sidebar-group-collapsible` | `<details>` |
+
+**Props**
+
+| Prop | Selector | Values |
+| --- | --- | --- |
+| `icon-hidden` | `.sidebar-group[data-icon-hidden="…"]`, `.sidebar-group:not([data-icon-hidden])` | `true`; `false` (default) |
+| `panel-only` | `.sidebar-group[data-panel-only="…"]`, `.sidebar-group:not([data-panel-only])` | `true`; `false` (default) |
+
+### sl:sidebar-group-label
+
+Styling hooks of `<sl:sidebar-group-label>`.
+
+**Parts**
+
+| Class | Element |
+| --- | --- |
+| `.sidebar-group-label` | `<div>`, `<summary>` |
+| `.sidebar-group-label-chevron` | `<svg>` |
+
+### sl:sidebar-group-action
+
+Styling hooks of `<sl:sidebar-group-action>`.
+
+**Parts**
+
+| Class | Element |
+| --- | --- |
+| `.sidebar-group-action` | `<a>`, `<button>` |
+
+### sl:sidebar-group-content
+
+Styling hooks of `<sl:sidebar-group-content>`.
+
+**Parts**
+
+| Class | Element |
+| --- | --- |
+| `.sidebar-group-content` | `<div>` |
+
+### sl:sidebar-menu
+
+Styling hooks of `<sl:sidebar-menu>`.
+
+**Parts**
+
+| Class | Element |
+| --- | --- |
+| `.sidebar-menu` | `<ul>` |
+| `.sidebar-menu-collapsible` | `<details>` |
+| `.sidebar-menu-tooltip` | `<span>` |
+
+### sl:sidebar-menu-item
+
+Styling hooks of `<sl:sidebar-menu-item>`.
+
+**Parts**
+
+| Class | Element |
+| --- | --- |
+| `.sidebar-menu-item` | `<li>` |
+
+**Props**
+
+| Prop | Selector | Values |
+| --- | --- | --- |
+| `panel-only` | `.sidebar-menu-item[data-panel-only="…"]`, `.sidebar-menu-item:not([data-panel-only])` | `true`; `false` (default) |
+
+### sl:sidebar-menu-button
+
+Styling hooks of `<sl:sidebar-menu-button>`.
+
+**Parts**
+
+| Class | Element |
+| --- | --- |
+| `.sidebar-menu-button` | `<a>`, `<button>`, `<summary>` |
+| `.sidebar-menu-button-chevron` | `<svg>` |
+| `.sidebar-menu-button-label` | `<span>` |
+
+**Props**
+
+| Prop | Selector | Values |
+| --- | --- | --- |
+| `size` | `.sidebar-menu-button[data-size="…"]`, `.sidebar-menu-button:not([data-size])` | `sm`, `lg`; `default` (default) |
+| `variant` | `.sidebar-menu-button[data-variant="…"]`, `.sidebar-menu-button:not([data-variant])` | `outline`; `default` (default) |
+
+**States**
+
+| Selector | Values |
+| --- | --- |
+| `.sidebar-menu-button[aria-current="…"]` | `page`, `true` |
+| `.sidebar-menu-button[aria-disabled="…"]` | `true` |
+| `.sidebar-menu-button[aria-expanded="…"]` | `true` |
+| `.sidebar-menu-button[aria-haspopup="…"]` | `menu` |
+
+### sl:sidebar-menu-action
+
+Styling hooks of `<sl:sidebar-menu-action>`.
+
+**Parts**
+
+| Class | Element |
+| --- | --- |
+| `.sidebar-menu-action` | `<a>`, `<button>`, `<summary>` |
+
+**Props**
+
+| Prop | Selector | Values |
+| --- | --- | --- |
+| `show-on-hover` | `.sidebar-menu-action[data-show-on-hover="…"]`, `.sidebar-menu-action:not([data-show-on-hover])` | `true`; `false` (default) |
+
+**States**
+
+| Selector | Values |
+| --- | --- |
+| `.sidebar-menu-action[aria-expanded="…"]` | `true` |
+| `.sidebar-menu-action[aria-haspopup="…"]` | `menu` |
+
+### sl:sidebar-menu-badge
+
+Styling hooks of `<sl:sidebar-menu-badge>`.
+
+**Parts**
+
+| Class | Element |
+| --- | --- |
+| `.sidebar-menu-badge` | `<div>` |
+
+### sl:sidebar-menu-sub
+
+Styling hooks of `<sl:sidebar-menu-sub>`.
+
+**Parts**
+
+| Class | Element |
+| --- | --- |
+| `.sidebar-menu-sub` | `<ul>` |
+| `.sidebar-menu-sub-collapsible` | `<details>` |
+| `.sidebar-menu-sub-toggle-icon` | `<svg>` |
+
+### sl:sidebar-menu-sub-item
+
+Styling hooks of `<sl:sidebar-menu-sub-item>`.
+
+**Parts**
+
+| Class | Element |
+| --- | --- |
+| `.sidebar-menu-sub-item` | `<li>` |
+
+### sl:sidebar-menu-sub-button
+
+Styling hooks of `<sl:sidebar-menu-sub-button>`.
+
+**Parts**
+
+| Class | Element |
+| --- | --- |
+| `.sidebar-menu-sub-button` | `<a>`, `<button>` |
+| `.sidebar-menu-sub-button-label` | `<span>` |
+
+**Props**
+
+| Prop | Selector | Values |
+| --- | --- | --- |
+| `size` | `.sidebar-menu-sub-button[data-size="…"]`, `.sidebar-menu-sub-button:not([data-size])` | `sm`; `md` (default) |
+
+**States**
+
+| Selector | Values |
+| --- | --- |
+| `.sidebar-menu-sub-button[aria-current="…"]` | `page` |
+| `.sidebar-menu-sub-button[aria-disabled="…"]` | `true` |
+
 ## JavaScript
 
 A small Alpine component, `slSidebar`, does the work: `<sl:sidebar-provider>` renders as

@@ -62,3 +62,22 @@ Attributes of `<sl:spinner>`: A spinning icon that says something is loading: a 
 | `size` | *number* | — | Width and height in pixels. Without it the spinner is 16 pixels, or sized by the surrounding component (as an icon in `sl:empty-media`). |
 
 Every prop can also be set from an expression: `th:size="${...}"`. Any other attribute passes through to the rendered element, and `class` is appended.
+
+## Styling hooks
+
+The classes and attributes your own CSS can select to restyle the component, as explained in
+[your own CSS rules](https://shadleaf.dev/1.2.0-SNAPSHOT/guides/adjustability.md#5-your-own-css-rules).
+
+Styling hooks of `<sl:spinner>`.
+
+**Parts**
+
+| Class | Element |
+| --- | --- |
+| `.spinner` | `<svg>` |
+
+**States**
+
+| Selector | Values |
+| --- | --- |
+| `.spinner[data-icon-size="…"]` | `24`, `32` |

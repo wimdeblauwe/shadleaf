@@ -157,3 +157,96 @@ Attributes of `<sl:card-footer>`: The bottom of a card, for actions or a summary
 | `border` | *boolean* | — | A dividing line above the footer, with matching spacing. |
 
 Every prop can also be set from an expression: `th:border="${...}"`. Any other attribute passes through to the rendered element, and `class` is appended.
+
+## Styling hooks
+
+The classes and attributes your own CSS can select to restyle the component, as explained in
+[your own CSS rules](https://shadleaf.dev/1.2.0-SNAPSHOT/guides/adjustability.md#5-your-own-css-rules).
+
+### sl:card
+
+Styling hooks of `<sl:card>`.
+
+**Parts**
+
+| Class | Element |
+| --- | --- |
+| `.card` | `<div>` |
+
+**Props**
+
+| Prop | Selector | Values |
+| --- | --- | --- |
+| `size` | `.card[data-size="…"]`, `.card:not([data-size])` | `sm`; `default` (default) |
+
+### sl:card-header
+
+Styling hooks of `<sl:card-header>`.
+
+**Parts**
+
+| Class | Element |
+| --- | --- |
+| `.card-header` | `<div>` |
+
+**Props**
+
+| Prop | Selector | Values |
+| --- | --- | --- |
+| `border` | `.card-header[data-border="…"]`, `.card-header:not([data-border])` | `bottom`; `false` (default) |
+
+### sl:card-title
+
+Styling hooks of `<sl:card-title>`.
+
+**Parts**
+
+| Class | Element |
+| --- | --- |
+| `.card-title` | `<div>` |
+
+### sl:card-description
+
+Styling hooks of `<sl:card-description>`.
+
+**Parts**
+
+| Class | Element |
+| --- | --- |
+| `.card-description` | `<div>` |
+
+### sl:card-action
+
+Styling hooks of `<sl:card-action>`.
+
+**Parts**
+
+| Class | Element |
+| --- | --- |
+| `.card-action` | `<div>` |
+
+### sl:card-content
+
+Styling hooks of `<sl:card-content>`.
+
+**Parts**
+
+| Class | Element |
+| --- | --- |
+| `.card-content` | `<div>` |
+
+### sl:card-footer
+
+Styling hooks of `<sl:card-footer>`.
+
+**Parts**
+
+| Class | Element |
+| --- | --- |
+| `.card-footer` | `<div>` |
+
+**Props**
+
+| Prop | Selector | Values |
+| --- | --- | --- |
+| `border` | `.card-footer[data-border="…"]`, `.card-footer:not([data-border])` | `top`; `false` (default) |

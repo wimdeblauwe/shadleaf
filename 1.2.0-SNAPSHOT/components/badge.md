@@ -102,3 +102,30 @@ Attributes of `<sl:badge>`: A small label for a status, a count or a category; w
 | `as` | `span`, `a` | `span` | Element to render: a `span`, or an anchor (`a`) for a badge that links somewhere. Only a linked badge reacts to hover. |
 
 Every prop can also be set from an expression: `th:variant="${...}"`. Any other attribute passes through to the rendered element, and `class` is appended.
+
+## Styling hooks
+
+The classes and attributes your own CSS can select to restyle the component, as explained in
+[your own CSS rules](https://shadleaf.dev/1.2.0-SNAPSHOT/guides/adjustability.md#5-your-own-css-rules).
+
+Styling hooks of `<sl:badge>`.
+
+**Parts**
+
+| Class | Element |
+| --- | --- |
+| `.badge` | `<a>`, `<span>` |
+| `.badge-icon` | `<span>` |
+
+**Props**
+
+| Prop | Selector | Values |
+| --- | --- | --- |
+| `variant` | `.badge[data-variant="…"]`, `.badge:not([data-variant])` | `secondary`, `destructive`, `outline`, `ghost`, `link`; `default` (default) |
+
+**States**
+
+| Selector | Values |
+| --- | --- |
+| `.badge[aria-invalid="…"]` | `true` |
+| `.badge-icon[data-icon="…"]` | `inline-end`, `inline-start` |

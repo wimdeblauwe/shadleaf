@@ -206,6 +206,66 @@ Attributes of `<sl:popover-description>`: Supporting text below a `sl:popover-ti
 
 `sl:popover-description` declares no props; every attribute passes through.
 
+## Styling hooks
+
+The classes and attributes your own CSS can select to restyle the component, as explained in
+[your own CSS rules](https://shadleaf.dev/1.2.0-SNAPSHOT/guides/adjustability.md#5-your-own-css-rules).
+
+### sl:popover
+
+`sl:popover` has no styling hooks of its own: style the components it renders or holds.
+
+### sl:popover-trigger
+
+`sl:popover-trigger` has no styling hooks of its own: style the components it renders or holds.
+
+### sl:popover-content
+
+Styling hooks of `<sl:popover-content>`.
+
+**Parts**
+
+| Class | Element |
+| --- | --- |
+| `.popover-content` | `<div>` |
+
+**Props**
+
+| Prop | Selector | Values |
+| --- | --- | --- |
+| `align` | `.popover-content[data-align="…"]`, `.popover-content:not([data-align])` | `start`, `end`; `center` (default) |
+| `side` | `.popover-content[data-side="…"]`, `.popover-content:not([data-side])` | `top`, `right`, `left`; `bottom` (default) |
+
+### sl:popover-header
+
+Styling hooks of `<sl:popover-header>`.
+
+**Parts**
+
+| Class | Element |
+| --- | --- |
+| `.popover-header` | `<div>` |
+
+### sl:popover-title
+
+Styling hooks of `<sl:popover-title>`.
+
+**Parts**
+
+| Class | Element |
+| --- | --- |
+| `.popover-title` | `<div>` |
+
+### sl:popover-description
+
+Styling hooks of `<sl:popover-description>`.
+
+**Parts**
+
+| Class | Element |
+| --- | --- |
+| `.popover-description` | `<p>` |
+
 ## JavaScript
 
 A small Alpine component, `slPopover`, adds what the browser's popover lacks: `<sl:popover-content>` renders as

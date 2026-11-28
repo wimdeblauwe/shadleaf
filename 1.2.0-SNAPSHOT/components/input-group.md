@@ -320,3 +320,81 @@ Every prop can also be set from an expression: `th:type="${...}"`. Any other att
 Attributes of `<sl:input-group-textarea>`: The textarea of a `sl:input-group`: a `sl:textarea` without a border of its own, as the group draws it, that grows with its content where the browser supports it. Addons go above or below it (`align` `block-start` or `block-end`). The content is the initial text, unless `th:field` sets it. Every attribute that is not a prop passes through; `class` is appended to `textarea`. With `th:field`, the textarea is marked `aria-invalid` when its field has errors. In a `sl:field`, it takes the field's `th:field`, id and `aria-describedby`.
 
 `sl:input-group-textarea` declares no props; every attribute passes through.
+
+## Styling hooks
+
+The classes and attributes your own CSS can select to restyle the component, as explained in
+[your own CSS rules](https://shadleaf.dev/1.2.0-SNAPSHOT/guides/adjustability.md#5-your-own-css-rules).
+
+### sl:input-group
+
+Styling hooks of `<sl:input-group>`.
+
+**Parts**
+
+| Class | Element |
+| --- | --- |
+| `.input-group` | `<div>` |
+
+### sl:input-group-addon
+
+Styling hooks of `<sl:input-group-addon>`.
+
+**Parts**
+
+| Class | Element |
+| --- | --- |
+| `.input-group-addon` | `<div>` |
+
+**Props**
+
+| Prop | Selector | Values |
+| --- | --- | --- |
+| `align` | `.input-group-addon[data-align="…"]`, `.input-group-addon:not([data-align])` | `inline-end`, `block-start`, `block-end`; `inline-start` (default) |
+| `border` | `.input-group-addon[data-border="…"]`, `.input-group-addon:not([data-border])` | `bottom`, `top`; `false` (default) |
+
+### sl:input-group-text
+
+Styling hooks of `<sl:input-group-text>`.
+
+**Parts**
+
+| Class | Element |
+| --- | --- |
+| `.input-group-text` | `<span>` |
+
+### sl:input-group-button
+
+Styling hooks of `<sl:input-group-button>`.
+
+**Parts**
+
+| Class | Element |
+| --- | --- |
+| `.input-group-button` | `<button>` |
+
+### sl:input-group-input
+
+Styling hooks of `<sl:input-group-input>`.
+
+**Parts**
+
+| Class | Element |
+| --- | --- |
+| `.input-group-input` | `<input>` |
+
+**States**
+
+| Selector | Values |
+| --- | --- |
+| `.input-group-input[aria-invalid="…"]` | `true` |
+
+### sl:input-group-textarea
+
+Styling hooks of `<sl:input-group-textarea>`.
+
+**Parts**
+
+| Class | Element |
+| --- | --- |
+| `.input-group-textarea` | `<textarea>` |

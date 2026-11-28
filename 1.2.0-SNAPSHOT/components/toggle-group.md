@@ -213,3 +213,41 @@ Every prop can also be set from an expression: `th:type="${...}"`. Any other att
 Attributes of `<sl:toggle-group-item>`: One item of a `sl:toggle-group`, drawn as a `sl:toggle`: a radio button in a `single` group, a checkbox in a `multiple` one. Give it a `value`; it takes the group's `th:field` or `name`, variant, size and `disabled`. The content is its label; give an item that holds only an icon an `aria-label`. Every attribute that is not a prop (`value`, `checked`, `disabled`, `aria-label`) passes through to the `input`, except `class`, which goes to the `label` around it, and `th:text` and `th:utext`, which set the label. With `th:field`, the item is marked `aria-invalid` when its field has errors.
 
 `sl:toggle-group-item` declares no props; every attribute passes through.
+
+## Styling hooks
+
+The classes and attributes your own CSS can select to restyle the component, as explained in
+[your own CSS rules](https://shadleaf.dev/1.2.0-SNAPSHOT/guides/adjustability.md#5-your-own-css-rules).
+
+### sl:toggle-group
+
+Styling hooks of `<sl:toggle-group>`.
+
+**Parts**
+
+| Class | Element |
+| --- | --- |
+| `.toggle-group` | `<div>` |
+
+**Props**
+
+| Prop | Selector | Values |
+| --- | --- | --- |
+| `orientation` | `.toggle-group[data-orientation="…"]`, `.toggle-group:not([data-orientation])` | `vertical`; `horizontal` (default) |
+| `spacing` | `.toggle-group[data-spacing="…"]`, `.toggle-group:not([data-spacing])` | `0`, `1`, `3`, `4`; `2` (default) |
+
+### sl:toggle-group-item
+
+Styling hooks of `<sl:toggle-group-item>`.
+
+**Parts**
+
+| Class | Element |
+| --- | --- |
+| `.toggle-group-item` | `<label>` |
+
+**States**
+
+| Selector | Values |
+| --- | --- |
+| `.toggle-group-item[data-variant="…"]` | `outline` |

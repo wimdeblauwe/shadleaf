@@ -880,3 +880,78 @@ Attributes of `<sl:table-selection-count>`: How many rows of a `sl:table` are se
 | `for` | *string* | **required** | The `id` of the table whose rows it counts (`sl:table` puts its `id` on the `table`). |
 
 Every prop can also be set from an expression: `th:for="${...}"`. Any other attribute passes through to the rendered element, and `class` is appended.
+
+## Styling hooks
+
+The classes and attributes your own CSS can select to restyle the component, as explained in
+[your own CSS rules](https://shadleaf.dev/1.2.0-SNAPSHOT/guides/adjustability.md#5-your-own-css-rules).
+
+### sl:table
+
+Styling hooks of `<sl:table>`.
+
+**Parts**
+
+| Class | Element |
+| --- | --- |
+| `.table` | `<table>` |
+| `.table-container` | `<div>` |
+| `.table-sort` | `<a>` |
+
+**Props**
+
+| Prop | Selector | Values |
+| --- | --- | --- |
+| `size` | `.table[data-size="…"]`, `.table:not([data-size])` | `sm`; `default` (default) |
+
+**States**
+
+| Selector | Values |
+| --- | --- |
+| `.table[data-sticky="…"]` | `first-column` |
+
+### sl:table-head
+
+Styling hooks of `<sl:table-head>`.
+
+**Parts**
+
+| Class | Element |
+| --- | --- |
+| `.table-head` | `<th>` |
+
+**Props**
+
+| Prop | Selector | Values |
+| --- | --- | --- |
+| `align` | `.table-head[data-align="…"]`, `.table-head:not([data-align])` | `center`, `end`; `start` (default) |
+
+### sl:table-empty
+
+Styling hooks of `<sl:table-empty>`.
+
+**Parts**
+
+| Class | Element |
+| --- | --- |
+| `.table-empty` | `<tr>` |
+
+### sl:table-select-all
+
+Styling hooks of `<sl:table-select-all>`.
+
+**Parts**
+
+| Class | Element |
+| --- | --- |
+| `.table-select-all` | `<span>` |
+
+### sl:table-selection-count
+
+Styling hooks of `<sl:table-selection-count>`.
+
+**Parts**
+
+| Class | Element |
+| --- | --- |
+| `.table-selection-count` | `<span>` |

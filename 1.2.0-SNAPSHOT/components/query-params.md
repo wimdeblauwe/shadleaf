@@ -102,3 +102,10 @@ Attributes of `<sl:query-params>`: Hidden inputs that copy the current request's
 | `qualifier` | *string* | — | The `@Qualifier` of the controller's `Pageable`, for a second table on the page: its page parameter (`members_page`) is the one left out. |
 
 Every prop can also be set from an expression: `th:except="${...}"`. Any other attribute passes through to the rendered element, and `class` is appended.
+
+## Styling hooks
+
+The classes and attributes your own CSS can select to restyle the component, as explained in
+[your own CSS rules](https://shadleaf.dev/1.2.0-SNAPSHOT/guides/adjustability.md#5-your-own-css-rules).
+
+`sl:query-params` has no styling hooks of its own: style the components it renders or holds.

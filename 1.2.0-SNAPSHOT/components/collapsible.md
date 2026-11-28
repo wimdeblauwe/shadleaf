@@ -123,3 +123,44 @@ Every prop can also be set from an expression: `th:variant="${...}"`. Any other 
 Attributes of `<sl:collapsible-content>`: The content of a `sl:collapsible`, shown while it is open. Find-in-page searches it while it is closed, and opens it on a match.
 
 `sl:collapsible-content` declares no props; every attribute passes through.
+
+## Styling hooks
+
+The classes and attributes your own CSS can select to restyle the component, as explained in
+[your own CSS rules](https://shadleaf.dev/1.2.0-SNAPSHOT/guides/adjustability.md#5-your-own-css-rules).
+
+### sl:collapsible
+
+Styling hooks of `<sl:collapsible>`.
+
+**Parts**
+
+| Class | Element |
+| --- | --- |
+| `.collapsible` | `<details>` |
+
+**Props**
+
+| Prop | Selector | Values |
+| --- | --- | --- |
+| `disabled` | `.collapsible[data-disabled="…"]`, `.collapsible:not([data-disabled])` | `true`; `false` (default) |
+
+### sl:collapsible-trigger
+
+Styling hooks of `<sl:collapsible-trigger>`.
+
+**Parts**
+
+| Class | Element |
+| --- | --- |
+| `.collapsible-trigger` | `<summary>` |
+
+### sl:collapsible-content
+
+Styling hooks of `<sl:collapsible-content>`.
+
+**Parts**
+
+| Class | Element |
+| --- | --- |
+| `.collapsible-content` | `<div>` |

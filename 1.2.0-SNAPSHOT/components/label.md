@@ -47,3 +47,16 @@ A label fades with a disabled control it holds, or one right before or after it,
 Attributes of `<sl:label>`: A label for a form control. Point it at the control with `for` (the control's `id`; `th:field` gives the control an `id` equal to the field name), or put the control inside it.
 
 `sl:label` declares no props; every attribute passes through.
+
+## Styling hooks
+
+The classes and attributes your own CSS can select to restyle the component, as explained in
+[your own CSS rules](https://shadleaf.dev/1.2.0-SNAPSHOT/guides/adjustability.md#5-your-own-css-rules).
+
+Styling hooks of `<sl:label>`.
+
+**Parts**
+
+| Class | Element |
+| --- | --- |
+| `.label` | `<label>` |

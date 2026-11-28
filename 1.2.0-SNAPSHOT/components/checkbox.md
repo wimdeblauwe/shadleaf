@@ -115,3 +115,25 @@ Attributes of `<sl:checkbox>`: A checkbox: the browser's own, styled. Every attr
 | `indeterminate` | *boolean* | — | Start in the indeterminate state. HTML has no attribute for it, only the DOM property `indeterminate`: this renders `data-indeterminate`, from which Shadleaf's script sets the property when the page loads (or htmx swaps the checkbox in). A click clears it, as it does on every checkbox. A script can set the property on any checkbox; the minus follows it. |
 
 Every prop can also be set from an expression: `th:indeterminate="${...}"`. Any other attribute passes through to the rendered element, and `class` is appended.
+
+## Styling hooks
+
+The classes and attributes your own CSS can select to restyle the component, as explained in
+[your own CSS rules](https://shadleaf.dev/1.2.0-SNAPSHOT/guides/adjustability.md#5-your-own-css-rules).
+
+Styling hooks of `<sl:checkbox>`.
+
+**Parts**
+
+| Class | Element |
+| --- | --- |
+| `.checkbox` | `<input>` |
+| `.checkbox-indeterminate-indicator` | `<svg>` |
+| `.checkbox-indicator` | `<svg>` |
+| `.checkbox-wrapper` | `<span>` |
+
+**States**
+
+| Selector | Values |
+| --- | --- |
+| `.checkbox[aria-invalid="…"]` | `true` |

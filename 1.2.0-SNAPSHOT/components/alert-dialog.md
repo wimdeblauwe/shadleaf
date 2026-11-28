@@ -313,6 +313,87 @@ Attributes of `<sl:alert-dialog-cancel>`: The button that closes a `sl:alert-dia
 
 Every prop can also be set from an expression: `th:variant="${...}"`. Any other attribute passes through to the rendered element, and `class` is appended.
 
+## Styling hooks
+
+The classes and attributes your own CSS can select to restyle the component, as explained in
+[your own CSS rules](https://shadleaf.dev/1.2.0-SNAPSHOT/guides/adjustability.md#5-your-own-css-rules).
+
+### sl:alert-dialog
+
+Styling hooks of `<sl:alert-dialog>`.
+
+**Parts**
+
+| Class | Element |
+| --- | --- |
+| `.alert-dialog` | `<dialog>` |
+
+**Props**
+
+| Prop | Selector | Values |
+| --- | --- | --- |
+| `size` | `.alert-dialog[data-size="…"]`, `.alert-dialog:not([data-size])` | `sm`; `default` (default) |
+
+### sl:alert-dialog-header
+
+Styling hooks of `<sl:alert-dialog-header>`.
+
+**Parts**
+
+| Class | Element |
+| --- | --- |
+| `.alert-dialog-header` | `<div>` |
+
+### sl:alert-dialog-media
+
+Styling hooks of `<sl:alert-dialog-media>`.
+
+**Parts**
+
+| Class | Element |
+| --- | --- |
+| `.alert-dialog-media` | `<div>` |
+
+**Props**
+
+| Prop | Selector | Values |
+| --- | --- | --- |
+| `variant` | `.alert-dialog-media[data-variant="…"]`, `.alert-dialog-media:not([data-variant])` | `destructive`; `default` (default) |
+
+### sl:alert-dialog-title
+
+Styling hooks of `<sl:alert-dialog-title>`.
+
+**Parts**
+
+| Class | Element |
+| --- | --- |
+| `.alert-dialog-title` | `<div>` |
+
+### sl:alert-dialog-description
+
+Styling hooks of `<sl:alert-dialog-description>`.
+
+**Parts**
+
+| Class | Element |
+| --- | --- |
+| `.alert-dialog-description` | `<div>` |
+
+### sl:alert-dialog-footer
+
+Styling hooks of `<sl:alert-dialog-footer>`.
+
+**Parts**
+
+| Class | Element |
+| --- | --- |
+| `.alert-dialog-footer` | `<div>` |
+
+### sl:alert-dialog-cancel
+
+`sl:alert-dialog-cancel` has no styling hooks of its own: style the components it renders or holds.
+
 ## JavaScript
 
 An alert dialog uses the dialog's Alpine component, `slDialog`; see [Dialog](https://shadleaf.dev/1.2.0-SNAPSHOT/components/dialog.md#javascript).

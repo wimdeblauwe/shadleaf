@@ -238,3 +238,22 @@ Attributes of `<sl:form-errors>`: The errors of the form object the enclosing `t
 | `autofocus` | *boolean* | — | Move focus to the problem when the form comes back with errors: to the summary when it shows, otherwise to the first control with errors below it (in a field or with a `th:field` of its own). Nothing takes focus while the form has no errors. htmx honours it in swapped content too. |
 
 Every prop can also be set from an expression: `th:show="${...}"`. Any other attribute passes through to the rendered element, and `class` is appended.
+
+## Styling hooks
+
+The classes and attributes your own CSS can select to restyle the component, as explained in
+[your own CSS rules](https://shadleaf.dev/1.2.0-SNAPSHOT/guides/adjustability.md#5-your-own-css-rules).
+
+Styling hooks of `<sl:form-errors>`.
+
+**Parts**
+
+| Class | Element |
+| --- | --- |
+| `.form-errors` | `<div>` |
+
+**States**
+
+| Selector | Values |
+| --- | --- |
+| `.form-errors[data-variant="…"]` | `destructive` |

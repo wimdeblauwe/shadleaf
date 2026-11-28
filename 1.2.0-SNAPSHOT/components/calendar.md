@@ -215,6 +215,30 @@ Attributes of `<sl:calendar>`: A month calendar to pick a date or a range of dat
 
 Every prop can also be set from an expression: `th:caption-layout="${...}"`. Any other attribute passes through to the rendered element, and `class` is appended.
 
+## Styling hooks
+
+The classes and attributes your own CSS can select to restyle the component, as explained in
+[your own CSS rules](https://shadleaf.dev/1.2.0-SNAPSHOT/guides/adjustability.md#5-your-own-css-rules).
+
+Styling hooks of `<sl:calendar>`.
+
+**Parts**
+
+| Class | Element |
+| --- | --- |
+| `.calendar` | `<div>` |
+| `.calendar-dropdown` | `<label>` |
+| `.calendar-dropdown-label` | `<span>` |
+| `.calendar-nav` | `<div>` |
+| `.calendar-nav-button` | `<button>` |
+| `.calendar-select` | `<select>` |
+
+**States**
+
+| Selector | Values |
+| --- | --- |
+| `.calendar[data-enhanced]` | *present or absent* |
+
 ## JavaScript
 
 `slCalendar` sits on the calendar: `<div class="calendar" x-data="slCalendar">`.

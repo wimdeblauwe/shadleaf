@@ -58,3 +58,22 @@ Attributes of `<sl:skeleton>`: A placeholder that pulses while content loads. It
 | `shape` | `line`, `circle` | `line` | A line of text (full width, one line high) or a circle (an avatar). |
 
 Every prop can also be set from an expression: `th:shape="${...}"`. Any other attribute passes through to the rendered element, and `class` is appended.
+
+## Styling hooks
+
+The classes and attributes your own CSS can select to restyle the component, as explained in
+[your own CSS rules](https://shadleaf.dev/1.2.0-SNAPSHOT/guides/adjustability.md#5-your-own-css-rules).
+
+Styling hooks of `<sl:skeleton>`.
+
+**Parts**
+
+| Class | Element |
+| --- | --- |
+| `.skeleton` | `<div>` |
+
+**Props**
+
+| Prop | Selector | Values |
+| --- | --- | --- |
+| `shape` | `.skeleton[data-shape="…"]`, `.skeleton:not([data-shape])` | `circle`; `line` (default) |

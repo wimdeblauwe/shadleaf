@@ -97,3 +97,40 @@ Every prop can also be set from an expression: `th:orientation="${...}"`. Any ot
 Attributes of `<sl:radio-group-item>`: One radio button in `sl:radio-group`: the browser's own, styled. Give it a `value` and the group's `name`, or `th:field` with a `value` or `th:value`; Spring then numbers the ids (`plan1`, `plan2`), so put the item inside its label. In a `sl:field-set` with `th:field`, the items take its field. Every attribute that is not a prop passes through; `class` is appended to `radio-group-item`. With `th:field`, the item is marked `aria-invalid` when its field has errors.
 
 `sl:radio-group-item` declares no props; every attribute passes through.
+
+## Styling hooks
+
+The classes and attributes your own CSS can select to restyle the component, as explained in
+[your own CSS rules](https://shadleaf.dev/1.2.0-SNAPSHOT/guides/adjustability.md#5-your-own-css-rules).
+
+### sl:radio-group
+
+Styling hooks of `<sl:radio-group>`.
+
+**Parts**
+
+| Class | Element |
+| --- | --- |
+| `.radio-group` | `<div>` |
+
+**Props**
+
+| Prop | Selector | Values |
+| --- | --- | --- |
+| `orientation` | `.radio-group[data-orientation="…"]`, `.radio-group:not([data-orientation])` | `horizontal`; `vertical` (default) |
+
+### sl:radio-group-item
+
+Styling hooks of `<sl:radio-group-item>`.
+
+**Parts**
+
+| Class | Element |
+| --- | --- |
+| `.radio-group-item` | `<input>` |
+
+**States**
+
+| Selector | Values |
+| --- | --- |
+| `.radio-group-item[aria-invalid="…"]` | `true` |

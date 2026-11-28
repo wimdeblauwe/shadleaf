@@ -303,6 +303,40 @@ Attributes of `<sl:button>`: A button, or with `as="a"` an anchor that looks the
 
 Every prop can also be set from an expression: `th:variant="${...}"`. Any other attribute passes through to the rendered element, and `class` is appended. An `aria-label` or `aria-labelledby` is required when `size` is `icon` or `icon-xs` or `icon-sm` or `icon-lg`; rendering fails without one.
 
+### Styling hooks
+
+The classes and attributes your own CSS can select to restyle the component, as explained in
+[your own CSS rules](https://shadleaf.dev/1.2.0-SNAPSHOT/guides/adjustability.md#5-your-own-css-rules).
+
+Styling hooks of `<sl:button>`.
+
+**Parts**
+
+| Class | Element |
+| --- | --- |
+| `.button` | `<a>`, `<button>`, `<label>`, `<summary>` |
+| `.button-icon` | `<span>` |
+| `.button-spinner` | `<svg>` |
+
+**Props**
+
+| Prop | Selector | Values |
+| --- | --- | --- |
+| `size` | `.button[data-size="…"]`, `.button:not([data-size])` | `xs`, `sm`, `lg`, `icon`, `icon-xs`, `icon-sm`, `icon-lg`; `default` (default) |
+| `variant` | `.button[data-variant="…"]`, `.button:not([data-variant])` | `outline`, `ghost`, `destructive`, `secondary`, `link`; `default` (default) |
+
+**States**
+
+| Selector | Values |
+| --- | --- |
+| `.button[aria-current="…"]` | `page` |
+| `.button[aria-disabled="…"]` | `true` |
+| `.button[aria-expanded="…"]` | `true` |
+| `.button[aria-haspopup="…"]` | `dialog`, `menu` |
+| `.button[aria-invalid="…"]` | `true` |
+| `.button[data-empty="…"]` | `true` |
+| `.button-icon[data-icon="…"]` | `inline-end`, `inline-start` |
+
 ---
 
 ## Theme Toggle
@@ -427,6 +461,21 @@ Attributes of `<sl:theme-toggle>`: Switches the page between the light and the d
 | `align` | `start`, `center`, `end` | `end` | How the menu lines up with the button along that side, as on `sl:dropdown-menu-content`: `end` lines up the end edges. |
 
 Every prop can also be set from an expression: `th:as="${...}"`. Any other attribute passes through to the rendered element, and `class` is appended.
+
+### Styling hooks
+
+The classes and attributes your own CSS can select to restyle the component, as explained in
+[your own CSS rules](https://shadleaf.dev/1.2.0-SNAPSHOT/guides/adjustability.md#5-your-own-css-rules).
+
+Styling hooks of `<sl:theme-toggle>`.
+
+**Parts**
+
+| Class | Element |
+| --- | --- |
+| `.theme-toggle` | `<div>` |
+| `.theme-toggle-dark` | `<svg>` |
+| `.theme-toggle-light` | `<svg>` |
 
 ### JavaScript
 
@@ -865,6 +914,115 @@ Attributes of `<sl:field-group>`: Stacks `sl:field`s and `sl:field-set`s with ev
 
 `sl:field-group` declares no props; every attribute passes through.
 
+### Styling hooks
+
+The classes and attributes your own CSS can select to restyle the component, as explained in
+[your own CSS rules](https://shadleaf.dev/1.2.0-SNAPSHOT/guides/adjustability.md#5-your-own-css-rules).
+
+#### sl:field
+
+Styling hooks of `<sl:field>`.
+
+**Parts**
+
+| Class | Element |
+| --- | --- |
+| `.field` | `<div>` |
+
+**Props**
+
+| Prop | Selector | Values |
+| --- | --- | --- |
+| `orientation` | `.field[data-orientation="…"]`, `.field:not([data-orientation])` | `horizontal`, `responsive`; `vertical` (default) |
+
+**States**
+
+| Selector | Values |
+| --- | --- |
+| `.field[data-invalid="…"]` | `true` |
+
+#### sl:field-label
+
+Styling hooks of `<sl:field-label>`.
+
+**Parts**
+
+| Class | Element |
+| --- | --- |
+| `.field-label` | `<label>` |
+
+#### sl:field-description
+
+Styling hooks of `<sl:field-description>`.
+
+**Parts**
+
+| Class | Element |
+| --- | --- |
+| `.field-description` | `<p>` |
+
+#### sl:field-error
+
+Styling hooks of `<sl:field-error>`.
+
+**Parts**
+
+| Class | Element |
+| --- | --- |
+| `.field-error` | `<div>` |
+
+#### sl:field-content
+
+Styling hooks of `<sl:field-content>`.
+
+**Parts**
+
+| Class | Element |
+| --- | --- |
+| `.field-content` | `<div>` |
+
+#### sl:field-set
+
+Styling hooks of `<sl:field-set>`.
+
+**Parts**
+
+| Class | Element |
+| --- | --- |
+| `.field-set` | `<fieldset>` |
+
+**States**
+
+| Selector | Values |
+| --- | --- |
+| `.field-set[data-invalid="…"]` | `true` |
+
+#### sl:field-legend
+
+Styling hooks of `<sl:field-legend>`.
+
+**Parts**
+
+| Class | Element |
+| --- | --- |
+| `.field-legend` | `<legend>` |
+
+**Props**
+
+| Prop | Selector | Values |
+| --- | --- | --- |
+| `variant` | `.field-legend[data-variant="…"]`, `.field-legend:not([data-variant])` | `label`; `legend` (default) |
+
+#### sl:field-group
+
+Styling hooks of `<sl:field-group>`.
+
+**Parts**
+
+| Class | Element |
+| --- | --- |
+| `.field-group` | `<div>` |
+
 ---
 
 ## Form
@@ -1109,6 +1267,13 @@ Every prop can also be set from an expression: `th:validate="${...}"`. Any other
 |---------------|-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
 | `sl:validate` | The URL of the validation endpoint: an expression (`@{/signup/validate}`, `${url}`) or a literal (`/signup/validate`). `false` leaves the control out of a validating form. |
 
+### Styling hooks
+
+The classes and attributes your own CSS can select to restyle the component, as explained in
+[your own CSS rules](https://shadleaf.dev/1.2.0-SNAPSHOT/guides/adjustability.md#5-your-own-css-rules).
+
+`sl:form` has no styling hooks of its own: style the components it renders or holds.
+
 ---
 
 ## Form errors
@@ -1352,6 +1517,25 @@ Attributes of `<sl:form-errors>`: The errors of the form object the enclosing `t
 
 Every prop can also be set from an expression: `th:show="${...}"`. Any other attribute passes through to the rendered element, and `class` is appended.
 
+### Styling hooks
+
+The classes and attributes your own CSS can select to restyle the component, as explained in
+[your own CSS rules](https://shadleaf.dev/1.2.0-SNAPSHOT/guides/adjustability.md#5-your-own-css-rules).
+
+Styling hooks of `<sl:form-errors>`.
+
+**Parts**
+
+| Class | Element |
+| --- | --- |
+| `.form-errors` | `<div>` |
+
+**States**
+
+| Selector | Values |
+| --- | --- |
+| `.form-errors[data-variant="…"]` | `destructive` |
+
 ---
 
 ## Label
@@ -1403,6 +1587,19 @@ A label fades with a disabled control it holds, or one right before or after it,
 Attributes of `<sl:label>`: A label for a form control. Point it at the control with `for` (the control's `id`; `th:field` gives the control an `id` equal to the field name), or put the control inside it.
 
 `sl:label` declares no props; every attribute passes through.
+
+### Styling hooks
+
+The classes and attributes your own CSS can select to restyle the component, as explained in
+[your own CSS rules](https://shadleaf.dev/1.2.0-SNAPSHOT/guides/adjustability.md#5-your-own-css-rules).
+
+Styling hooks of `<sl:label>`.
+
+**Parts**
+
+| Class | Element |
+| --- | --- |
+| `.label` | `<label>` |
 
 ---
 
@@ -1529,6 +1726,25 @@ Attributes of `<sl:input>`: A text input. Every attribute that is not a prop (`t
 | `type` | `text`, `email`, `password`, `number`, `search`, `tel`, `url`, `date`, `datetime-local`, `month`, `week`, `time`, `file` | `text` | Type of the input. Checkboxes and radio buttons have components of their own. |
 
 Every prop can also be set from an expression: `th:type="${...}"`. Any other attribute passes through to the rendered element, and `class` is appended.
+
+### Styling hooks
+
+The classes and attributes your own CSS can select to restyle the component, as explained in
+[your own CSS rules](https://shadleaf.dev/1.2.0-SNAPSHOT/guides/adjustability.md#5-your-own-css-rules).
+
+Styling hooks of `<sl:input>`.
+
+**Parts**
+
+| Class | Element |
+| --- | --- |
+| `.input` | `<input>` |
+
+**States**
+
+| Selector | Values |
+| --- | --- |
+| `.input[aria-invalid="…"]` | `true` |
 
 ---
 
@@ -1855,6 +2071,84 @@ Attributes of `<sl:input-group-textarea>`: The textarea of a `sl:input-group`: a
 
 `sl:input-group-textarea` declares no props; every attribute passes through.
 
+### Styling hooks
+
+The classes and attributes your own CSS can select to restyle the component, as explained in
+[your own CSS rules](https://shadleaf.dev/1.2.0-SNAPSHOT/guides/adjustability.md#5-your-own-css-rules).
+
+#### sl:input-group
+
+Styling hooks of `<sl:input-group>`.
+
+**Parts**
+
+| Class | Element |
+| --- | --- |
+| `.input-group` | `<div>` |
+
+#### sl:input-group-addon
+
+Styling hooks of `<sl:input-group-addon>`.
+
+**Parts**
+
+| Class | Element |
+| --- | --- |
+| `.input-group-addon` | `<div>` |
+
+**Props**
+
+| Prop | Selector | Values |
+| --- | --- | --- |
+| `align` | `.input-group-addon[data-align="…"]`, `.input-group-addon:not([data-align])` | `inline-end`, `block-start`, `block-end`; `inline-start` (default) |
+| `border` | `.input-group-addon[data-border="…"]`, `.input-group-addon:not([data-border])` | `bottom`, `top`; `false` (default) |
+
+#### sl:input-group-text
+
+Styling hooks of `<sl:input-group-text>`.
+
+**Parts**
+
+| Class | Element |
+| --- | --- |
+| `.input-group-text` | `<span>` |
+
+#### sl:input-group-button
+
+Styling hooks of `<sl:input-group-button>`.
+
+**Parts**
+
+| Class | Element |
+| --- | --- |
+| `.input-group-button` | `<button>` |
+
+#### sl:input-group-input
+
+Styling hooks of `<sl:input-group-input>`.
+
+**Parts**
+
+| Class | Element |
+| --- | --- |
+| `.input-group-input` | `<input>` |
+
+**States**
+
+| Selector | Values |
+| --- | --- |
+| `.input-group-input[aria-invalid="…"]` | `true` |
+
+#### sl:input-group-textarea
+
+Styling hooks of `<sl:input-group-textarea>`.
+
+**Parts**
+
+| Class | Element |
+| --- | --- |
+| `.input-group-textarea` | `<textarea>` |
+
 ---
 
 ## Textarea
@@ -1933,6 +2227,25 @@ As the [input](https://shadleaf.dev/1.2.0-SNAPSHOT/components/input.md#read-only
 Attributes of `<sl:textarea>`: A multi-line text input that grows with its content where the browser supports it. The content is the initial text, unless `th:field` sets it. Every attribute that is not a prop passes through; `class` is appended to `textarea`. With `th:field`, the textarea is marked `aria-invalid` when its field has errors. In a `sl:field`, it takes the field's `th:field`, id and `aria-describedby`.
 
 `sl:textarea` declares no props; every attribute passes through.
+
+### Styling hooks
+
+The classes and attributes your own CSS can select to restyle the component, as explained in
+[your own CSS rules](https://shadleaf.dev/1.2.0-SNAPSHOT/guides/adjustability.md#5-your-own-css-rules).
+
+Styling hooks of `<sl:textarea>`.
+
+**Parts**
+
+| Class | Element |
+| --- | --- |
+| `.textarea` | `<textarea>` |
+
+**States**
+
+| Selector | Values |
+| --- | --- |
+| `.textarea[aria-invalid="…"]` | `true` |
 
 ---
 
@@ -2276,6 +2589,76 @@ Attributes of `<sl:select-separator>`: A line between items or groups of a `sl:s
 
 `sl:select-separator` declares no props; every attribute passes through.
 
+### Styling hooks
+
+The classes and attributes your own CSS can select to restyle the component, as explained in
+[your own CSS rules](https://shadleaf.dev/1.2.0-SNAPSHOT/guides/adjustability.md#5-your-own-css-rules).
+
+#### sl:select
+
+Styling hooks of `<sl:select>`.
+
+**Parts**
+
+| Class | Element |
+| --- | --- |
+| `.select` | `<select>` |
+| `.select-icon` | `<svg>` |
+| `.select-wrapper` | `<div>` |
+
+**Props**
+
+| Prop | Selector | Values |
+| --- | --- | --- |
+| `size` | `.select-wrapper[data-size="…"]`, `.select-wrapper:not([data-size])` | `sm`; `default` (default) |
+
+**States**
+
+| Selector | Values |
+| --- | --- |
+| `.select[aria-invalid="…"]` | `true` |
+| `.select[data-placeholder]` | *present or absent* |
+| `.select-wrapper[data-enhanced]` | *present or absent* |
+
+#### sl:select-item
+
+Styling hooks of `<sl:select-item>`.
+
+**Parts**
+
+| Class | Element |
+| --- | --- |
+| `.select-item` | `<option>` |
+| `.select-item-indicator` | `<svg>` |
+
+**States**
+
+| Selector | Values |
+| --- | --- |
+| `.select-item[aria-disabled="…"]` | `true` |
+| `.select-item[data-active]` | *present or absent* |
+| `.select-item[data-placeholder="…"]` | `true` |
+
+#### sl:select-group
+
+Styling hooks of `<sl:select-group>`.
+
+**Parts**
+
+| Class | Element |
+| --- | --- |
+| `.select-group` | `<optgroup>` |
+
+#### sl:select-separator
+
+Styling hooks of `<sl:select-separator>`.
+
+**Parts**
+
+| Class | Element |
+| --- | --- |
+| `.select-separator` | `<hr>` |
+
 ### JavaScript
 
 A small Alpine component, `slSelect`, sits on the select's wrapper:
@@ -2410,6 +2793,33 @@ Attributes of `<sl:native-select>`: The browser's own `select`, styled, with its
 | `size` | `sm`, `default` | `default` | Height of the select. It replaces HTML's `size` attribute, which turns a select into a list box. |
 
 Every prop can also be set from an expression: `th:size="${...}"`. Any other attribute passes through to the rendered element, and `class` is appended.
+
+### Styling hooks
+
+The classes and attributes your own CSS can select to restyle the component, as explained in
+[your own CSS rules](https://shadleaf.dev/1.2.0-SNAPSHOT/guides/adjustability.md#5-your-own-css-rules).
+
+Styling hooks of `<sl:native-select>`.
+
+**Parts**
+
+| Class | Element |
+| --- | --- |
+| `.native-select` | `<select>` |
+| `.native-select-icon` | `<svg>` |
+| `.native-select-wrapper` | `<div>` |
+
+**Props**
+
+| Prop | Selector | Values |
+| --- | --- | --- |
+| `size` | `.native-select-wrapper[data-size="…"]`, `.native-select-wrapper:not([data-size])` | `sm`; `default` (default) |
+
+**States**
+
+| Selector | Values |
+| --- | --- |
+| `.native-select[aria-invalid="…"]` | `true` |
 
 ---
 
@@ -2931,6 +3341,81 @@ Attributes of `<sl:combobox-separator>`: A line between items or groups of a `sl
 
 `sl:combobox-separator` declares no props; every attribute passes through.
 
+### Styling hooks
+
+The classes and attributes your own CSS can select to restyle the component, as explained in
+[your own CSS rules](https://shadleaf.dev/1.2.0-SNAPSHOT/guides/adjustability.md#5-your-own-css-rules).
+
+#### sl:combobox
+
+Styling hooks of `<sl:combobox>`.
+
+**Parts**
+
+| Class | Element |
+| --- | --- |
+| `.combobox` | `<div>` |
+| `.combobox-chip` | `<span>` |
+| `.combobox-chip-remove` | `<button>` |
+| `.combobox-clear` | `<button>` |
+| `.combobox-content` | `<div>` |
+| `.combobox-control` | `<div>` |
+| `.combobox-empty` | `<div>` |
+| `.combobox-icon` | `<svg>` |
+| `.combobox-input` | `<input>` |
+| `.combobox-list` | `<div>` |
+| `.combobox-select` | `<select>` |
+| `.combobox-status` | `<div>` |
+| `.combobox-trigger` | `<button>` |
+
+**Props**
+
+| Prop | Selector | Values |
+| --- | --- | --- |
+| `multiple` | `.combobox[data-multiple="…"]`, `.combobox:not([data-multiple])` | `true`; `false` (default) |
+
+**States**
+
+| Selector | Values |
+| --- | --- |
+| `.combobox[data-enhanced]` | *present or absent* |
+| `.combobox-input[aria-expanded="…"]` | `false` |
+| `.combobox-select[aria-invalid="…"]` | `true` |
+| `.combobox-trigger[aria-expanded="…"]` | `false` |
+
+#### sl:combobox-item
+
+Styling hooks of `<sl:combobox-item>`.
+
+**Parts**
+
+| Class | Element |
+| --- | --- |
+| `.combobox-item` | `<option>` |
+| `.combobox-item-indicator` | `<svg>` |
+
+**States**
+
+| Selector | Values |
+| --- | --- |
+| `.combobox-item[aria-disabled="…"]` | `true` |
+| `.combobox-item[aria-selected="…"]` | `true` |
+| `.combobox-item[data-active]` | *present or absent* |
+
+#### sl:combobox-group
+
+`sl:combobox-group` has no styling hooks of its own: style the components it renders or holds.
+
+#### sl:combobox-separator
+
+Styling hooks of `<sl:combobox-separator>`.
+
+**Parts**
+
+| Class | Element |
+| --- | --- |
+| `.combobox-separator` | `<hr>` |
+
 ### JavaScript
 
 A small Alpine component, `slCombobox`, sits on the wrapper: `<div class="combobox" x-data="slCombobox">`.
@@ -3069,6 +3554,28 @@ Attributes of `<sl:checkbox>`: A checkbox: the browser's own, styled. Every attr
 
 Every prop can also be set from an expression: `th:indeterminate="${...}"`. Any other attribute passes through to the rendered element, and `class` is appended.
 
+### Styling hooks
+
+The classes and attributes your own CSS can select to restyle the component, as explained in
+[your own CSS rules](https://shadleaf.dev/1.2.0-SNAPSHOT/guides/adjustability.md#5-your-own-css-rules).
+
+Styling hooks of `<sl:checkbox>`.
+
+**Parts**
+
+| Class | Element |
+| --- | --- |
+| `.checkbox` | `<input>` |
+| `.checkbox-indeterminate-indicator` | `<svg>` |
+| `.checkbox-indicator` | `<svg>` |
+| `.checkbox-wrapper` | `<span>` |
+
+**States**
+
+| Selector | Values |
+| --- | --- |
+| `.checkbox[aria-invalid="…"]` | `true` |
+
 ---
 
 ## Radio Group
@@ -3171,6 +3678,43 @@ Attributes of `<sl:radio-group-item>`: One radio button in `sl:radio-group`: the
 
 `sl:radio-group-item` declares no props; every attribute passes through.
 
+### Styling hooks
+
+The classes and attributes your own CSS can select to restyle the component, as explained in
+[your own CSS rules](https://shadleaf.dev/1.2.0-SNAPSHOT/guides/adjustability.md#5-your-own-css-rules).
+
+#### sl:radio-group
+
+Styling hooks of `<sl:radio-group>`.
+
+**Parts**
+
+| Class | Element |
+| --- | --- |
+| `.radio-group` | `<div>` |
+
+**Props**
+
+| Prop | Selector | Values |
+| --- | --- | --- |
+| `orientation` | `.radio-group[data-orientation="…"]`, `.radio-group:not([data-orientation])` | `horizontal`; `vertical` (default) |
+
+#### sl:radio-group-item
+
+Styling hooks of `<sl:radio-group-item>`.
+
+**Parts**
+
+| Class | Element |
+| --- | --- |
+| `.radio-group-item` | `<input>` |
+
+**States**
+
+| Selector | Values |
+| --- | --- |
+| `.radio-group-item[aria-invalid="…"]` | `true` |
+
 ---
 
 ## Switch
@@ -3242,6 +3786,31 @@ Attributes of `<sl:switch>`: A switch: a checkbox with `role="switch"`, announce
 | `size` | `sm`, `default` | `default` | Size of the switch. |
 
 Every prop can also be set from an expression: `th:size="${...}"`. Any other attribute passes through to the rendered element, and `class` is appended.
+
+### Styling hooks
+
+The classes and attributes your own CSS can select to restyle the component, as explained in
+[your own CSS rules](https://shadleaf.dev/1.2.0-SNAPSHOT/guides/adjustability.md#5-your-own-css-rules).
+
+Styling hooks of `<sl:switch>`.
+
+**Parts**
+
+| Class | Element |
+| --- | --- |
+| `.switch` | `<input>` |
+
+**Props**
+
+| Prop | Selector | Values |
+| --- | --- | --- |
+| `size` | `.switch[data-size="…"]`, `.switch:not([data-size])` | `sm`; `default` (default) |
+
+**States**
+
+| Selector | Values |
+| --- | --- |
+| `.switch[aria-invalid="…"]` | `true` |
 
 ---
 
@@ -3351,6 +3920,33 @@ Attributes of `<sl:toggle>`: A button that is on or off: a checkbox drawn as a b
 | `size` | `sm`, `default`, `lg` | `default` | Size of the toggle. |
 
 Every prop can also be set from an expression: `th:variant="${...}"`. Any other attribute passes through to the rendered element, and `class` is appended.
+
+### Styling hooks
+
+The classes and attributes your own CSS can select to restyle the component, as explained in
+[your own CSS rules](https://shadleaf.dev/1.2.0-SNAPSHOT/guides/adjustability.md#5-your-own-css-rules).
+
+Styling hooks of `<sl:toggle>`.
+
+**Parts**
+
+| Class | Element |
+| --- | --- |
+| `.toggle` | `<label>` |
+| `.toggle-input` | `<input>` |
+
+**Props**
+
+| Prop | Selector | Values |
+| --- | --- | --- |
+| `size` | `.toggle[data-size="…"]`, `.toggle:not([data-size])` | `sm`, `lg`; `default` (default) |
+| `variant` | `.toggle[data-variant="…"]`, `.toggle:not([data-variant])` | `outline`; `default` (default) |
+
+**States**
+
+| Selector | Values |
+| --- | --- |
+| `.toggle-input[aria-invalid="…"]` | `true` |
 
 ---
 
@@ -3569,6 +4165,44 @@ Every prop can also be set from an expression: `th:type="${...}"`. Any other att
 Attributes of `<sl:toggle-group-item>`: One item of a `sl:toggle-group`, drawn as a `sl:toggle`: a radio button in a `single` group, a checkbox in a `multiple` one. Give it a `value`; it takes the group's `th:field` or `name`, variant, size and `disabled`. The content is its label; give an item that holds only an icon an `aria-label`. Every attribute that is not a prop (`value`, `checked`, `disabled`, `aria-label`) passes through to the `input`, except `class`, which goes to the `label` around it, and `th:text` and `th:utext`, which set the label. With `th:field`, the item is marked `aria-invalid` when its field has errors.
 
 `sl:toggle-group-item` declares no props; every attribute passes through.
+
+### Styling hooks
+
+The classes and attributes your own CSS can select to restyle the component, as explained in
+[your own CSS rules](https://shadleaf.dev/1.2.0-SNAPSHOT/guides/adjustability.md#5-your-own-css-rules).
+
+#### sl:toggle-group
+
+Styling hooks of `<sl:toggle-group>`.
+
+**Parts**
+
+| Class | Element |
+| --- | --- |
+| `.toggle-group` | `<div>` |
+
+**Props**
+
+| Prop | Selector | Values |
+| --- | --- | --- |
+| `orientation` | `.toggle-group[data-orientation="…"]`, `.toggle-group:not([data-orientation])` | `vertical`; `horizontal` (default) |
+| `spacing` | `.toggle-group[data-spacing="…"]`, `.toggle-group:not([data-spacing])` | `0`, `1`, `3`, `4`; `2` (default) |
+
+#### sl:toggle-group-item
+
+Styling hooks of `<sl:toggle-group-item>`.
+
+**Parts**
+
+| Class | Element |
+| --- | --- |
+| `.toggle-group-item` | `<label>` |
+
+**States**
+
+| Selector | Values |
+| --- | --- |
+| `.toggle-group-item[data-variant="…"]` | `outline` |
 
 ---
 
@@ -3789,6 +4423,30 @@ Attributes of `<sl:calendar>`: A month calendar to pick a date or a range of dat
 
 Every prop can also be set from an expression: `th:caption-layout="${...}"`. Any other attribute passes through to the rendered element, and `class` is appended.
 
+### Styling hooks
+
+The classes and attributes your own CSS can select to restyle the component, as explained in
+[your own CSS rules](https://shadleaf.dev/1.2.0-SNAPSHOT/guides/adjustability.md#5-your-own-css-rules).
+
+Styling hooks of `<sl:calendar>`.
+
+**Parts**
+
+| Class | Element |
+| --- | --- |
+| `.calendar` | `<div>` |
+| `.calendar-dropdown` | `<label>` |
+| `.calendar-dropdown-label` | `<span>` |
+| `.calendar-nav` | `<div>` |
+| `.calendar-nav-button` | `<button>` |
+| `.calendar-select` | `<select>` |
+
+**States**
+
+| Selector | Values |
+| --- | --- |
+| `.calendar[data-enhanced]` | *present or absent* |
+
 ### JavaScript
 
 `slCalendar` sits on the calendar: `<div class="calendar" x-data="slCalendar">`.
@@ -3995,6 +4653,28 @@ Attributes of `<sl:date-picker>`: A button showing the chosen date that opens a 
 | `popover-id` | *string* | — | The popover's id, which the button points at with `popovertarget`. By default a generated one (`sl-date-picker-` and eight random characters). |
 
 Every prop can also be set from an expression: `th:placeholder="${...}"`. Any other attribute passes through to the rendered element, and `class` is appended.
+
+### Styling hooks
+
+The classes and attributes your own CSS can select to restyle the component, as explained in
+[your own CSS rules](https://shadleaf.dev/1.2.0-SNAPSHOT/guides/adjustability.md#5-your-own-css-rules).
+
+Styling hooks of `<sl:date-picker>`.
+
+**Parts**
+
+| Class | Element |
+| --- | --- |
+| `.date-picker` | `<div>` |
+| `.date-picker-content` | `<div>` |
+| `.date-picker-trigger` | `<button>` |
+| `.date-picker-value` | `<span>` |
+
+**States**
+
+| Selector | Values |
+| --- | --- |
+| `.date-picker[data-placeholder]` | *present or absent* |
 
 ### JavaScript
 
@@ -4366,6 +5046,39 @@ Attributes of `<sl:file-upload>`: A drop zone to pick files with, and the list o
 
 Every prop can also be set from an expression: `th:multiple="${...}"`. Any other attribute passes through to the rendered element, and `class` is appended.
 
+### Styling hooks
+
+The classes and attributes your own CSS can select to restyle the component, as explained in
+[your own CSS rules](https://shadleaf.dev/1.2.0-SNAPSHOT/guides/adjustability.md#5-your-own-css-rules).
+
+Styling hooks of `<sl:file-upload>`.
+
+**Parts**
+
+| Class | Element |
+| --- | --- |
+| `.file-upload` | `<div>` |
+| `.file-upload-browse` | `<label>` |
+| `.file-upload-cancel` | `<button>` |
+| `.file-upload-dropzone` | `<div>` |
+| `.file-upload-input` | `<input>` |
+| `.file-upload-item` | `<li>` |
+| `.file-upload-list` | `<ul>` |
+
+**Props**
+
+| Prop | Selector | Values |
+| --- | --- | --- |
+| `layout` | `.file-upload[data-layout="…"]`, `.file-upload:not([data-layout])` | `grid`; `list` (default) |
+
+**States**
+
+| Selector | Values |
+| --- | --- |
+| `.file-upload[data-dragging]` | *present or absent* |
+| `.file-upload[data-uploading]` | *present or absent* |
+| `.file-upload-input[aria-invalid="…"]` | `true` |
+
 ---
 
 ## Dialog
@@ -4710,6 +5423,82 @@ Attributes of `<sl:dialog-footer>`: The bottom of a `sl:dialog`, for its actions
 
 Every prop can also be set from an expression: `th:show-close-button="${...}"`. Any other attribute passes through to the rendered element, and `class` is appended.
 
+### Styling hooks
+
+The classes and attributes your own CSS can select to restyle the component, as explained in
+[your own CSS rules](https://shadleaf.dev/1.2.0-SNAPSHOT/guides/adjustability.md#5-your-own-css-rules).
+
+#### sl:dialog
+
+Styling hooks of `<sl:dialog>`.
+
+**Parts**
+
+| Class | Element |
+| --- | --- |
+| `.dialog` | `<dialog>` |
+| `.dialog-close` | `<button>` |
+
+#### sl:dialog-header
+
+Styling hooks of `<sl:dialog-header>`.
+
+**Parts**
+
+| Class | Element |
+| --- | --- |
+| `.dialog-header` | `<div>` |
+
+#### sl:dialog-title
+
+Styling hooks of `<sl:dialog-title>`.
+
+**Parts**
+
+| Class | Element |
+| --- | --- |
+| `.dialog-title` | `<div>` |
+
+#### sl:dialog-description
+
+Styling hooks of `<sl:dialog-description>`.
+
+**Parts**
+
+| Class | Element |
+| --- | --- |
+| `.dialog-description` | `<div>` |
+
+#### sl:dialog-body
+
+Styling hooks of `<sl:dialog-body>`.
+
+**Parts**
+
+| Class | Element |
+| --- | --- |
+| `.dialog-body` | `<div>` |
+| `.dialog-body-content` | `<div>` |
+| `.dialog-body-error` | `<div>` |
+| `.dialog-body-loading` | `<div>` |
+| `.dialog-body-spinner` | `<svg>` |
+
+**States**
+
+| Selector | Values |
+| --- | --- |
+| `.dialog-body[data-loading="…"]` | `true` |
+
+#### sl:dialog-footer
+
+Styling hooks of `<sl:dialog-footer>`.
+
+**Parts**
+
+| Class | Element |
+| --- | --- |
+| `.dialog-footer` | `<div>` |
+
 ### JavaScript
 
 A small Alpine component, `slDialog`, adds what the browser's `<dialog>` cannot do: `<sl:dialog>` renders as
@@ -5045,6 +5834,87 @@ Attributes of `<sl:alert-dialog-cancel>`: The button that closes a `sl:alert-dia
 | `size` | `xs`, `sm`, `default`, `lg` | `default` | Size of the button, as on `sl:button`. |
 
 Every prop can also be set from an expression: `th:variant="${...}"`. Any other attribute passes through to the rendered element, and `class` is appended.
+
+### Styling hooks
+
+The classes and attributes your own CSS can select to restyle the component, as explained in
+[your own CSS rules](https://shadleaf.dev/1.2.0-SNAPSHOT/guides/adjustability.md#5-your-own-css-rules).
+
+#### sl:alert-dialog
+
+Styling hooks of `<sl:alert-dialog>`.
+
+**Parts**
+
+| Class | Element |
+| --- | --- |
+| `.alert-dialog` | `<dialog>` |
+
+**Props**
+
+| Prop | Selector | Values |
+| --- | --- | --- |
+| `size` | `.alert-dialog[data-size="…"]`, `.alert-dialog:not([data-size])` | `sm`; `default` (default) |
+
+#### sl:alert-dialog-header
+
+Styling hooks of `<sl:alert-dialog-header>`.
+
+**Parts**
+
+| Class | Element |
+| --- | --- |
+| `.alert-dialog-header` | `<div>` |
+
+#### sl:alert-dialog-media
+
+Styling hooks of `<sl:alert-dialog-media>`.
+
+**Parts**
+
+| Class | Element |
+| --- | --- |
+| `.alert-dialog-media` | `<div>` |
+
+**Props**
+
+| Prop | Selector | Values |
+| --- | --- | --- |
+| `variant` | `.alert-dialog-media[data-variant="…"]`, `.alert-dialog-media:not([data-variant])` | `destructive`; `default` (default) |
+
+#### sl:alert-dialog-title
+
+Styling hooks of `<sl:alert-dialog-title>`.
+
+**Parts**
+
+| Class | Element |
+| --- | --- |
+| `.alert-dialog-title` | `<div>` |
+
+#### sl:alert-dialog-description
+
+Styling hooks of `<sl:alert-dialog-description>`.
+
+**Parts**
+
+| Class | Element |
+| --- | --- |
+| `.alert-dialog-description` | `<div>` |
+
+#### sl:alert-dialog-footer
+
+Styling hooks of `<sl:alert-dialog-footer>`.
+
+**Parts**
+
+| Class | Element |
+| --- | --- |
+| `.alert-dialog-footer` | `<div>` |
+
+#### sl:alert-dialog-cancel
+
+`sl:alert-dialog-cancel` has no styling hooks of its own: style the components it renders or holds.
 
 ### JavaScript
 
@@ -5469,6 +6339,88 @@ Attributes of `<sl:sheet-footer>`: The bottom of a `sl:sheet`, for its actions, 
 
 Every prop can also be set from an expression: `th:show-close-button="${...}"`. Any other attribute passes through to the rendered element, and `class` is appended.
 
+### Styling hooks
+
+The classes and attributes your own CSS can select to restyle the component, as explained in
+[your own CSS rules](https://shadleaf.dev/1.2.0-SNAPSHOT/guides/adjustability.md#5-your-own-css-rules).
+
+#### sl:sheet
+
+Styling hooks of `<sl:sheet>`.
+
+**Parts**
+
+| Class | Element |
+| --- | --- |
+| `.sheet` | `<dialog>` |
+| `.sheet-close` | `<button>` |
+
+**Props**
+
+| Prop | Selector | Values |
+| --- | --- | --- |
+| `side` | `.sheet[data-side="…"]`, `.sheet:not([data-side])` | `top`, `bottom`, `left`; `right` (default) |
+
+#### sl:sheet-header
+
+Styling hooks of `<sl:sheet-header>`.
+
+**Parts**
+
+| Class | Element |
+| --- | --- |
+| `.sheet-header` | `<div>` |
+
+#### sl:sheet-title
+
+Styling hooks of `<sl:sheet-title>`.
+
+**Parts**
+
+| Class | Element |
+| --- | --- |
+| `.sheet-title` | `<div>` |
+
+#### sl:sheet-description
+
+Styling hooks of `<sl:sheet-description>`.
+
+**Parts**
+
+| Class | Element |
+| --- | --- |
+| `.sheet-description` | `<div>` |
+
+#### sl:sheet-body
+
+Styling hooks of `<sl:sheet-body>`.
+
+**Parts**
+
+| Class | Element |
+| --- | --- |
+| `.sheet-body` | `<div>` |
+| `.sheet-body-content` | `<div>` |
+| `.sheet-body-error` | `<div>` |
+| `.sheet-body-loading` | `<div>` |
+| `.sheet-body-spinner` | `<svg>` |
+
+**States**
+
+| Selector | Values |
+| --- | --- |
+| `.sheet-body[data-loading="…"]` | `true` |
+
+#### sl:sheet-footer
+
+Styling hooks of `<sl:sheet-footer>`.
+
+**Parts**
+
+| Class | Element |
+| --- | --- |
+| `.sheet-footer` | `<div>` |
+
 ### JavaScript
 
 A sheet uses the dialog's Alpine component, `slDialog`; see [Dialog](https://shadleaf.dev/1.2.0-SNAPSHOT/components/dialog.md#javascript).
@@ -5688,6 +6640,66 @@ Every prop can also be set from an expression: `th:level="${...}"`. Any other at
 Attributes of `<sl:popover-description>`: Supporting text below a `sl:popover-title`, which describes the popover (`aria-describedby`). Its id derives from the popover's (`dimensions-description`).
 
 `sl:popover-description` declares no props; every attribute passes through.
+
+### Styling hooks
+
+The classes and attributes your own CSS can select to restyle the component, as explained in
+[your own CSS rules](https://shadleaf.dev/1.2.0-SNAPSHOT/guides/adjustability.md#5-your-own-css-rules).
+
+#### sl:popover
+
+`sl:popover` has no styling hooks of its own: style the components it renders or holds.
+
+#### sl:popover-trigger
+
+`sl:popover-trigger` has no styling hooks of its own: style the components it renders or holds.
+
+#### sl:popover-content
+
+Styling hooks of `<sl:popover-content>`.
+
+**Parts**
+
+| Class | Element |
+| --- | --- |
+| `.popover-content` | `<div>` |
+
+**Props**
+
+| Prop | Selector | Values |
+| --- | --- | --- |
+| `align` | `.popover-content[data-align="…"]`, `.popover-content:not([data-align])` | `start`, `end`; `center` (default) |
+| `side` | `.popover-content[data-side="…"]`, `.popover-content:not([data-side])` | `top`, `right`, `left`; `bottom` (default) |
+
+#### sl:popover-header
+
+Styling hooks of `<sl:popover-header>`.
+
+**Parts**
+
+| Class | Element |
+| --- | --- |
+| `.popover-header` | `<div>` |
+
+#### sl:popover-title
+
+Styling hooks of `<sl:popover-title>`.
+
+**Parts**
+
+| Class | Element |
+| --- | --- |
+| `.popover-title` | `<div>` |
+
+#### sl:popover-description
+
+Styling hooks of `<sl:popover-description>`.
+
+**Parts**
+
+| Class | Element |
+| --- | --- |
+| `.popover-description` | `<p>` |
 
 ### JavaScript
 
@@ -6121,6 +7133,143 @@ Attributes of `<sl:dropdown-menu-shortcut>`: A keyboard shortcut at the end of a
 
 `sl:dropdown-menu-shortcut` declares no props; every attribute passes through.
 
+### Styling hooks
+
+The classes and attributes your own CSS can select to restyle the component, as explained in
+[your own CSS rules](https://shadleaf.dev/1.2.0-SNAPSHOT/guides/adjustability.md#5-your-own-css-rules).
+
+#### sl:dropdown-menu
+
+`sl:dropdown-menu` has no styling hooks of its own: style the components it renders or holds.
+
+#### sl:dropdown-menu-trigger
+
+`sl:dropdown-menu-trigger` has no styling hooks of its own: style the components it renders or holds.
+
+#### sl:dropdown-menu-content
+
+Styling hooks of `<sl:dropdown-menu-content>`.
+
+**Parts**
+
+| Class | Element |
+| --- | --- |
+| `.dropdown-menu-content` | `<div>` |
+
+**Props**
+
+| Prop | Selector | Values |
+| --- | --- | --- |
+| `align` | `.dropdown-menu-content[data-align="…"]`, `.dropdown-menu-content:not([data-align])` | `center`, `end`; `start` (default) |
+| `side` | `.dropdown-menu-content[data-side="…"]`, `.dropdown-menu-content:not([data-side])` | `top`, `right`, `left`; `bottom` (default) |
+
+#### sl:dropdown-menu-item
+
+Styling hooks of `<sl:dropdown-menu-item>`.
+
+**Parts**
+
+| Class | Element |
+| --- | --- |
+| `.dropdown-menu-item` | `<a>`, `<button>` |
+| `.dropdown-menu-item-indicator` | `<span>` |
+
+**Props**
+
+| Prop | Selector | Values |
+| --- | --- | --- |
+| `inset` | `.dropdown-menu-item[data-inset="…"]`, `.dropdown-menu-item:not([data-inset])` | `true`; `false` (default) |
+| `variant` | `.dropdown-menu-item[data-variant="…"]`, `.dropdown-menu-item:not([data-variant])` | `destructive`; `default` (default) |
+
+#### sl:dropdown-menu-checkbox-item
+
+Styling hooks of `<sl:dropdown-menu-checkbox-item>`.
+
+**Parts**
+
+| Class | Element |
+| --- | --- |
+| `.dropdown-menu-checkbox-item` | `<a>`, `<button>` |
+
+**Props**
+
+| Prop | Selector | Values |
+| --- | --- | --- |
+| `inset` | `.dropdown-menu-checkbox-item[data-inset="…"]`, `.dropdown-menu-checkbox-item:not([data-inset])` | `true`; `false` (default) |
+
+**States**
+
+| Selector | Values |
+| --- | --- |
+| `.dropdown-menu-checkbox-item[aria-checked="…"]` | `false`, `true` |
+| `.dropdown-menu-checkbox-item[aria-disabled="…"]` | `true` |
+
+#### sl:dropdown-menu-radio-group
+
+`sl:dropdown-menu-radio-group` has no styling hooks of its own: style the components it renders or holds.
+
+#### sl:dropdown-menu-radio-item
+
+Styling hooks of `<sl:dropdown-menu-radio-item>`.
+
+**Parts**
+
+| Class | Element |
+| --- | --- |
+| `.dropdown-menu-radio-item` | `<a>`, `<button>` |
+
+**Props**
+
+| Prop | Selector | Values |
+| --- | --- | --- |
+| `inset` | `.dropdown-menu-radio-item[data-inset="…"]`, `.dropdown-menu-radio-item:not([data-inset])` | `true`; `false` (default) |
+
+**States**
+
+| Selector | Values |
+| --- | --- |
+| `.dropdown-menu-radio-item[aria-checked="…"]` | `false`, `true` |
+
+#### sl:dropdown-menu-label
+
+Styling hooks of `<sl:dropdown-menu-label>`.
+
+**Parts**
+
+| Class | Element |
+| --- | --- |
+| `.dropdown-menu-label` | `<div>` |
+
+**Props**
+
+| Prop | Selector | Values |
+| --- | --- | --- |
+| `inset` | `.dropdown-menu-label[data-inset="…"]`, `.dropdown-menu-label:not([data-inset])` | `true`; `false` (default) |
+
+#### sl:dropdown-menu-group
+
+`sl:dropdown-menu-group` has no styling hooks of its own: style the components it renders or holds.
+
+#### sl:dropdown-menu-separator
+
+Styling hooks of `<sl:dropdown-menu-separator>`.
+
+**Parts**
+
+| Class | Element |
+| --- | --- |
+| `.dropdown-menu-separator` | `<div>` |
+
+#### sl:dropdown-menu-shortcut
+
+Styling hooks of `<sl:dropdown-menu-shortcut>`.
+
+**Parts**
+
+| Class | Element |
+| --- | --- |
+| `.dropdown-menu-shortcut` | `<span>` |
+
 ### JavaScript
 
 A small Alpine component, `slDropdownMenu`, adds the menu's keyboard and behaviour: `<sl:dropdown-menu-content>`
@@ -6293,6 +7442,45 @@ Attributes of `<sl:tooltip-content>`: The text of a `sl:tooltip` (`role="tooltip
 
 Every prop can also be set from an expression: `th:side="${...}"`. Any other attribute passes through to the rendered element, and `class` is appended.
 
+### Styling hooks
+
+The classes and attributes your own CSS can select to restyle the component, as explained in
+[your own CSS rules](https://shadleaf.dev/1.2.0-SNAPSHOT/guides/adjustability.md#5-your-own-css-rules).
+
+#### sl:tooltip
+
+Styling hooks of `<sl:tooltip>`.
+
+**Parts**
+
+| Class | Element |
+| --- | --- |
+| `.tooltip` | `<span>` |
+| `.tooltip-arrow` | `<span>` |
+
+#### sl:tooltip-content
+
+Styling hooks of `<sl:tooltip-content>`.
+
+**Parts**
+
+| Class | Element |
+| --- | --- |
+| `.tooltip-content` | `<span>` |
+
+**Props**
+
+| Prop | Selector | Values |
+| --- | --- | --- |
+| `align` | `.tooltip-content[data-align="…"]`, `.tooltip-content:not([data-align])` | `start`, `end`; `center` (default) |
+| `side` | `.tooltip-content[data-side="…"]`, `.tooltip-content:not([data-side])` | `right`, `bottom`, `left`; `top` (default) |
+
+**States**
+
+| Selector | Values |
+| --- | --- |
+| `.tooltip-content[data-placed="…"]` | `bottom`, `left`, `right`, `top` |
+
 ### JavaScript
 
 The tooltip is shown and hidden by a small Alpine component, `slTooltip`: `<sl:tooltip>` renders as
@@ -6419,6 +7607,47 @@ Every prop can also be set from an expression: `th:level="${...}"`. Any other at
 Attributes of `<sl:alert-description>`: The body of an alert, inside `sl:alert`: text, paragraphs or a list.
 
 `sl:alert-description` declares no props; every attribute passes through.
+
+### Styling hooks
+
+The classes and attributes your own CSS can select to restyle the component, as explained in
+[your own CSS rules](https://shadleaf.dev/1.2.0-SNAPSHOT/guides/adjustability.md#5-your-own-css-rules).
+
+#### sl:alert
+
+Styling hooks of `<sl:alert>`.
+
+**Parts**
+
+| Class | Element |
+| --- | --- |
+| `.alert` | `<div>` |
+
+**Props**
+
+| Prop | Selector | Values |
+| --- | --- | --- |
+| `variant` | `.alert[data-variant="…"]`, `.alert:not([data-variant])` | `destructive`; `default` (default) |
+
+#### sl:alert-title
+
+Styling hooks of `<sl:alert-title>`.
+
+**Parts**
+
+| Class | Element |
+| --- | --- |
+| `.alert-title` | `<div>` |
+
+#### sl:alert-description
+
+Styling hooks of `<sl:alert-description>`.
+
+**Parts**
+
+| Class | Element |
+| --- | --- |
+| `.alert-description` | `<div>` |
 
 ---
 
@@ -6739,6 +7968,64 @@ Attributes of `<sl:toast>`: One toast in a `sl:toaster`: a title, an optional de
 
 Every prop can also be set from an expression: `th:title="${...}"`. Any other attribute passes through to the rendered element, and `class` is appended.
 
+### Styling hooks
+
+The classes and attributes your own CSS can select to restyle the component, as explained in
+[your own CSS rules](https://shadleaf.dev/1.2.0-SNAPSHOT/guides/adjustability.md#5-your-own-css-rules).
+
+#### sl:toaster
+
+Styling hooks of `<sl:toaster>`.
+
+**Parts**
+
+| Class | Element |
+| --- | --- |
+| `.toaster` | `<div>` |
+| `.toaster-list` | `<ol>` |
+| `.toaster-viewport` | `<div>` |
+
+**Props**
+
+| Prop | Selector | Values |
+| --- | --- | --- |
+| `position` | `.toaster-viewport[data-position="…"]`, `.toaster-viewport:not([data-position])` | `top-left`, `top-center`, `top-right`, `bottom-left`, `bottom-center`; `bottom-right` (default) |
+
+**States**
+
+| Selector | Values |
+| --- | --- |
+| `.toaster-list[data-expanded]` | *present or absent* |
+| `.toaster-list[data-stacked]` | *present or absent* |
+
+#### sl:toast
+
+Styling hooks of `<sl:toast>`.
+
+**Parts**
+
+| Class | Element |
+| --- | --- |
+| `.toast` | `<li>` |
+| `.toast-close` | `<button>` |
+| `.toast-content` | `<div>` |
+| `.toast-description` | `<div>` |
+| `.toast-title` | `<div>` |
+
+**Props**
+
+| Prop | Selector | Values |
+| --- | --- | --- |
+| `variant` | `.toast[data-variant="…"]`, `.toast:not([data-variant])` | `success`, `info`, `warning`, `error`; `default` (default) |
+
+**States**
+
+| Selector | Values |
+| --- | --- |
+| `.toast[data-behind]` | *present or absent* |
+| `.toast[data-hidden]` | *present or absent* |
+| `.toast[data-removed]` | *present or absent* |
+
 ### JavaScript
 
 A small Alpine component, `slToaster`, is on `<sl:toaster>`: it renders as
@@ -6818,6 +8105,25 @@ Attributes of `<sl:skeleton>`: A placeholder that pulses while content loads. It
 
 Every prop can also be set from an expression: `th:shape="${...}"`. Any other attribute passes through to the rendered element, and `class` is appended.
 
+### Styling hooks
+
+The classes and attributes your own CSS can select to restyle the component, as explained in
+[your own CSS rules](https://shadleaf.dev/1.2.0-SNAPSHOT/guides/adjustability.md#5-your-own-css-rules).
+
+Styling hooks of `<sl:skeleton>`.
+
+**Parts**
+
+| Class | Element |
+| --- | --- |
+| `.skeleton` | `<div>` |
+
+**Props**
+
+| Prop | Selector | Values |
+| --- | --- | --- |
+| `shape` | `.skeleton[data-shape="…"]`, `.skeleton:not([data-shape])` | `circle`; `line` (default) |
+
 ---
 
 ## Spinner
@@ -6884,6 +8190,25 @@ Attributes of `<sl:spinner>`: A spinning icon that says something is loading: a 
 | `size` | *number* | — | Width and height in pixels. Without it the spinner is 16 pixels, or sized by the surrounding component (as an icon in `sl:empty-media`). |
 
 Every prop can also be set from an expression: `th:size="${...}"`. Any other attribute passes through to the rendered element, and `class` is appended.
+
+### Styling hooks
+
+The classes and attributes your own CSS can select to restyle the component, as explained in
+[your own CSS rules](https://shadleaf.dev/1.2.0-SNAPSHOT/guides/adjustability.md#5-your-own-css-rules).
+
+Styling hooks of `<sl:spinner>`.
+
+**Parts**
+
+| Class | Element |
+| --- | --- |
+| `.spinner` | `<svg>` |
+
+**States**
+
+| Selector | Values |
+| --- | --- |
+| `.spinner[data-icon-size="…"]` | `24`, `32` |
 
 ---
 
@@ -7143,6 +8468,83 @@ Attributes of `<sl:empty-description>`: The text below the title of an `sl:empty
 Attributes of `<sl:empty-content>`: What to do next in an `sl:empty`, below its header: a button, a search field, a link.
 
 `sl:empty-content` declares no props; every attribute passes through.
+
+### Styling hooks
+
+The classes and attributes your own CSS can select to restyle the component, as explained in
+[your own CSS rules](https://shadleaf.dev/1.2.0-SNAPSHOT/guides/adjustability.md#5-your-own-css-rules).
+
+#### sl:empty
+
+Styling hooks of `<sl:empty>`.
+
+**Parts**
+
+| Class | Element |
+| --- | --- |
+| `.empty` | `<div>` |
+
+**Props**
+
+| Prop | Selector | Values |
+| --- | --- | --- |
+| `border` | `.empty[data-border="…"]`, `.empty:not([data-border])` | `dashed`; `false` (default) |
+
+#### sl:empty-header
+
+Styling hooks of `<sl:empty-header>`.
+
+**Parts**
+
+| Class | Element |
+| --- | --- |
+| `.empty-header` | `<div>` |
+
+#### sl:empty-media
+
+Styling hooks of `<sl:empty-media>`.
+
+**Parts**
+
+| Class | Element |
+| --- | --- |
+| `.empty-media` | `<div>` |
+
+**Props**
+
+| Prop | Selector | Values |
+| --- | --- | --- |
+| `variant` | `.empty-media[data-variant="…"]`, `.empty-media:not([data-variant])` | `icon`; `default` (default) |
+
+#### sl:empty-title
+
+Styling hooks of `<sl:empty-title>`.
+
+**Parts**
+
+| Class | Element |
+| --- | --- |
+| `.empty-title` | `<div>` |
+
+#### sl:empty-description
+
+Styling hooks of `<sl:empty-description>`.
+
+**Parts**
+
+| Class | Element |
+| --- | --- |
+| `.empty-description` | `<div>` |
+
+#### sl:empty-content
+
+Styling hooks of `<sl:empty-content>`.
+
+**Parts**
+
+| Class | Element |
+| --- | --- |
+| `.empty-content` | `<div>` |
 
 ---
 
@@ -8029,6 +9431,81 @@ Attributes of `<sl:table-selection-count>`: How many rows of a `sl:table` are se
 
 Every prop can also be set from an expression: `th:for="${...}"`. Any other attribute passes through to the rendered element, and `class` is appended.
 
+### Styling hooks
+
+The classes and attributes your own CSS can select to restyle the component, as explained in
+[your own CSS rules](https://shadleaf.dev/1.2.0-SNAPSHOT/guides/adjustability.md#5-your-own-css-rules).
+
+#### sl:table
+
+Styling hooks of `<sl:table>`.
+
+**Parts**
+
+| Class | Element |
+| --- | --- |
+| `.table` | `<table>` |
+| `.table-container` | `<div>` |
+| `.table-sort` | `<a>` |
+
+**Props**
+
+| Prop | Selector | Values |
+| --- | --- | --- |
+| `size` | `.table[data-size="…"]`, `.table:not([data-size])` | `sm`; `default` (default) |
+
+**States**
+
+| Selector | Values |
+| --- | --- |
+| `.table[data-sticky="…"]` | `first-column` |
+
+#### sl:table-head
+
+Styling hooks of `<sl:table-head>`.
+
+**Parts**
+
+| Class | Element |
+| --- | --- |
+| `.table-head` | `<th>` |
+
+**Props**
+
+| Prop | Selector | Values |
+| --- | --- | --- |
+| `align` | `.table-head[data-align="…"]`, `.table-head:not([data-align])` | `center`, `end`; `start` (default) |
+
+#### sl:table-empty
+
+Styling hooks of `<sl:table-empty>`.
+
+**Parts**
+
+| Class | Element |
+| --- | --- |
+| `.table-empty` | `<tr>` |
+
+#### sl:table-select-all
+
+Styling hooks of `<sl:table-select-all>`.
+
+**Parts**
+
+| Class | Element |
+| --- | --- |
+| `.table-select-all` | `<span>` |
+
+#### sl:table-selection-count
+
+Styling hooks of `<sl:table-selection-count>`.
+
+**Parts**
+
+| Class | Element |
+| --- | --- |
+| `.table-selection-count` | `<span>` |
+
 ---
 
 ## Pagination
@@ -8353,6 +9830,92 @@ Attributes of `<sl:pagination-size>`: "Rows per page" and a menu of page sizes. 
 
 Every prop can also be set from an expression: `th:page="${...}"`. Any other attribute passes through to the rendered element, and `class` is appended.
 
+### Styling hooks
+
+The classes and attributes your own CSS can select to restyle the component, as explained in
+[your own CSS rules](https://shadleaf.dev/1.2.0-SNAPSHOT/guides/adjustability.md#5-your-own-css-rules).
+
+#### sl:pagination
+
+Styling hooks of `<sl:pagination>`.
+
+**Parts**
+
+| Class | Element |
+| --- | --- |
+| `.pagination` | `<nav>` |
+
+#### sl:pagination-content
+
+Styling hooks of `<sl:pagination-content>`.
+
+**Parts**
+
+| Class | Element |
+| --- | --- |
+| `.pagination-content` | `<ul>` |
+
+#### sl:pagination-item
+
+`sl:pagination-item` has no styling hooks of its own: style the components it renders or holds.
+
+#### sl:pagination-link
+
+`sl:pagination-link` has no styling hooks of its own: style the components it renders or holds.
+
+#### sl:pagination-previous
+
+Styling hooks of `<sl:pagination-previous>`.
+
+**Parts**
+
+| Class | Element |
+| --- | --- |
+| `.pagination-previous` | `<a>` |
+| `.pagination-previous-text` | `<span>` |
+
+#### sl:pagination-next
+
+Styling hooks of `<sl:pagination-next>`.
+
+**Parts**
+
+| Class | Element |
+| --- | --- |
+| `.pagination-next` | `<a>` |
+| `.pagination-next-text` | `<span>` |
+
+#### sl:pagination-ellipsis
+
+Styling hooks of `<sl:pagination-ellipsis>`.
+
+**Parts**
+
+| Class | Element |
+| --- | --- |
+| `.pagination-ellipsis` | `<span>` |
+
+#### sl:pagination-summary
+
+Styling hooks of `<sl:pagination-summary>`.
+
+**Parts**
+
+| Class | Element |
+| --- | --- |
+| `.pagination-summary` | `<div>` |
+
+#### sl:pagination-size
+
+Styling hooks of `<sl:pagination-size>`.
+
+**Parts**
+
+| Class | Element |
+| --- | --- |
+| `.pagination-size` | `<div>` |
+| `.pagination-size-label` | `<span>` |
+
 ---
 
 ## Query params
@@ -8459,6 +10022,13 @@ Attributes of `<sl:query-params>`: Hidden inputs that copy the current request's
 | `qualifier` | *string* | — | The `@Qualifier` of the controller's `Pageable`, for a second table on the page: its page parameter (`members_page`) is the one left out. |
 
 Every prop can also be set from an expression: `th:except="${...}"`. Any other attribute passes through to the rendered element, and `class` is appended.
+
+### Styling hooks
+
+The classes and attributes your own CSS can select to restyle the component, as explained in
+[your own CSS rules](https://shadleaf.dev/1.2.0-SNAPSHOT/guides/adjustability.md#5-your-own-css-rules).
+
+`sl:query-params` has no styling hooks of its own: style the components it renders or holds.
 
 ---
 
@@ -8637,6 +10207,47 @@ Attributes of `<sl:month-view>`: A month to look at, rendered on the server: eac
 | `week-starts-on` | *number* | — | The first day of the week: 0 is Sunday, 1 Monday, up to 6. By default the page's locale decides. |
 
 Every prop can also be set from an expression: `th:month="${...}"`. Any other attribute passes through to the rendered element, and `class` is appended.
+
+### Styling hooks
+
+The classes and attributes your own CSS can select to restyle the component, as explained in
+[your own CSS rules](https://shadleaf.dev/1.2.0-SNAPSHOT/guides/adjustability.md#5-your-own-css-rules).
+
+Styling hooks of `<sl:month-view>`.
+
+**Parts**
+
+| Class | Element |
+| --- | --- |
+| `.month-view` | `<div>` |
+| `.month-view-caption` | `<caption>` |
+| `.month-view-day` | `<td>` |
+| `.month-view-day-body` | `<div>` |
+| `.month-view-day-content` | `<div>` |
+| `.month-view-day-link` | `<a>` |
+| `.month-view-day-number` | `<span>` |
+| `.month-view-grid` | `<table>` |
+| `.month-view-nav` | `<div>` |
+| `.month-view-nav-button` | `<a>` |
+| `.month-view-week-number` | `<th>` |
+| `.month-view-week-number-header` | `<th>` |
+| `.month-view-weekday` | `<th>` |
+
+**Props**
+
+| Prop | Selector | Values |
+| --- | --- | --- |
+| `nav-size` | `.month-view[data-nav-size="…"]`, `.month-view:not([data-nav-size])` | `icon-xs`, `icon-sm`, `icon`, `icon-lg`; `default` (default) |
+
+**States**
+
+| Selector | Values |
+| --- | --- |
+| `.month-view-day[data-hidden="…"]` | `true` |
+| `.month-view-day[data-outside="…"]` | `true` |
+| `.month-view-day[data-today="…"]` | `true` |
+| `.month-view-day-body[aria-current="…"]` | `date` |
+| `.month-view-day-link[aria-current="…"]` | `date` |
 
 ---
 
@@ -9065,6 +10676,60 @@ Attributes of `<sl:chart-area>`: One series of a `sl:chart`, drawn as a filled a
 | `fill-opacity` | *number* | `0.4` | The opacity of the fill, from 0 to 1. |
 
 Every prop can also be set from an expression: `th:key="${...}"`. Any other attribute passes through to the rendered element, and `class` is appended.
+
+### Styling hooks
+
+The classes and attributes your own CSS can select to restyle the component, as explained in
+[your own CSS rules](https://shadleaf.dev/1.2.0-SNAPSHOT/guides/adjustability.md#5-your-own-css-rules).
+
+#### sl:chart
+
+Styling hooks of `<sl:chart>`.
+
+**Parts**
+
+| Class | Element |
+| --- | --- |
+| `.chart` | `<sl-chart>` |
+| `.chart-skeleton` | `<div>` |
+
+**States**
+
+| Selector | Values |
+| --- | --- |
+| `.chart[data-ready]` | *present or absent* |
+
+#### sl:chart-grid
+
+`sl:chart-grid` has no styling hooks of its own: style the components it renders or holds.
+
+#### sl:chart-x-axis
+
+`sl:chart-x-axis` has no styling hooks of its own: style the components it renders or holds.
+
+#### sl:chart-y-axis
+
+`sl:chart-y-axis` has no styling hooks of its own: style the components it renders or holds.
+
+#### sl:chart-tooltip
+
+`sl:chart-tooltip` has no styling hooks of its own: style the components it renders or holds.
+
+#### sl:chart-legend
+
+`sl:chart-legend` has no styling hooks of its own: style the components it renders or holds.
+
+#### sl:chart-bar
+
+`sl:chart-bar` has no styling hooks of its own: style the components it renders or holds.
+
+#### sl:chart-line
+
+`sl:chart-line` has no styling hooks of its own: style the components it renders or holds.
+
+#### sl:chart-area
+
+`sl:chart-area` has no styling hooks of its own: style the components it renders or holds.
 
 ### JavaScript
 
@@ -10811,6 +12476,303 @@ Attributes of `<sl:sidebar-menu-sub-button>`: A link (or button) in a `sl:sideba
 
 Every prop can also be set from an expression: `th:as="${...}"`. Any other attribute passes through to the rendered element, and `class` is appended.
 
+### Styling hooks
+
+The classes and attributes your own CSS can select to restyle the component, as explained in
+[your own CSS rules](https://shadleaf.dev/1.2.0-SNAPSHOT/guides/adjustability.md#5-your-own-css-rules).
+
+#### sl:sidebar-provider
+
+Styling hooks of `<sl:sidebar-provider>`.
+
+**Parts**
+
+| Class | Element |
+| --- | --- |
+| `.sidebar-provider` | `<div>` |
+
+**Props**
+
+| Prop | Selector | Values |
+| --- | --- | --- |
+| `state` | `.sidebar-provider[data-state="…"]`, `.sidebar-provider:not([data-state])` | `expanded`, `collapsed`; `default` (default) |
+
+#### sl:sidebar
+
+Styling hooks of `<sl:sidebar>`.
+
+**Parts**
+
+| Class | Element |
+| --- | --- |
+| `.sidebar` | `<nav>` |
+
+**Props**
+
+| Prop | Selector | Values |
+| --- | --- | --- |
+| `collapsible` | `.sidebar[data-collapsible="…"]`, `.sidebar:not([data-collapsible])` | `icon`, `none`; `offcanvas` (default) |
+| `placement` | `.sidebar[data-placement="…"]`, `.sidebar:not([data-placement])` | `header`; `sidebar` (default) |
+| `side` | `.sidebar[data-side="…"]`, `.sidebar:not([data-side])` | `right`; `left` (default) |
+| `variant` | `.sidebar[data-variant="…"]`, `.sidebar:not([data-variant])` | `floating`, `inset`; `sidebar` (default) |
+
+#### sl:sidebar-trigger
+
+Styling hooks of `<sl:sidebar-trigger>`.
+
+**Parts**
+
+| Class | Element |
+| --- | --- |
+| `.sidebar-trigger` | `<button>` |
+| `.sidebar-trigger-icon` | `<svg>` |
+
+#### sl:sidebar-inset
+
+Styling hooks of `<sl:sidebar-inset>`.
+
+**Parts**
+
+| Class | Element |
+| --- | --- |
+| `.sidebar-inset` | `<main>` |
+
+#### sl:sidebar-header
+
+Styling hooks of `<sl:sidebar-header>`.
+
+**Parts**
+
+| Class | Element |
+| --- | --- |
+| `.sidebar-header` | `<div>` |
+
+**Props**
+
+| Prop | Selector | Values |
+| --- | --- | --- |
+| `panel-only` | `.sidebar-header[data-panel-only="…"]`, `.sidebar-header:not([data-panel-only])` | `true`; `false` (default) |
+
+#### sl:sidebar-content
+
+Styling hooks of `<sl:sidebar-content>`.
+
+**Parts**
+
+| Class | Element |
+| --- | --- |
+| `.sidebar-content` | `<div>` |
+
+#### sl:sidebar-footer
+
+Styling hooks of `<sl:sidebar-footer>`.
+
+**Parts**
+
+| Class | Element |
+| --- | --- |
+| `.sidebar-footer` | `<div>` |
+
+**Props**
+
+| Prop | Selector | Values |
+| --- | --- | --- |
+| `panel-only` | `.sidebar-footer[data-panel-only="…"]`, `.sidebar-footer:not([data-panel-only])` | `true`; `false` (default) |
+
+#### sl:sidebar-separator
+
+Styling hooks of `<sl:sidebar-separator>`.
+
+**Parts**
+
+| Class | Element |
+| --- | --- |
+| `.sidebar-separator` | `<div>` |
+
+#### sl:sidebar-group
+
+Styling hooks of `<sl:sidebar-group>`.
+
+**Parts**
+
+| Class | Element |
+| --- | --- |
+| `.sidebar-group` | `<div>` |
+| `.sidebar-group-collapsible` | `<details>` |
+
+**Props**
+
+| Prop | Selector | Values |
+| --- | --- | --- |
+| `icon-hidden` | `.sidebar-group[data-icon-hidden="…"]`, `.sidebar-group:not([data-icon-hidden])` | `true`; `false` (default) |
+| `panel-only` | `.sidebar-group[data-panel-only="…"]`, `.sidebar-group:not([data-panel-only])` | `true`; `false` (default) |
+
+#### sl:sidebar-group-label
+
+Styling hooks of `<sl:sidebar-group-label>`.
+
+**Parts**
+
+| Class | Element |
+| --- | --- |
+| `.sidebar-group-label` | `<div>`, `<summary>` |
+| `.sidebar-group-label-chevron` | `<svg>` |
+
+#### sl:sidebar-group-action
+
+Styling hooks of `<sl:sidebar-group-action>`.
+
+**Parts**
+
+| Class | Element |
+| --- | --- |
+| `.sidebar-group-action` | `<a>`, `<button>` |
+
+#### sl:sidebar-group-content
+
+Styling hooks of `<sl:sidebar-group-content>`.
+
+**Parts**
+
+| Class | Element |
+| --- | --- |
+| `.sidebar-group-content` | `<div>` |
+
+#### sl:sidebar-menu
+
+Styling hooks of `<sl:sidebar-menu>`.
+
+**Parts**
+
+| Class | Element |
+| --- | --- |
+| `.sidebar-menu` | `<ul>` |
+| `.sidebar-menu-collapsible` | `<details>` |
+| `.sidebar-menu-tooltip` | `<span>` |
+
+#### sl:sidebar-menu-item
+
+Styling hooks of `<sl:sidebar-menu-item>`.
+
+**Parts**
+
+| Class | Element |
+| --- | --- |
+| `.sidebar-menu-item` | `<li>` |
+
+**Props**
+
+| Prop | Selector | Values |
+| --- | --- | --- |
+| `panel-only` | `.sidebar-menu-item[data-panel-only="…"]`, `.sidebar-menu-item:not([data-panel-only])` | `true`; `false` (default) |
+
+#### sl:sidebar-menu-button
+
+Styling hooks of `<sl:sidebar-menu-button>`.
+
+**Parts**
+
+| Class | Element |
+| --- | --- |
+| `.sidebar-menu-button` | `<a>`, `<button>`, `<summary>` |
+| `.sidebar-menu-button-chevron` | `<svg>` |
+| `.sidebar-menu-button-label` | `<span>` |
+
+**Props**
+
+| Prop | Selector | Values |
+| --- | --- | --- |
+| `size` | `.sidebar-menu-button[data-size="…"]`, `.sidebar-menu-button:not([data-size])` | `sm`, `lg`; `default` (default) |
+| `variant` | `.sidebar-menu-button[data-variant="…"]`, `.sidebar-menu-button:not([data-variant])` | `outline`; `default` (default) |
+
+**States**
+
+| Selector | Values |
+| --- | --- |
+| `.sidebar-menu-button[aria-current="…"]` | `page`, `true` |
+| `.sidebar-menu-button[aria-disabled="…"]` | `true` |
+| `.sidebar-menu-button[aria-expanded="…"]` | `true` |
+| `.sidebar-menu-button[aria-haspopup="…"]` | `menu` |
+
+#### sl:sidebar-menu-action
+
+Styling hooks of `<sl:sidebar-menu-action>`.
+
+**Parts**
+
+| Class | Element |
+| --- | --- |
+| `.sidebar-menu-action` | `<a>`, `<button>`, `<summary>` |
+
+**Props**
+
+| Prop | Selector | Values |
+| --- | --- | --- |
+| `show-on-hover` | `.sidebar-menu-action[data-show-on-hover="…"]`, `.sidebar-menu-action:not([data-show-on-hover])` | `true`; `false` (default) |
+
+**States**
+
+| Selector | Values |
+| --- | --- |
+| `.sidebar-menu-action[aria-expanded="…"]` | `true` |
+| `.sidebar-menu-action[aria-haspopup="…"]` | `menu` |
+
+#### sl:sidebar-menu-badge
+
+Styling hooks of `<sl:sidebar-menu-badge>`.
+
+**Parts**
+
+| Class | Element |
+| --- | --- |
+| `.sidebar-menu-badge` | `<div>` |
+
+#### sl:sidebar-menu-sub
+
+Styling hooks of `<sl:sidebar-menu-sub>`.
+
+**Parts**
+
+| Class | Element |
+| --- | --- |
+| `.sidebar-menu-sub` | `<ul>` |
+| `.sidebar-menu-sub-collapsible` | `<details>` |
+| `.sidebar-menu-sub-toggle-icon` | `<svg>` |
+
+#### sl:sidebar-menu-sub-item
+
+Styling hooks of `<sl:sidebar-menu-sub-item>`.
+
+**Parts**
+
+| Class | Element |
+| --- | --- |
+| `.sidebar-menu-sub-item` | `<li>` |
+
+#### sl:sidebar-menu-sub-button
+
+Styling hooks of `<sl:sidebar-menu-sub-button>`.
+
+**Parts**
+
+| Class | Element |
+| --- | --- |
+| `.sidebar-menu-sub-button` | `<a>`, `<button>` |
+| `.sidebar-menu-sub-button-label` | `<span>` |
+
+**Props**
+
+| Prop | Selector | Values |
+| --- | --- | --- |
+| `size` | `.sidebar-menu-sub-button[data-size="…"]`, `.sidebar-menu-sub-button:not([data-size])` | `sm`; `md` (default) |
+
+**States**
+
+| Selector | Values |
+| --- | --- |
+| `.sidebar-menu-sub-button[aria-current="…"]` | `page` |
+| `.sidebar-menu-sub-button[aria-disabled="…"]` | `true` |
+
 ### JavaScript
 
 A small Alpine component, `slSidebar`, does the work: `<sl:sidebar-provider>` renders as
@@ -11037,6 +12999,20 @@ a narrow screen makes it taller.
 Attributes of `<sl:site-header>`: A header bar: a `header` laying out its content in a row. Across the top of the page (inside `sl:sidebar-provider`, before `sl:sidebar-inset`) it is the header layout's: a `sl:sidebar-trigger` that opens the menu on a phone, the application's name, the `sl:sidebar` with `placement="header"` as a row of links, and the `end` slot. At the top of `sl:sidebar-inset` it is the page's header in the sidebar layout: the trigger, a vertical `sl:separator` and a `sl:breadcrumb`. The `end` slot (search, the theme toggle, the signed-in user) goes to the end of the row.
 
 `sl:site-header` declares no props; every attribute passes through.
+
+### Styling hooks
+
+The classes and attributes your own CSS can select to restyle the component, as explained in
+[your own CSS rules](https://shadleaf.dev/1.2.0-SNAPSHOT/guides/adjustability.md#5-your-own-css-rules).
+
+Styling hooks of `<sl:site-header>`.
+
+**Parts**
+
+| Class | Element |
+| --- | --- |
+| `.site-header` | `<header>` |
+| `.site-header-end` | `<div>` |
 
 ---
 
@@ -11274,6 +13250,23 @@ Attributes of `<sl:user-menu>`: The signed-in user (`#slUser.current`) with a me
 | `align` | `start`, `center`, `end` | `end` | How the menu lines up with the button along that side, as on `sl:dropdown-menu-content`. |
 
 Every prop can also be set from an expression: `th:placement="${...}"`. Any other attribute passes through to the rendered element, and `class` is appended.
+
+### Styling hooks
+
+The classes and attributes your own CSS can select to restyle the component, as explained in
+[your own CSS rules](https://shadleaf.dev/1.2.0-SNAPSHOT/guides/adjustability.md#5-your-own-css-rules).
+
+Styling hooks of `<sl:user-menu>`.
+
+**Parts**
+
+| Class | Element |
+| --- | --- |
+| `.user-menu-detail` | `<span>` |
+| `.user-menu-label` | `<div>` |
+| `.user-menu-name` | `<span>` |
+| `.user-menu-text` | `<span>` |
+| `.user-menu-trigger` | `<button>` |
 
 ---
 
@@ -11522,6 +13515,82 @@ Attributes of `<sl:breadcrumb-ellipsis>`: Stands for the levels a long trail lea
 
 Every prop can also be set from an expression: `th:id="${...}"`. Any other attribute passes through to the rendered element, and `class` is appended.
 
+### Styling hooks
+
+The classes and attributes your own CSS can select to restyle the component, as explained in
+[your own CSS rules](https://shadleaf.dev/1.2.0-SNAPSHOT/guides/adjustability.md#5-your-own-css-rules).
+
+#### sl:breadcrumb
+
+`sl:breadcrumb` has no styling hooks of its own: style the components it renders or holds.
+
+#### sl:breadcrumb-list
+
+Styling hooks of `<sl:breadcrumb-list>`.
+
+**Parts**
+
+| Class | Element |
+| --- | --- |
+| `.breadcrumb-list` | `<ol>` |
+
+#### sl:breadcrumb-item
+
+Styling hooks of `<sl:breadcrumb-item>`.
+
+**Parts**
+
+| Class | Element |
+| --- | --- |
+| `.breadcrumb-item` | `<li>` |
+
+#### sl:breadcrumb-link
+
+Styling hooks of `<sl:breadcrumb-link>`.
+
+**Parts**
+
+| Class | Element |
+| --- | --- |
+| `.breadcrumb-link` | `<a>` |
+
+#### sl:breadcrumb-page
+
+Styling hooks of `<sl:breadcrumb-page>`.
+
+**Parts**
+
+| Class | Element |
+| --- | --- |
+| `.breadcrumb-page` | `<span>` |
+
+**States**
+
+| Selector | Values |
+| --- | --- |
+| `.breadcrumb-page[aria-current="…"]` | `page` |
+
+#### sl:breadcrumb-separator
+
+Styling hooks of `<sl:breadcrumb-separator>`.
+
+**Parts**
+
+| Class | Element |
+| --- | --- |
+| `.breadcrumb-separator` | `<li>` |
+| `.breadcrumb-separator-icon` | `<svg>` |
+
+#### sl:breadcrumb-ellipsis
+
+Styling hooks of `<sl:breadcrumb-ellipsis>`.
+
+**Parts**
+
+| Class | Element |
+| --- | --- |
+| `.breadcrumb-ellipsis` | `<span>` |
+
 ### JavaScript
 
 Only the ellipsis with a menu needs any: it is a [dropdown menu](https://shadleaf.dev/1.2.0-SNAPSHOT/components/dropdown-menu.md#javascript), which needs Alpine and
@@ -11612,6 +13681,19 @@ Attributes of `<sl:skip-link>`: A link past the navigation to the page's content
 | `for` | *string* | `main` | The `id` of the element it skips to, usually the `main`. |
 
 Every prop can also be set from an expression: `th:for="${...}"`. Any other attribute passes through to the rendered element, and `class` is appended.
+
+### Styling hooks
+
+The classes and attributes your own CSS can select to restyle the component, as explained in
+[your own CSS rules](https://shadleaf.dev/1.2.0-SNAPSHOT/guides/adjustability.md#5-your-own-css-rules).
+
+Styling hooks of `<sl:skip-link>`.
+
+**Parts**
+
+| Class | Element |
+| --- | --- |
+| `.skip-link` | `<a>` |
 
 ---
 
@@ -11920,6 +14002,70 @@ Attributes of `<sl:tabs-content>`: The panel of one tab of a `sl:tabs`, labelled
 
 Every prop can also be set from an expression: `th:tab="${...}"`. Any other attribute passes through to the rendered element, and `class` is appended.
 
+### Styling hooks
+
+The classes and attributes your own CSS can select to restyle the component, as explained in
+[your own CSS rules](https://shadleaf.dev/1.2.0-SNAPSHOT/guides/adjustability.md#5-your-own-css-rules).
+
+#### sl:tabs
+
+Styling hooks of `<sl:tabs>`.
+
+**Parts**
+
+| Class | Element |
+| --- | --- |
+| `.tabs` | `<div>` |
+
+**Props**
+
+| Prop | Selector | Values |
+| --- | --- | --- |
+| `orientation` | `.tabs[data-orientation="…"]`, `.tabs:not([data-orientation])` | `vertical`; `horizontal` (default) |
+
+#### sl:tabs-list
+
+Styling hooks of `<sl:tabs-list>`.
+
+**Parts**
+
+| Class | Element |
+| --- | --- |
+| `.tabs-list` | `<div>` |
+
+**Props**
+
+| Prop | Selector | Values |
+| --- | --- | --- |
+| `variant` | `.tabs-list[data-variant="…"]`, `.tabs-list:not([data-variant])` | `line`; `default` (default) |
+
+#### sl:tabs-trigger
+
+Styling hooks of `<sl:tabs-trigger>`.
+
+**Parts**
+
+| Class | Element |
+| --- | --- |
+| `.tabs-trigger` | `<a>`, `<button>` |
+
+**States**
+
+| Selector | Values |
+| --- | --- |
+| `.tabs-trigger[aria-disabled="…"]` | `true` |
+| `.tabs-trigger[aria-selected="…"]` | `false`, `true` |
+
+#### sl:tabs-content
+
+Styling hooks of `<sl:tabs-content>`.
+
+**Parts**
+
+| Class | Element |
+| --- | --- |
+| `.tabs-content` | `<div>` |
+
 ### JavaScript
 
 A small Alpine component, `slTabs`, is on `<sl:tabs>`: it renders as
@@ -12185,6 +14331,64 @@ Attributes of `<sl:accordion-content>`: The content of a `sl:accordion-item`, sh
 
 `sl:accordion-content` declares no props; every attribute passes through.
 
+### Styling hooks
+
+The classes and attributes your own CSS can select to restyle the component, as explained in
+[your own CSS rules](https://shadleaf.dev/1.2.0-SNAPSHOT/guides/adjustability.md#5-your-own-css-rules).
+
+#### sl:accordion
+
+Styling hooks of `<sl:accordion>`.
+
+**Parts**
+
+| Class | Element |
+| --- | --- |
+| `.accordion` | `<div>` |
+
+#### sl:accordion-item
+
+Styling hooks of `<sl:accordion-item>`.
+
+**Parts**
+
+| Class | Element |
+| --- | --- |
+| `.accordion-item` | `<details>` |
+
+**Props**
+
+| Prop | Selector | Values |
+| --- | --- | --- |
+| `disabled` | `.accordion-item[data-disabled="…"]`, `.accordion-item:not([data-disabled])` | `true`; `false` (default) |
+
+#### sl:accordion-trigger
+
+Styling hooks of `<sl:accordion-trigger>`.
+
+**Parts**
+
+| Class | Element |
+| --- | --- |
+| `.accordion-trigger` | `<summary>` |
+| `.accordion-trigger-icon` | `<svg>` |
+
+**States**
+
+| Selector | Values |
+| --- | --- |
+| `.accordion-trigger[aria-disabled="…"]` | `true` |
+
+#### sl:accordion-content
+
+Styling hooks of `<sl:accordion-content>`.
+
+**Parts**
+
+| Class | Element |
+| --- | --- |
+| `.accordion-content` | `<div>` |
+
 ---
 
 ## Collapsible
@@ -12312,6 +14516,47 @@ Every prop can also be set from an expression: `th:variant="${...}"`. Any other 
 Attributes of `<sl:collapsible-content>`: The content of a `sl:collapsible`, shown while it is open. Find-in-page searches it while it is closed, and opens it on a match.
 
 `sl:collapsible-content` declares no props; every attribute passes through.
+
+### Styling hooks
+
+The classes and attributes your own CSS can select to restyle the component, as explained in
+[your own CSS rules](https://shadleaf.dev/1.2.0-SNAPSHOT/guides/adjustability.md#5-your-own-css-rules).
+
+#### sl:collapsible
+
+Styling hooks of `<sl:collapsible>`.
+
+**Parts**
+
+| Class | Element |
+| --- | --- |
+| `.collapsible` | `<details>` |
+
+**Props**
+
+| Prop | Selector | Values |
+| --- | --- | --- |
+| `disabled` | `.collapsible[data-disabled="…"]`, `.collapsible:not([data-disabled])` | `true`; `false` (default) |
+
+#### sl:collapsible-trigger
+
+Styling hooks of `<sl:collapsible-trigger>`.
+
+**Parts**
+
+| Class | Element |
+| --- | --- |
+| `.collapsible-trigger` | `<summary>` |
+
+#### sl:collapsible-content
+
+Styling hooks of `<sl:collapsible-content>`.
+
+**Parts**
+
+| Class | Element |
+| --- | --- |
+| `.collapsible-content` | `<div>` |
 
 ---
 
@@ -12474,6 +14719,99 @@ Attributes of `<sl:card-footer>`: The bottom of a card, for actions or a summary
 | `border` | *boolean* | — | A dividing line above the footer, with matching spacing. |
 
 Every prop can also be set from an expression: `th:border="${...}"`. Any other attribute passes through to the rendered element, and `class` is appended.
+
+### Styling hooks
+
+The classes and attributes your own CSS can select to restyle the component, as explained in
+[your own CSS rules](https://shadleaf.dev/1.2.0-SNAPSHOT/guides/adjustability.md#5-your-own-css-rules).
+
+#### sl:card
+
+Styling hooks of `<sl:card>`.
+
+**Parts**
+
+| Class | Element |
+| --- | --- |
+| `.card` | `<div>` |
+
+**Props**
+
+| Prop | Selector | Values |
+| --- | --- | --- |
+| `size` | `.card[data-size="…"]`, `.card:not([data-size])` | `sm`; `default` (default) |
+
+#### sl:card-header
+
+Styling hooks of `<sl:card-header>`.
+
+**Parts**
+
+| Class | Element |
+| --- | --- |
+| `.card-header` | `<div>` |
+
+**Props**
+
+| Prop | Selector | Values |
+| --- | --- | --- |
+| `border` | `.card-header[data-border="…"]`, `.card-header:not([data-border])` | `bottom`; `false` (default) |
+
+#### sl:card-title
+
+Styling hooks of `<sl:card-title>`.
+
+**Parts**
+
+| Class | Element |
+| --- | --- |
+| `.card-title` | `<div>` |
+
+#### sl:card-description
+
+Styling hooks of `<sl:card-description>`.
+
+**Parts**
+
+| Class | Element |
+| --- | --- |
+| `.card-description` | `<div>` |
+
+#### sl:card-action
+
+Styling hooks of `<sl:card-action>`.
+
+**Parts**
+
+| Class | Element |
+| --- | --- |
+| `.card-action` | `<div>` |
+
+#### sl:card-content
+
+Styling hooks of `<sl:card-content>`.
+
+**Parts**
+
+| Class | Element |
+| --- | --- |
+| `.card-content` | `<div>` |
+
+#### sl:card-footer
+
+Styling hooks of `<sl:card-footer>`.
+
+**Parts**
+
+| Class | Element |
+| --- | --- |
+| `.card-footer` | `<div>` |
+
+**Props**
+
+| Prop | Selector | Values |
+| --- | --- | --- |
+| `border` | `.card-footer[data-border="…"]`, `.card-footer:not([data-border])` | `top`; `false` (default) |
 
 ---
 
@@ -12853,6 +15191,131 @@ Every prop can also be set from an expression: `th:layout="${...}"`. Any other a
 Attributes of `<sl:item-separator>`: A horizontal line between the items of an `sl:item-group`: an `sl:separator`, decorative by default. Any attribute passes through to it.
 
 `sl:item-separator` declares no props; every attribute passes through.
+
+### Styling hooks
+
+The classes and attributes your own CSS can select to restyle the component, as explained in
+[your own CSS rules](https://shadleaf.dev/1.2.0-SNAPSHOT/guides/adjustability.md#5-your-own-css-rules).
+
+#### sl:item
+
+Styling hooks of `<sl:item>`.
+
+**Parts**
+
+| Class | Element |
+| --- | --- |
+| `.item` | `<a>`, `<div>` |
+| `.item-listitem` | `<div>` |
+
+**Props**
+
+| Prop | Selector | Values |
+| --- | --- | --- |
+| `size` | `.item[data-size="…"]`, `.item:not([data-size])` | `sm`, `xs`; `default` (default) |
+| `variant` | `.item[data-variant="…"]`, `.item:not([data-variant])` | `outline`, `muted`; `default` (default) |
+
+#### sl:item-media
+
+Styling hooks of `<sl:item-media>`.
+
+**Parts**
+
+| Class | Element |
+| --- | --- |
+| `.item-media` | `<div>` |
+
+**Props**
+
+| Prop | Selector | Values |
+| --- | --- | --- |
+| `variant` | `.item-media[data-variant="…"]`, `.item-media:not([data-variant])` | `icon`, `image`; `default` (default) |
+
+#### sl:item-content
+
+Styling hooks of `<sl:item-content>`.
+
+**Parts**
+
+| Class | Element |
+| --- | --- |
+| `.item-content` | `<div>` |
+
+#### sl:item-title
+
+Styling hooks of `<sl:item-title>`.
+
+**Parts**
+
+| Class | Element |
+| --- | --- |
+| `.item-title` | `<div>` |
+
+#### sl:item-description
+
+Styling hooks of `<sl:item-description>`.
+
+**Parts**
+
+| Class | Element |
+| --- | --- |
+| `.item-description` | `<p>` |
+
+#### sl:item-actions
+
+Styling hooks of `<sl:item-actions>`.
+
+**Parts**
+
+| Class | Element |
+| --- | --- |
+| `.item-actions` | `<div>` |
+
+#### sl:item-header
+
+Styling hooks of `<sl:item-header>`.
+
+**Parts**
+
+| Class | Element |
+| --- | --- |
+| `.item-header` | `<div>` |
+
+#### sl:item-footer
+
+Styling hooks of `<sl:item-footer>`.
+
+**Parts**
+
+| Class | Element |
+| --- | --- |
+| `.item-footer` | `<div>` |
+
+#### sl:item-group
+
+Styling hooks of `<sl:item-group>`.
+
+**Parts**
+
+| Class | Element |
+| --- | --- |
+| `.item-group` | `<div>` |
+
+**Props**
+
+| Prop | Selector | Values |
+| --- | --- | --- |
+| `layout` | `.item-group[data-layout="…"]`, `.item-group:not([data-layout])` | `grid`; `list` (default) |
+
+#### sl:item-separator
+
+Styling hooks of `<sl:item-separator>`.
+
+**Parts**
+
+| Class | Element |
+| --- | --- |
+| `.item-separator` | `<div>` |
 
 ---
 
@@ -13297,6 +15760,127 @@ Attributes of `<sl:attachment-group>`: A row of `sl:attachment`s that scrolls si
 
 Every prop can also be set from an expression: `th:layout="${...}"`. Any other attribute passes through to the rendered element, and `class` is appended.
 
+### Styling hooks
+
+The classes and attributes your own CSS can select to restyle the component, as explained in
+[your own CSS rules](https://shadleaf.dev/1.2.0-SNAPSHOT/guides/adjustability.md#5-your-own-css-rules).
+
+#### sl:attachment
+
+Styling hooks of `<sl:attachment>`.
+
+**Parts**
+
+| Class | Element |
+| --- | --- |
+| `.attachment` | `<div>` |
+
+**Props**
+
+| Prop | Selector | Values |
+| --- | --- | --- |
+| `orientation` | `.attachment[data-orientation="…"]`, `.attachment:not([data-orientation])` | `vertical`; `horizontal` (default) |
+| `size` | `.attachment[data-size="…"]`, `.attachment:not([data-size])` | `sm`, `xs`; `default` (default) |
+| `state` | `.attachment[data-state="…"]`, `.attachment:not([data-state])` | `idle`, `uploading`, `processing`, `error`; `done` (default) |
+
+**States**
+
+| Selector | Values |
+| --- | --- |
+| `.attachment[data-width="…"]` | `full` |
+
+#### sl:attachment-media
+
+Styling hooks of `<sl:attachment-media>`.
+
+**Parts**
+
+| Class | Element |
+| --- | --- |
+| `.attachment-media` | `<div>` |
+
+**Props**
+
+| Prop | Selector | Values |
+| --- | --- | --- |
+| `variant` | `.attachment-media[data-variant="…"]`, `.attachment-media:not([data-variant])` | `image`; `icon` (default) |
+
+#### sl:attachment-content
+
+Styling hooks of `<sl:attachment-content>`.
+
+**Parts**
+
+| Class | Element |
+| --- | --- |
+| `.attachment-content` | `<div>` |
+
+#### sl:attachment-title
+
+Styling hooks of `<sl:attachment-title>`.
+
+**Parts**
+
+| Class | Element |
+| --- | --- |
+| `.attachment-title` | `<span>` |
+
+#### sl:attachment-description
+
+Styling hooks of `<sl:attachment-description>`.
+
+**Parts**
+
+| Class | Element |
+| --- | --- |
+| `.attachment-description` | `<span>` |
+
+#### sl:attachment-actions
+
+Styling hooks of `<sl:attachment-actions>`.
+
+**Parts**
+
+| Class | Element |
+| --- | --- |
+| `.attachment-actions` | `<div>` |
+
+#### sl:attachment-action
+
+Styling hooks of `<sl:attachment-action>`.
+
+**Parts**
+
+| Class | Element |
+| --- | --- |
+| `.attachment-action` | `<a>`, `<button>` |
+
+#### sl:attachment-trigger
+
+Styling hooks of `<sl:attachment-trigger>`.
+
+**Parts**
+
+| Class | Element |
+| --- | --- |
+| `.attachment-trigger` | `<a>`, `<button>` |
+
+#### sl:attachment-group
+
+Styling hooks of `<sl:attachment-group>`.
+
+**Parts**
+
+| Class | Element |
+| --- | --- |
+| `.attachment-group` | `<div>` |
+
+**Props**
+
+| Prop | Selector | Values |
+| --- | --- | --- |
+| `layout` | `.attachment-group[data-layout="…"]`, `.attachment-group:not([data-layout])` | `grid`; `row` (default) |
+
 ---
 
 ## Badge
@@ -13403,6 +15987,33 @@ Attributes of `<sl:badge>`: A small label for a status, a count or a category; w
 | `as` | `span`, `a` | `span` | Element to render: a `span`, or an anchor (`a`) for a badge that links somewhere. Only a linked badge reacts to hover. |
 
 Every prop can also be set from an expression: `th:variant="${...}"`. Any other attribute passes through to the rendered element, and `class` is appended.
+
+### Styling hooks
+
+The classes and attributes your own CSS can select to restyle the component, as explained in
+[your own CSS rules](https://shadleaf.dev/1.2.0-SNAPSHOT/guides/adjustability.md#5-your-own-css-rules).
+
+Styling hooks of `<sl:badge>`.
+
+**Parts**
+
+| Class | Element |
+| --- | --- |
+| `.badge` | `<a>`, `<span>` |
+| `.badge-icon` | `<span>` |
+
+**Props**
+
+| Prop | Selector | Values |
+| --- | --- | --- |
+| `variant` | `.badge[data-variant="…"]`, `.badge:not([data-variant])` | `secondary`, `destructive`, `outline`, `ghost`, `link`; `default` (default) |
+
+**States**
+
+| Selector | Values |
+| --- | --- |
+| `.badge[aria-invalid="…"]` | `true` |
+| `.badge-icon[data-icon="…"]` | `inline-end`, `inline-start` |
 
 ---
 
@@ -13555,6 +16166,47 @@ Attributes of `<sl:avatar-fallback>`: What `sl:avatar` shows when its image has 
 
 `sl:avatar-fallback` declares no props; every attribute passes through.
 
+### Styling hooks
+
+The classes and attributes your own CSS can select to restyle the component, as explained in
+[your own CSS rules](https://shadleaf.dev/1.2.0-SNAPSHOT/guides/adjustability.md#5-your-own-css-rules).
+
+#### sl:avatar
+
+Styling hooks of `<sl:avatar>`.
+
+**Parts**
+
+| Class | Element |
+| --- | --- |
+| `.avatar` | `<span>` |
+
+**Props**
+
+| Prop | Selector | Values |
+| --- | --- | --- |
+| `size` | `.avatar[data-size="…"]`, `.avatar:not([data-size])` | `sm`, `lg`; `default` (default) |
+
+#### sl:avatar-image
+
+Styling hooks of `<sl:avatar-image>`.
+
+**Parts**
+
+| Class | Element |
+| --- | --- |
+| `.avatar-image` | `<img>` |
+
+#### sl:avatar-fallback
+
+Styling hooks of `<sl:avatar-fallback>`.
+
+**Parts**
+
+| Class | Element |
+| --- | --- |
+| `.avatar-fallback` | `<span>` |
+
 ---
 
 ## Icon
@@ -13639,6 +16291,13 @@ Attributes of `<sl:icon>`: Inlines the SVG of an icon: the bundled lucide icons,
 | `label` | *string* | — | Accessible name for an icon that carries meaning on its own. Without it the icon is decorative and hidden from assistive technology. |
 
 Every prop can also be set from an expression: `th:name="${...}"`. Any other attribute passes through to the rendered element, and `class` is appended.
+
+### Styling hooks
+
+The classes and attributes your own CSS can select to restyle the component, as explained in
+[your own CSS rules](https://shadleaf.dev/1.2.0-SNAPSHOT/guides/adjustability.md#5-your-own-css-rules).
+
+`sl:icon` has no styling hooks of its own: style the components it renders or holds.
 
 ---
 
@@ -13741,6 +16400,31 @@ Attributes of `<sl:kbd-group>`: A key combination: `sl:kbd` elements, with any t
 
 `sl:kbd-group` declares no props; every attribute passes through.
 
+### Styling hooks
+
+The classes and attributes your own CSS can select to restyle the component, as explained in
+[your own CSS rules](https://shadleaf.dev/1.2.0-SNAPSHOT/guides/adjustability.md#5-your-own-css-rules).
+
+#### sl:kbd
+
+Styling hooks of `<sl:kbd>`.
+
+**Parts**
+
+| Class | Element |
+| --- | --- |
+| `.kbd` | `<kbd>` |
+
+#### sl:kbd-group
+
+Styling hooks of `<sl:kbd-group>`.
+
+**Parts**
+
+| Class | Element |
+| --- | --- |
+| `.kbd-group` | `<kbd>` |
+
 ---
 
 ## Separator
@@ -13805,3 +16489,22 @@ Attributes of `<sl:separator>`: A thin line between content. A vertical one stre
 | `decorative` | *boolean* | `true` | Hide the line from assistive technology, as most separators only draw a line. With `decorative="false"` it is announced as a separator, for one that divides content into groups. |
 
 Every prop can also be set from an expression: `th:orientation="${...}"`. Any other attribute passes through to the rendered element, and `class` is appended.
+
+### Styling hooks
+
+The classes and attributes your own CSS can select to restyle the component, as explained in
+[your own CSS rules](https://shadleaf.dev/1.2.0-SNAPSHOT/guides/adjustability.md#5-your-own-css-rules).
+
+Styling hooks of `<sl:separator>`.
+
+**Parts**
+
+| Class | Element |
+| --- | --- |
+| `.separator` | `<div>` |
+
+**Props**
+
+| Prop | Selector | Values |
+| --- | --- | --- |
+| `orientation` | `.separator[data-orientation="…"]`, `.separator:not([data-orientation])` | `vertical`; `horizontal` (default) |

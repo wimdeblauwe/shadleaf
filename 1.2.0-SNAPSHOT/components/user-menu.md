@@ -232,3 +232,20 @@ Attributes of `<sl:user-menu>`: The signed-in user (`#slUser.current`) with a me
 | `align` | `start`, `center`, `end` | `end` | How the menu lines up with the button along that side, as on `sl:dropdown-menu-content`. |
 
 Every prop can also be set from an expression: `th:placement="${...}"`. Any other attribute passes through to the rendered element, and `class` is appended.
+
+## Styling hooks
+
+The classes and attributes your own CSS can select to restyle the component, as explained in
+[your own CSS rules](https://shadleaf.dev/1.2.0-SNAPSHOT/guides/adjustability.md#5-your-own-css-rules).
+
+Styling hooks of `<sl:user-menu>`.
+
+**Parts**
+
+| Class | Element |
+| --- | --- |
+| `.user-menu-detail` | `<span>` |
+| `.user-menu-label` | `<div>` |
+| `.user-menu-name` | `<span>` |
+| `.user-menu-text` | `<span>` |
+| `.user-menu-trigger` | `<button>` |

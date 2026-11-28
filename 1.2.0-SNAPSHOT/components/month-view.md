@@ -173,3 +173,44 @@ Attributes of `<sl:month-view>`: A month to look at, rendered on the server: eac
 | `week-starts-on` | *number* | — | The first day of the week: 0 is Sunday, 1 Monday, up to 6. By default the page's locale decides. |
 
 Every prop can also be set from an expression: `th:month="${...}"`. Any other attribute passes through to the rendered element, and `class` is appended.
+
+## Styling hooks
+
+The classes and attributes your own CSS can select to restyle the component, as explained in
+[your own CSS rules](https://shadleaf.dev/1.2.0-SNAPSHOT/guides/adjustability.md#5-your-own-css-rules).
+
+Styling hooks of `<sl:month-view>`.
+
+**Parts**
+
+| Class | Element |
+| --- | --- |
+| `.month-view` | `<div>` |
+| `.month-view-caption` | `<caption>` |
+| `.month-view-day` | `<td>` |
+| `.month-view-day-body` | `<div>` |
+| `.month-view-day-content` | `<div>` |
+| `.month-view-day-link` | `<a>` |
+| `.month-view-day-number` | `<span>` |
+| `.month-view-grid` | `<table>` |
+| `.month-view-nav` | `<div>` |
+| `.month-view-nav-button` | `<a>` |
+| `.month-view-week-number` | `<th>` |
+| `.month-view-week-number-header` | `<th>` |
+| `.month-view-weekday` | `<th>` |
+
+**Props**
+
+| Prop | Selector | Values |
+| --- | --- | --- |
+| `nav-size` | `.month-view[data-nav-size="…"]`, `.month-view:not([data-nav-size])` | `icon-xs`, `icon-sm`, `icon`, `icon-lg`; `default` (default) |
+
+**States**
+
+| Selector | Values |
+| --- | --- |
+| `.month-view-day[data-hidden="…"]` | `true` |
+| `.month-view-day[data-outside="…"]` | `true` |
+| `.month-view-day[data-today="…"]` | `true` |
+| `.month-view-day-body[aria-current="…"]` | `date` |
+| `.month-view-day-link[aria-current="…"]` | `date` |

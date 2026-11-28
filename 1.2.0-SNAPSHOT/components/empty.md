@@ -254,3 +254,80 @@ Attributes of `<sl:empty-description>`: The text below the title of an `sl:empty
 Attributes of `<sl:empty-content>`: What to do next in an `sl:empty`, below its header: a button, a search field, a link.
 
 `sl:empty-content` declares no props; every attribute passes through.
+
+## Styling hooks
+
+The classes and attributes your own CSS can select to restyle the component, as explained in
+[your own CSS rules](https://shadleaf.dev/1.2.0-SNAPSHOT/guides/adjustability.md#5-your-own-css-rules).
+
+### sl:empty
+
+Styling hooks of `<sl:empty>`.
+
+**Parts**
+
+| Class | Element |
+| --- | --- |
+| `.empty` | `<div>` |
+
+**Props**
+
+| Prop | Selector | Values |
+| --- | --- | --- |
+| `border` | `.empty[data-border="…"]`, `.empty:not([data-border])` | `dashed`; `false` (default) |
+
+### sl:empty-header
+
+Styling hooks of `<sl:empty-header>`.
+
+**Parts**
+
+| Class | Element |
+| --- | --- |
+| `.empty-header` | `<div>` |
+
+### sl:empty-media
+
+Styling hooks of `<sl:empty-media>`.
+
+**Parts**
+
+| Class | Element |
+| --- | --- |
+| `.empty-media` | `<div>` |
+
+**Props**
+
+| Prop | Selector | Values |
+| --- | --- | --- |
+| `variant` | `.empty-media[data-variant="…"]`, `.empty-media:not([data-variant])` | `icon`; `default` (default) |
+
+### sl:empty-title
+
+Styling hooks of `<sl:empty-title>`.
+
+**Parts**
+
+| Class | Element |
+| --- | --- |
+| `.empty-title` | `<div>` |
+
+### sl:empty-description
+
+Styling hooks of `<sl:empty-description>`.
+
+**Parts**
+
+| Class | Element |
+| --- | --- |
+| `.empty-description` | `<div>` |
+
+### sl:empty-content
+
+Styling hooks of `<sl:empty-content>`.
+
+**Parts**
+
+| Class | Element |
+| --- | --- |
+| `.empty-content` | `<div>` |

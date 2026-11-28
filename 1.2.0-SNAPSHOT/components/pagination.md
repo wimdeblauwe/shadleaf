@@ -319,3 +319,89 @@ Attributes of `<sl:pagination-size>`: "Rows per page" and a menu of page sizes. 
 | `id` | *string* | — | The menu's id; its button gets `-trigger` added, its label `-label`. `page-size` when not set, prefixed with the qualifier (`members-page-size`). |
 
 Every prop can also be set from an expression: `th:page="${...}"`. Any other attribute passes through to the rendered element, and `class` is appended.
+
+## Styling hooks
+
+The classes and attributes your own CSS can select to restyle the component, as explained in
+[your own CSS rules](https://shadleaf.dev/1.2.0-SNAPSHOT/guides/adjustability.md#5-your-own-css-rules).
+
+### sl:pagination
+
+Styling hooks of `<sl:pagination>`.
+
+**Parts**
+
+| Class | Element |
+| --- | --- |
+| `.pagination` | `<nav>` |
+
+### sl:pagination-content
+
+Styling hooks of `<sl:pagination-content>`.
+
+**Parts**
+
+| Class | Element |
+| --- | --- |
+| `.pagination-content` | `<ul>` |
+
+### sl:pagination-item
+
+`sl:pagination-item` has no styling hooks of its own: style the components it renders or holds.
+
+### sl:pagination-link
+
+`sl:pagination-link` has no styling hooks of its own: style the components it renders or holds.
+
+### sl:pagination-previous
+
+Styling hooks of `<sl:pagination-previous>`.
+
+**Parts**
+
+| Class | Element |
+| --- | --- |
+| `.pagination-previous` | `<a>` |
+| `.pagination-previous-text` | `<span>` |
+
+### sl:pagination-next
+
+Styling hooks of `<sl:pagination-next>`.
+
+**Parts**
+
+| Class | Element |
+| --- | --- |
+| `.pagination-next` | `<a>` |
+| `.pagination-next-text` | `<span>` |
+
+### sl:pagination-ellipsis
+
+Styling hooks of `<sl:pagination-ellipsis>`.
+
+**Parts**
+
+| Class | Element |
+| --- | --- |
+| `.pagination-ellipsis` | `<span>` |
+
+### sl:pagination-summary
+
+Styling hooks of `<sl:pagination-summary>`.
+
+**Parts**
+
+| Class | Element |
+| --- | --- |
+| `.pagination-summary` | `<div>` |
+
+### sl:pagination-size
+
+Styling hooks of `<sl:pagination-size>`.
+
+**Parts**
+
+| Class | Element |
+| --- | --- |
+| `.pagination-size` | `<div>` |
+| `.pagination-size-label` | `<span>` |

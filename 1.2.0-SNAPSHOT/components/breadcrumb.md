@@ -243,6 +243,82 @@ Attributes of `<sl:breadcrumb-ellipsis>`: Stands for the levels a long trail lea
 
 Every prop can also be set from an expression: `th:id="${...}"`. Any other attribute passes through to the rendered element, and `class` is appended.
 
+## Styling hooks
+
+The classes and attributes your own CSS can select to restyle the component, as explained in
+[your own CSS rules](https://shadleaf.dev/1.2.0-SNAPSHOT/guides/adjustability.md#5-your-own-css-rules).
+
+### sl:breadcrumb
+
+`sl:breadcrumb` has no styling hooks of its own: style the components it renders or holds.
+
+### sl:breadcrumb-list
+
+Styling hooks of `<sl:breadcrumb-list>`.
+
+**Parts**
+
+| Class | Element |
+| --- | --- |
+| `.breadcrumb-list` | `<ol>` |
+
+### sl:breadcrumb-item
+
+Styling hooks of `<sl:breadcrumb-item>`.
+
+**Parts**
+
+| Class | Element |
+| --- | --- |
+| `.breadcrumb-item` | `<li>` |
+
+### sl:breadcrumb-link
+
+Styling hooks of `<sl:breadcrumb-link>`.
+
+**Parts**
+
+| Class | Element |
+| --- | --- |
+| `.breadcrumb-link` | `<a>` |
+
+### sl:breadcrumb-page
+
+Styling hooks of `<sl:breadcrumb-page>`.
+
+**Parts**
+
+| Class | Element |
+| --- | --- |
+| `.breadcrumb-page` | `<span>` |
+
+**States**
+
+| Selector | Values |
+| --- | --- |
+| `.breadcrumb-page[aria-current="…"]` | `page` |
+
+### sl:breadcrumb-separator
+
+Styling hooks of `<sl:breadcrumb-separator>`.
+
+**Parts**
+
+| Class | Element |
+| --- | --- |
+| `.breadcrumb-separator` | `<li>` |
+| `.breadcrumb-separator-icon` | `<svg>` |
+
+### sl:breadcrumb-ellipsis
+
+Styling hooks of `<sl:breadcrumb-ellipsis>`.
+
+**Parts**
+
+| Class | Element |
+| --- | --- |
+| `.breadcrumb-ellipsis` | `<span>` |
+
 ## JavaScript
 
 Only the ellipsis with a menu needs any: it is a [dropdown menu](https://shadleaf.dev/1.2.0-SNAPSHOT/components/dropdown-menu.md#javascript), which needs Alpine and

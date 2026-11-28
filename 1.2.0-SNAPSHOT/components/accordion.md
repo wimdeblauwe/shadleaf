@@ -245,3 +245,61 @@ Every prop can also be set from an expression: `th:level="${...}"`. Any other at
 Attributes of `<sl:accordion-content>`: The content of a `sl:accordion-item`, shown while it is open. Find-in-page searches it while it is closed, and opens the section on a match.
 
 `sl:accordion-content` declares no props; every attribute passes through.
+
+## Styling hooks
+
+The classes and attributes your own CSS can select to restyle the component, as explained in
+[your own CSS rules](https://shadleaf.dev/1.2.0-SNAPSHOT/guides/adjustability.md#5-your-own-css-rules).
+
+### sl:accordion
+
+Styling hooks of `<sl:accordion>`.
+
+**Parts**
+
+| Class | Element |
+| --- | --- |
+| `.accordion` | `<div>` |
+
+### sl:accordion-item
+
+Styling hooks of `<sl:accordion-item>`.
+
+**Parts**
+
+| Class | Element |
+| --- | --- |
+| `.accordion-item` | `<details>` |
+
+**Props**
+
+| Prop | Selector | Values |
+| --- | --- | --- |
+| `disabled` | `.accordion-item[data-disabled="…"]`, `.accordion-item:not([data-disabled])` | `true`; `false` (default) |
+
+### sl:accordion-trigger
+
+Styling hooks of `<sl:accordion-trigger>`.
+
+**Parts**
+
+| Class | Element |
+| --- | --- |
+| `.accordion-trigger` | `<summary>` |
+| `.accordion-trigger-icon` | `<svg>` |
+
+**States**
+
+| Selector | Values |
+| --- | --- |
+| `.accordion-trigger[aria-disabled="…"]` | `true` |
+
+### sl:accordion-content
+
+Styling hooks of `<sl:accordion-content>`.
+
+**Parts**
+
+| Class | Element |
+| --- | --- |
+| `.accordion-content` | `<div>` |

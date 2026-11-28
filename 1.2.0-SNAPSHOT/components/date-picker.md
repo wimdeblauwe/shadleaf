@@ -191,6 +191,28 @@ Attributes of `<sl:date-picker>`: A button showing the chosen date that opens a 
 
 Every prop can also be set from an expression: `th:placeholder="${...}"`. Any other attribute passes through to the rendered element, and `class` is appended.
 
+## Styling hooks
+
+The classes and attributes your own CSS can select to restyle the component, as explained in
+[your own CSS rules](https://shadleaf.dev/1.2.0-SNAPSHOT/guides/adjustability.md#5-your-own-css-rules).
+
+Styling hooks of `<sl:date-picker>`.
+
+**Parts**
+
+| Class | Element |
+| --- | --- |
+| `.date-picker` | `<div>` |
+| `.date-picker-content` | `<div>` |
+| `.date-picker-trigger` | `<button>` |
+| `.date-picker-value` | `<span>` |
+
+**States**
+
+| Selector | Values |
+| --- | --- |
+| `.date-picker[data-placeholder]` | *present or absent* |
+
 ## JavaScript
 
 `slDatePicker` sits on the date picker: `<div class="date-picker" x-data="slDatePicker">`. Its popover has

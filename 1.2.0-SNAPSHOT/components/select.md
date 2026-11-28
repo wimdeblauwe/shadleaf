@@ -338,6 +338,76 @@ Attributes of `<sl:select-separator>`: A line between items or groups of a `sl:s
 
 `sl:select-separator` declares no props; every attribute passes through.
 
+## Styling hooks
+
+The classes and attributes your own CSS can select to restyle the component, as explained in
+[your own CSS rules](https://shadleaf.dev/1.2.0-SNAPSHOT/guides/adjustability.md#5-your-own-css-rules).
+
+### sl:select
+
+Styling hooks of `<sl:select>`.
+
+**Parts**
+
+| Class | Element |
+| --- | --- |
+| `.select` | `<select>` |
+| `.select-icon` | `<svg>` |
+| `.select-wrapper` | `<div>` |
+
+**Props**
+
+| Prop | Selector | Values |
+| --- | --- | --- |
+| `size` | `.select-wrapper[data-size="…"]`, `.select-wrapper:not([data-size])` | `sm`; `default` (default) |
+
+**States**
+
+| Selector | Values |
+| --- | --- |
+| `.select[aria-invalid="…"]` | `true` |
+| `.select[data-placeholder]` | *present or absent* |
+| `.select-wrapper[data-enhanced]` | *present or absent* |
+
+### sl:select-item
+
+Styling hooks of `<sl:select-item>`.
+
+**Parts**
+
+| Class | Element |
+| --- | --- |
+| `.select-item` | `<option>` |
+| `.select-item-indicator` | `<svg>` |
+
+**States**
+
+| Selector | Values |
+| --- | --- |
+| `.select-item[aria-disabled="…"]` | `true` |
+| `.select-item[data-active]` | *present or absent* |
+| `.select-item[data-placeholder="…"]` | `true` |
+
+### sl:select-group
+
+Styling hooks of `<sl:select-group>`.
+
+**Parts**
+
+| Class | Element |
+| --- | --- |
+| `.select-group` | `<optgroup>` |
+
+### sl:select-separator
+
+Styling hooks of `<sl:select-separator>`.
+
+**Parts**
+
+| Class | Element |
+| --- | --- |
+| `.select-separator` | `<hr>` |
+
 ## JavaScript
 
 A small Alpine component, `slSelect`, sits on the select's wrapper:

@@ -409,6 +409,143 @@ Attributes of `<sl:dropdown-menu-shortcut>`: A keyboard shortcut at the end of a
 
 `sl:dropdown-menu-shortcut` declares no props; every attribute passes through.
 
+## Styling hooks
+
+The classes and attributes your own CSS can select to restyle the component, as explained in
+[your own CSS rules](https://shadleaf.dev/1.2.0-SNAPSHOT/guides/adjustability.md#5-your-own-css-rules).
+
+### sl:dropdown-menu
+
+`sl:dropdown-menu` has no styling hooks of its own: style the components it renders or holds.
+
+### sl:dropdown-menu-trigger
+
+`sl:dropdown-menu-trigger` has no styling hooks of its own: style the components it renders or holds.
+
+### sl:dropdown-menu-content
+
+Styling hooks of `<sl:dropdown-menu-content>`.
+
+**Parts**
+
+| Class | Element |
+| --- | --- |
+| `.dropdown-menu-content` | `<div>` |
+
+**Props**
+
+| Prop | Selector | Values |
+| --- | --- | --- |
+| `align` | `.dropdown-menu-content[data-align="…"]`, `.dropdown-menu-content:not([data-align])` | `center`, `end`; `start` (default) |
+| `side` | `.dropdown-menu-content[data-side="…"]`, `.dropdown-menu-content:not([data-side])` | `top`, `right`, `left`; `bottom` (default) |
+
+### sl:dropdown-menu-item
+
+Styling hooks of `<sl:dropdown-menu-item>`.
+
+**Parts**
+
+| Class | Element |
+| --- | --- |
+| `.dropdown-menu-item` | `<a>`, `<button>` |
+| `.dropdown-menu-item-indicator` | `<span>` |
+
+**Props**
+
+| Prop | Selector | Values |
+| --- | --- | --- |
+| `inset` | `.dropdown-menu-item[data-inset="…"]`, `.dropdown-menu-item:not([data-inset])` | `true`; `false` (default) |
+| `variant` | `.dropdown-menu-item[data-variant="…"]`, `.dropdown-menu-item:not([data-variant])` | `destructive`; `default` (default) |
+
+### sl:dropdown-menu-checkbox-item
+
+Styling hooks of `<sl:dropdown-menu-checkbox-item>`.
+
+**Parts**
+
+| Class | Element |
+| --- | --- |
+| `.dropdown-menu-checkbox-item` | `<a>`, `<button>` |
+
+**Props**
+
+| Prop | Selector | Values |
+| --- | --- | --- |
+| `inset` | `.dropdown-menu-checkbox-item[data-inset="…"]`, `.dropdown-menu-checkbox-item:not([data-inset])` | `true`; `false` (default) |
+
+**States**
+
+| Selector | Values |
+| --- | --- |
+| `.dropdown-menu-checkbox-item[aria-checked="…"]` | `false`, `true` |
+| `.dropdown-menu-checkbox-item[aria-disabled="…"]` | `true` |
+
+### sl:dropdown-menu-radio-group
+
+`sl:dropdown-menu-radio-group` has no styling hooks of its own: style the components it renders or holds.
+
+### sl:dropdown-menu-radio-item
+
+Styling hooks of `<sl:dropdown-menu-radio-item>`.
+
+**Parts**
+
+| Class | Element |
+| --- | --- |
+| `.dropdown-menu-radio-item` | `<a>`, `<button>` |
+
+**Props**
+
+| Prop | Selector | Values |
+| --- | --- | --- |
+| `inset` | `.dropdown-menu-radio-item[data-inset="…"]`, `.dropdown-menu-radio-item:not([data-inset])` | `true`; `false` (default) |
+
+**States**
+
+| Selector | Values |
+| --- | --- |
+| `.dropdown-menu-radio-item[aria-checked="…"]` | `false`, `true` |
+
+### sl:dropdown-menu-label
+
+Styling hooks of `<sl:dropdown-menu-label>`.
+
+**Parts**
+
+| Class | Element |
+| --- | --- |
+| `.dropdown-menu-label` | `<div>` |
+
+**Props**
+
+| Prop | Selector | Values |
+| --- | --- | --- |
+| `inset` | `.dropdown-menu-label[data-inset="…"]`, `.dropdown-menu-label:not([data-inset])` | `true`; `false` (default) |
+
+### sl:dropdown-menu-group
+
+`sl:dropdown-menu-group` has no styling hooks of its own: style the components it renders or holds.
+
+### sl:dropdown-menu-separator
+
+Styling hooks of `<sl:dropdown-menu-separator>`.
+
+**Parts**
+
+| Class | Element |
+| --- | --- |
+| `.dropdown-menu-separator` | `<div>` |
+
+### sl:dropdown-menu-shortcut
+
+Styling hooks of `<sl:dropdown-menu-shortcut>`.
+
+**Parts**
+
+| Class | Element |
+| --- | --- |
+| `.dropdown-menu-shortcut` | `<span>` |
+
 ## JavaScript
 
 A small Alpine component, `slDropdownMenu`, adds the menu's keyboard and behaviour: `<sl:dropdown-menu-content>`

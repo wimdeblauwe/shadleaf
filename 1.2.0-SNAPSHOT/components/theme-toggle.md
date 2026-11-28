@@ -121,6 +121,21 @@ Attributes of `<sl:theme-toggle>`: Switches the page between the light and the d
 
 Every prop can also be set from an expression: `th:as="${...}"`. Any other attribute passes through to the rendered element, and `class` is appended.
 
+## Styling hooks
+
+The classes and attributes your own CSS can select to restyle the component, as explained in
+[your own CSS rules](https://shadleaf.dev/1.2.0-SNAPSHOT/guides/adjustability.md#5-your-own-css-rules).
+
+Styling hooks of `<sl:theme-toggle>`.
+
+**Parts**
+
+| Class | Element |
+| --- | --- |
+| `.theme-toggle` | `<div>` |
+| `.theme-toggle-dark` | `<svg>` |
+| `.theme-toggle-light` | `<svg>` |
+
 ## JavaScript
 
 A small Alpine component, `slThemeToggle`, does the work: `<sl:theme-toggle>` renders as

@@ -109,3 +109,44 @@ Every prop can also be set from an expression: `th:level="${...}"`. Any other at
 Attributes of `<sl:alert-description>`: The body of an alert, inside `sl:alert`: text, paragraphs or a list.
 
 `sl:alert-description` declares no props; every attribute passes through.
+
+## Styling hooks
+
+The classes and attributes your own CSS can select to restyle the component, as explained in
+[your own CSS rules](https://shadleaf.dev/1.2.0-SNAPSHOT/guides/adjustability.md#5-your-own-css-rules).
+
+### sl:alert
+
+Styling hooks of `<sl:alert>`.
+
+**Parts**
+
+| Class | Element |
+| --- | --- |
+| `.alert` | `<div>` |
+
+**Props**
+
+| Prop | Selector | Values |
+| --- | --- | --- |
+| `variant` | `.alert[data-variant="…"]`, `.alert:not([data-variant])` | `destructive`; `default` (default) |
+
+### sl:alert-title
+
+Styling hooks of `<sl:alert-title>`.
+
+**Parts**
+
+| Class | Element |
+| --- | --- |
+| `.alert-title` | `<div>` |
+
+### sl:alert-description
+
+Styling hooks of `<sl:alert-description>`.
+
+**Parts**
+
+| Class | Element |
+| --- | --- |
+| `.alert-description` | `<div>` |

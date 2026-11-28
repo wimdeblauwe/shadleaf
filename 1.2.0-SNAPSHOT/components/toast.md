@@ -315,6 +315,64 @@ Attributes of `<sl:toast>`: One toast in a `sl:toaster`: a title, an optional de
 
 Every prop can also be set from an expression: `th:title="${...}"`. Any other attribute passes through to the rendered element, and `class` is appended.
 
+## Styling hooks
+
+The classes and attributes your own CSS can select to restyle the component, as explained in
+[your own CSS rules](https://shadleaf.dev/1.2.0-SNAPSHOT/guides/adjustability.md#5-your-own-css-rules).
+
+### sl:toaster
+
+Styling hooks of `<sl:toaster>`.
+
+**Parts**
+
+| Class | Element |
+| --- | --- |
+| `.toaster` | `<div>` |
+| `.toaster-list` | `<ol>` |
+| `.toaster-viewport` | `<div>` |
+
+**Props**
+
+| Prop | Selector | Values |
+| --- | --- | --- |
+| `position` | `.toaster-viewport[data-position="…"]`, `.toaster-viewport:not([data-position])` | `top-left`, `top-center`, `top-right`, `bottom-left`, `bottom-center`; `bottom-right` (default) |
+
+**States**
+
+| Selector | Values |
+| --- | --- |
+| `.toaster-list[data-expanded]` | *present or absent* |
+| `.toaster-list[data-stacked]` | *present or absent* |
+
+### sl:toast
+
+Styling hooks of `<sl:toast>`.
+
+**Parts**
+
+| Class | Element |
+| --- | --- |
+| `.toast` | `<li>` |
+| `.toast-close` | `<button>` |
+| `.toast-content` | `<div>` |
+| `.toast-description` | `<div>` |
+| `.toast-title` | `<div>` |
+
+**Props**
+
+| Prop | Selector | Values |
+| --- | --- | --- |
+| `variant` | `.toast[data-variant="…"]`, `.toast:not([data-variant])` | `success`, `info`, `warning`, `error`; `default` (default) |
+
+**States**
+
+| Selector | Values |
+| --- | --- |
+| `.toast[data-behind]` | *present or absent* |
+| `.toast[data-hidden]` | *present or absent* |
+| `.toast[data-removed]` | *present or absent* |
+
 ## JavaScript
 
 A small Alpine component, `slToaster`, is on `<sl:toaster>`: it renders as

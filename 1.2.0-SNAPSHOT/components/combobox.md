@@ -516,6 +516,81 @@ Attributes of `<sl:combobox-separator>`: A line between items or groups of a `sl
 
 `sl:combobox-separator` declares no props; every attribute passes through.
 
+## Styling hooks
+
+The classes and attributes your own CSS can select to restyle the component, as explained in
+[your own CSS rules](https://shadleaf.dev/1.2.0-SNAPSHOT/guides/adjustability.md#5-your-own-css-rules).
+
+### sl:combobox
+
+Styling hooks of `<sl:combobox>`.
+
+**Parts**
+
+| Class | Element |
+| --- | --- |
+| `.combobox` | `<div>` |
+| `.combobox-chip` | `<span>` |
+| `.combobox-chip-remove` | `<button>` |
+| `.combobox-clear` | `<button>` |
+| `.combobox-content` | `<div>` |
+| `.combobox-control` | `<div>` |
+| `.combobox-empty` | `<div>` |
+| `.combobox-icon` | `<svg>` |
+| `.combobox-input` | `<input>` |
+| `.combobox-list` | `<div>` |
+| `.combobox-select` | `<select>` |
+| `.combobox-status` | `<div>` |
+| `.combobox-trigger` | `<button>` |
+
+**Props**
+
+| Prop | Selector | Values |
+| --- | --- | --- |
+| `multiple` | `.combobox[data-multiple="…"]`, `.combobox:not([data-multiple])` | `true`; `false` (default) |
+
+**States**
+
+| Selector | Values |
+| --- | --- |
+| `.combobox[data-enhanced]` | *present or absent* |
+| `.combobox-input[aria-expanded="…"]` | `false` |
+| `.combobox-select[aria-invalid="…"]` | `true` |
+| `.combobox-trigger[aria-expanded="…"]` | `false` |
+
+### sl:combobox-item
+
+Styling hooks of `<sl:combobox-item>`.
+
+**Parts**
+
+| Class | Element |
+| --- | --- |
+| `.combobox-item` | `<option>` |
+| `.combobox-item-indicator` | `<svg>` |
+
+**States**
+
+| Selector | Values |
+| --- | --- |
+| `.combobox-item[aria-disabled="…"]` | `true` |
+| `.combobox-item[aria-selected="…"]` | `true` |
+| `.combobox-item[data-active]` | *present or absent* |
+
+### sl:combobox-group
+
+`sl:combobox-group` has no styling hooks of its own: style the components it renders or holds.
+
+### sl:combobox-separator
+
+Styling hooks of `<sl:combobox-separator>`.
+
+**Parts**
+
+| Class | Element |
+| --- | --- |
+| `.combobox-separator` | `<hr>` |
+
 ## JavaScript
 
 A small Alpine component, `slCombobox`, sits on the wrapper: `<div class="combobox" x-data="slCombobox">`.

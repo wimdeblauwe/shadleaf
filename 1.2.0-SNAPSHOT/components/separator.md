@@ -60,3 +60,22 @@ Attributes of `<sl:separator>`: A thin line between content. A vertical one stre
 | `decorative` | *boolean* | `true` | Hide the line from assistive technology, as most separators only draw a line. With `decorative="false"` it is announced as a separator, for one that divides content into groups. |
 
 Every prop can also be set from an expression: `th:orientation="${...}"`. Any other attribute passes through to the rendered element, and `class` is appended.
+
+## Styling hooks
+
+The classes and attributes your own CSS can select to restyle the component, as explained in
+[your own CSS rules](https://shadleaf.dev/1.2.0-SNAPSHOT/guides/adjustability.md#5-your-own-css-rules).
+
+Styling hooks of `<sl:separator>`.
+
+**Parts**
+
+| Class | Element |
+| --- | --- |
+| `.separator` | `<div>` |
+
+**Props**
+
+| Prop | Selector | Values |
+| --- | --- | --- |
+| `orientation` | `.separator[data-orientation="…"]`, `.separator:not([data-orientation])` | `vertical`; `horizontal` (default) |

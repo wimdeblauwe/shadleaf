@@ -146,3 +146,44 @@ Attributes of `<sl:avatar-image>`: The picture inside `sl:avatar`. Pass `src` or
 Attributes of `<sl:avatar-fallback>`: What `sl:avatar` shows when its image has no `src`, while it loads and when it fails to load: usually the person's initials, or an `sl:icon`.
 
 `sl:avatar-fallback` declares no props; every attribute passes through.
+
+## Styling hooks
+
+The classes and attributes your own CSS can select to restyle the component, as explained in
+[your own CSS rules](https://shadleaf.dev/1.2.0-SNAPSHOT/guides/adjustability.md#5-your-own-css-rules).
+
+### sl:avatar
+
+Styling hooks of `<sl:avatar>`.
+
+**Parts**
+
+| Class | Element |
+| --- | --- |
+| `.avatar` | `<span>` |
+
+**Props**
+
+| Prop | Selector | Values |
+| --- | --- | --- |
+| `size` | `.avatar[data-size="…"]`, `.avatar:not([data-size])` | `sm`, `lg`; `default` (default) |
+
+### sl:avatar-image
+
+Styling hooks of `<sl:avatar-image>`.
+
+**Parts**
+
+| Class | Element |
+| --- | --- |
+| `.avatar-image` | `<img>` |
+
+### sl:avatar-fallback
+
+Styling hooks of `<sl:avatar-fallback>`.
+
+**Parts**
+
+| Class | Element |
+| --- | --- |
+| `.avatar-fallback` | `<span>` |

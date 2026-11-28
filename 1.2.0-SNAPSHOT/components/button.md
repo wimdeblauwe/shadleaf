@@ -206,3 +206,37 @@ Attributes of `<sl:button>`: A button, or with `as="a"` an anchor that looks the
 | `loading` | *boolean* | — | Show a spinner, announce the busy state and disable the button. |
 
 Every prop can also be set from an expression: `th:variant="${...}"`. Any other attribute passes through to the rendered element, and `class` is appended. An `aria-label` or `aria-labelledby` is required when `size` is `icon` or `icon-xs` or `icon-sm` or `icon-lg`; rendering fails without one.
+
+## Styling hooks
+
+The classes and attributes your own CSS can select to restyle the component, as explained in
+[your own CSS rules](https://shadleaf.dev/1.2.0-SNAPSHOT/guides/adjustability.md#5-your-own-css-rules).
+
+Styling hooks of `<sl:button>`.
+
+**Parts**
+
+| Class | Element |
+| --- | --- |
+| `.button` | `<a>`, `<button>`, `<label>`, `<summary>` |
+| `.button-icon` | `<span>` |
+| `.button-spinner` | `<svg>` |
+
+**Props**
+
+| Prop | Selector | Values |
+| --- | --- | --- |
+| `size` | `.button[data-size="…"]`, `.button:not([data-size])` | `xs`, `sm`, `lg`, `icon`, `icon-xs`, `icon-sm`, `icon-lg`; `default` (default) |
+| `variant` | `.button[data-variant="…"]`, `.button:not([data-variant])` | `outline`, `ghost`, `destructive`, `secondary`, `link`; `default` (default) |
+
+**States**
+
+| Selector | Values |
+| --- | --- |
+| `.button[aria-current="…"]` | `page` |
+| `.button[aria-disabled="…"]` | `true` |
+| `.button[aria-expanded="…"]` | `true` |
+| `.button[aria-haspopup="…"]` | `dialog`, `menu` |
+| `.button[aria-invalid="…"]` | `true` |
+| `.button[data-empty="…"]` | `true` |
+| `.button-icon[data-icon="…"]` | `inline-end`, `inline-start` |

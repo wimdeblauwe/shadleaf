@@ -74,3 +74,22 @@ As the [input](https://shadleaf.dev/1.2.0-SNAPSHOT/components/input.md#read-only
 Attributes of `<sl:textarea>`: A multi-line text input that grows with its content where the browser supports it. The content is the initial text, unless `th:field` sets it. Every attribute that is not a prop passes through; `class` is appended to `textarea`. With `th:field`, the textarea is marked `aria-invalid` when its field has errors. In a `sl:field`, it takes the field's `th:field`, id and `aria-describedby`.
 
 `sl:textarea` declares no props; every attribute passes through.
+
+## Styling hooks
+
+The classes and attributes your own CSS can select to restyle the component, as explained in
+[your own CSS rules](https://shadleaf.dev/1.2.0-SNAPSHOT/guides/adjustability.md#5-your-own-css-rules).
+
+Styling hooks of `<sl:textarea>`.
+
+**Parts**
+
+| Class | Element |
+| --- | --- |
+| `.textarea` | `<textarea>` |
+
+**States**
+
+| Selector | Values |
+| --- | --- |
+| `.textarea[aria-invalid="…"]` | `true` |

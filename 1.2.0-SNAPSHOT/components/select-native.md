@@ -113,3 +113,30 @@ Attributes of `<sl:native-select>`: The browser's own `select`, styled, with its
 | `size` | `sm`, `default` | `default` | Height of the select. It replaces HTML's `size` attribute, which turns a select into a list box. |
 
 Every prop can also be set from an expression: `th:size="${...}"`. Any other attribute passes through to the rendered element, and `class` is appended.
+
+## Styling hooks
+
+The classes and attributes your own CSS can select to restyle the component, as explained in
+[your own CSS rules](https://shadleaf.dev/1.2.0-SNAPSHOT/guides/adjustability.md#5-your-own-css-rules).
+
+Styling hooks of `<sl:native-select>`.
+
+**Parts**
+
+| Class | Element |
+| --- | --- |
+| `.native-select` | `<select>` |
+| `.native-select-icon` | `<svg>` |
+| `.native-select-wrapper` | `<div>` |
+
+**Props**
+
+| Prop | Selector | Values |
+| --- | --- | --- |
+| `size` | `.native-select-wrapper[data-size="…"]`, `.native-select-wrapper:not([data-size])` | `sm`; `default` (default) |
+
+**States**
+
+| Selector | Values |
+| --- | --- |
+| `.native-select[aria-invalid="…"]` | `true` |

@@ -113,7 +113,7 @@ page ends with its attribute table (props, allowed values, defaults); the exampl
 
 ## Guides
 
-- [The adjustability ladder](https://shadleaf.dev/1.2.0-SNAPSHOT/guides/adjustability.md): Five ways to make the components your own, from a prop to owning the template.
+- [The adjustability ladder](https://shadleaf.dev/1.2.0-SNAPSHOT/guides/adjustability.md): Six ways to make the components your own, from a prop to owning the template.
 - [Content-Security-Policy](https://shadleaf.dev/1.2.0-SNAPSHOT/guides/csp.md): Run Shadleaf under a strict CSP, with a nonce or a hash, and no 'unsafe-inline'.
 - [Spring Security](https://shadleaf.dev/1.2.0-SNAPSHOT/guides/spring-security.md): The one matcher the library's assets need, the signed-in user in templates (#slUser), and htmx requests after the session expired.
 - [Signing in with OAuth2](https://shadleaf.dev/1.2.0-SNAPSHOT/guides/oauth2.md): Keycloak (OpenID Connect, signing out at Keycloak too) and GitHub as the way users sign in, and what the user menu shows for each.

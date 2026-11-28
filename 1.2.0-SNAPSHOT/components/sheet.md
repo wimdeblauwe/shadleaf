@@ -410,6 +410,88 @@ Attributes of `<sl:sheet-footer>`: The bottom of a `sl:sheet`, for its actions, 
 
 Every prop can also be set from an expression: `th:show-close-button="${...}"`. Any other attribute passes through to the rendered element, and `class` is appended.
 
+## Styling hooks
+
+The classes and attributes your own CSS can select to restyle the component, as explained in
+[your own CSS rules](https://shadleaf.dev/1.2.0-SNAPSHOT/guides/adjustability.md#5-your-own-css-rules).
+
+### sl:sheet
+
+Styling hooks of `<sl:sheet>`.
+
+**Parts**
+
+| Class | Element |
+| --- | --- |
+| `.sheet` | `<dialog>` |
+| `.sheet-close` | `<button>` |
+
+**Props**
+
+| Prop | Selector | Values |
+| --- | --- | --- |
+| `side` | `.sheet[data-side="…"]`, `.sheet:not([data-side])` | `top`, `bottom`, `left`; `right` (default) |
+
+### sl:sheet-header
+
+Styling hooks of `<sl:sheet-header>`.
+
+**Parts**
+
+| Class | Element |
+| --- | --- |
+| `.sheet-header` | `<div>` |
+
+### sl:sheet-title
+
+Styling hooks of `<sl:sheet-title>`.
+
+**Parts**
+
+| Class | Element |
+| --- | --- |
+| `.sheet-title` | `<div>` |
+
+### sl:sheet-description
+
+Styling hooks of `<sl:sheet-description>`.
+
+**Parts**
+
+| Class | Element |
+| --- | --- |
+| `.sheet-description` | `<div>` |
+
+### sl:sheet-body
+
+Styling hooks of `<sl:sheet-body>`.
+
+**Parts**
+
+| Class | Element |
+| --- | --- |
+| `.sheet-body` | `<div>` |
+| `.sheet-body-content` | `<div>` |
+| `.sheet-body-error` | `<div>` |
+| `.sheet-body-loading` | `<div>` |
+| `.sheet-body-spinner` | `<svg>` |
+
+**States**
+
+| Selector | Values |
+| --- | --- |
+| `.sheet-body[data-loading="…"]` | `true` |
+
+### sl:sheet-footer
+
+Styling hooks of `<sl:sheet-footer>`.
+
+**Parts**
+
+| Class | Element |
+| --- | --- |
+| `.sheet-footer` | `<div>` |
+
 ## JavaScript
 
 A sheet uses the dialog's Alpine component, `slDialog`; see [Dialog](https://shadleaf.dev/1.2.0-SNAPSHOT/components/dialog.md#javascript).

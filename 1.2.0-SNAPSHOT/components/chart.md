@@ -424,6 +424,60 @@ Attributes of `<sl:chart-area>`: One series of a `sl:chart`, drawn as a filled a
 
 Every prop can also be set from an expression: `th:key="${...}"`. Any other attribute passes through to the rendered element, and `class` is appended.
 
+## Styling hooks
+
+The classes and attributes your own CSS can select to restyle the component, as explained in
+[your own CSS rules](https://shadleaf.dev/1.2.0-SNAPSHOT/guides/adjustability.md#5-your-own-css-rules).
+
+### sl:chart
+
+Styling hooks of `<sl:chart>`.
+
+**Parts**
+
+| Class | Element |
+| --- | --- |
+| `.chart` | `<sl-chart>` |
+| `.chart-skeleton` | `<div>` |
+
+**States**
+
+| Selector | Values |
+| --- | --- |
+| `.chart[data-ready]` | *present or absent* |
+
+### sl:chart-grid
+
+`sl:chart-grid` has no styling hooks of its own: style the components it renders or holds.
+
+### sl:chart-x-axis
+
+`sl:chart-x-axis` has no styling hooks of its own: style the components it renders or holds.
+
+### sl:chart-y-axis
+
+`sl:chart-y-axis` has no styling hooks of its own: style the components it renders or holds.
+
+### sl:chart-tooltip
+
+`sl:chart-tooltip` has no styling hooks of its own: style the components it renders or holds.
+
+### sl:chart-legend
+
+`sl:chart-legend` has no styling hooks of its own: style the components it renders or holds.
+
+### sl:chart-bar
+
+`sl:chart-bar` has no styling hooks of its own: style the components it renders or holds.
+
+### sl:chart-line
+
+`sl:chart-line` has no styling hooks of its own: style the components it renders or holds.
+
+### sl:chart-area
+
+`sl:chart-area` has no styling hooks of its own: style the components it renders or holds.
+
 ## JavaScript
 
 The chart is the one component that is no Alpine component: Recharts is a React library, and Shadleaf runs it on

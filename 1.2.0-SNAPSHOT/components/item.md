@@ -374,3 +374,128 @@ Every prop can also be set from an expression: `th:layout="${...}"`. Any other a
 Attributes of `<sl:item-separator>`: A horizontal line between the items of an `sl:item-group`: an `sl:separator`, decorative by default. Any attribute passes through to it.
 
 `sl:item-separator` declares no props; every attribute passes through.
+
+## Styling hooks
+
+The classes and attributes your own CSS can select to restyle the component, as explained in
+[your own CSS rules](https://shadleaf.dev/1.2.0-SNAPSHOT/guides/adjustability.md#5-your-own-css-rules).
+
+### sl:item
+
+Styling hooks of `<sl:item>`.
+
+**Parts**
+
+| Class | Element |
+| --- | --- |
+| `.item` | `<a>`, `<div>` |
+| `.item-listitem` | `<div>` |
+
+**Props**
+
+| Prop | Selector | Values |
+| --- | --- | --- |
+| `size` | `.item[data-size="…"]`, `.item:not([data-size])` | `sm`, `xs`; `default` (default) |
+| `variant` | `.item[data-variant="…"]`, `.item:not([data-variant])` | `outline`, `muted`; `default` (default) |
+
+### sl:item-media
+
+Styling hooks of `<sl:item-media>`.
+
+**Parts**
+
+| Class | Element |
+| --- | --- |
+| `.item-media` | `<div>` |
+
+**Props**
+
+| Prop | Selector | Values |
+| --- | --- | --- |
+| `variant` | `.item-media[data-variant="…"]`, `.item-media:not([data-variant])` | `icon`, `image`; `default` (default) |
+
+### sl:item-content
+
+Styling hooks of `<sl:item-content>`.
+
+**Parts**
+
+| Class | Element |
+| --- | --- |
+| `.item-content` | `<div>` |
+
+### sl:item-title
+
+Styling hooks of `<sl:item-title>`.
+
+**Parts**
+
+| Class | Element |
+| --- | --- |
+| `.item-title` | `<div>` |
+
+### sl:item-description
+
+Styling hooks of `<sl:item-description>`.
+
+**Parts**
+
+| Class | Element |
+| --- | --- |
+| `.item-description` | `<p>` |
+
+### sl:item-actions
+
+Styling hooks of `<sl:item-actions>`.
+
+**Parts**
+
+| Class | Element |
+| --- | --- |
+| `.item-actions` | `<div>` |
+
+### sl:item-header
+
+Styling hooks of `<sl:item-header>`.
+
+**Parts**
+
+| Class | Element |
+| --- | --- |
+| `.item-header` | `<div>` |
+
+### sl:item-footer
+
+Styling hooks of `<sl:item-footer>`.
+
+**Parts**
+
+| Class | Element |
+| --- | --- |
+| `.item-footer` | `<div>` |
+
+### sl:item-group
+
+Styling hooks of `<sl:item-group>`.
+
+**Parts**
+
+| Class | Element |
+| --- | --- |
+| `.item-group` | `<div>` |
+
+**Props**
+
+| Prop | Selector | Values |
+| --- | --- | --- |
+| `layout` | `.item-group[data-layout="…"]`, `.item-group:not([data-layout])` | `grid`; `list` (default) |
+
+### sl:item-separator
+
+Styling hooks of `<sl:item-separator>`.
+
+**Parts**
+
+| Class | Element |
+| --- | --- |
+| `.item-separator` | `<div>` |

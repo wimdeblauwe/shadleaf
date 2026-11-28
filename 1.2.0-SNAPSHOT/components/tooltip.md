@@ -154,6 +154,45 @@ Attributes of `<sl:tooltip-content>`: The text of a `sl:tooltip` (`role="tooltip
 
 Every prop can also be set from an expression: `th:side="${...}"`. Any other attribute passes through to the rendered element, and `class` is appended.
 
+## Styling hooks
+
+The classes and attributes your own CSS can select to restyle the component, as explained in
+[your own CSS rules](https://shadleaf.dev/1.2.0-SNAPSHOT/guides/adjustability.md#5-your-own-css-rules).
+
+### sl:tooltip
+
+Styling hooks of `<sl:tooltip>`.
+
+**Parts**
+
+| Class | Element |
+| --- | --- |
+| `.tooltip` | `<span>` |
+| `.tooltip-arrow` | `<span>` |
+
+### sl:tooltip-content
+
+Styling hooks of `<sl:tooltip-content>`.
+
+**Parts**
+
+| Class | Element |
+| --- | --- |
+| `.tooltip-content` | `<span>` |
+
+**Props**
+
+| Prop | Selector | Values |
+| --- | --- | --- |
+| `align` | `.tooltip-content[data-align="…"]`, `.tooltip-content:not([data-align])` | `start`, `end`; `center` (default) |
+| `side` | `.tooltip-content[data-side="…"]`, `.tooltip-content:not([data-side])` | `right`, `bottom`, `left`; `top` (default) |
+
+**States**
+
+| Selector | Values |
+| --- | --- |
+| `.tooltip-content[data-placed="…"]` | `bottom`, `left`, `right`, `top` |
+
 ## JavaScript
 
 The tooltip is shown and hidden by a small Alpine component, `slTooltip`: `<sl:tooltip>` renders as

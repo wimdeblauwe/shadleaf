@@ -104,3 +104,30 @@ Attributes of `<sl:toggle>`: A button that is on or off: a checkbox drawn as a b
 | `size` | `sm`, `default`, `lg` | `default` | Size of the toggle. |
 
 Every prop can also be set from an expression: `th:variant="${...}"`. Any other attribute passes through to the rendered element, and `class` is appended.
+
+## Styling hooks
+
+The classes and attributes your own CSS can select to restyle the component, as explained in
+[your own CSS rules](https://shadleaf.dev/1.2.0-SNAPSHOT/guides/adjustability.md#5-your-own-css-rules).
+
+Styling hooks of `<sl:toggle>`.
+
+**Parts**
+
+| Class | Element |
+| --- | --- |
+| `.toggle` | `<label>` |
+| `.toggle-input` | `<input>` |
+
+**Props**
+
+| Prop | Selector | Values |
+| --- | --- | --- |
+| `size` | `.toggle[data-size="…"]`, `.toggle:not([data-size])` | `sm`, `lg`; `default` (default) |
+| `variant` | `.toggle[data-variant="…"]`, `.toggle:not([data-variant])` | `outline`; `default` (default) |
+
+**States**
+
+| Selector | Values |
+| --- | --- |
+| `.toggle-input[aria-invalid="…"]` | `true` |

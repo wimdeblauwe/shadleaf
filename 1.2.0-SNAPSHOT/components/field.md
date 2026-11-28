@@ -415,3 +415,112 @@ Every prop can also be set from an expression: `th:variant="${...}"`. Any other 
 Attributes of `<sl:field-group>`: Stacks `sl:field`s and `sl:field-set`s with even spacing. Fields with `orientation="responsive"` inside it go side by side when it is wide enough.
 
 `sl:field-group` declares no props; every attribute passes through.
+
+## Styling hooks
+
+The classes and attributes your own CSS can select to restyle the component, as explained in
+[your own CSS rules](https://shadleaf.dev/1.2.0-SNAPSHOT/guides/adjustability.md#5-your-own-css-rules).
+
+### sl:field
+
+Styling hooks of `<sl:field>`.
+
+**Parts**
+
+| Class | Element |
+| --- | --- |
+| `.field` | `<div>` |
+
+**Props**
+
+| Prop | Selector | Values |
+| --- | --- | --- |
+| `orientation` | `.field[data-orientation="…"]`, `.field:not([data-orientation])` | `horizontal`, `responsive`; `vertical` (default) |
+
+**States**
+
+| Selector | Values |
+| --- | --- |
+| `.field[data-invalid="…"]` | `true` |
+
+### sl:field-label
+
+Styling hooks of `<sl:field-label>`.
+
+**Parts**
+
+| Class | Element |
+| --- | --- |
+| `.field-label` | `<label>` |
+
+### sl:field-description
+
+Styling hooks of `<sl:field-description>`.
+
+**Parts**
+
+| Class | Element |
+| --- | --- |
+| `.field-description` | `<p>` |
+
+### sl:field-error
+
+Styling hooks of `<sl:field-error>`.
+
+**Parts**
+
+| Class | Element |
+| --- | --- |
+| `.field-error` | `<div>` |
+
+### sl:field-content
+
+Styling hooks of `<sl:field-content>`.
+
+**Parts**
+
+| Class | Element |
+| --- | --- |
+| `.field-content` | `<div>` |
+
+### sl:field-set
+
+Styling hooks of `<sl:field-set>`.
+
+**Parts**
+
+| Class | Element |
+| --- | --- |
+| `.field-set` | `<fieldset>` |
+
+**States**
+
+| Selector | Values |
+| --- | --- |
+| `.field-set[data-invalid="…"]` | `true` |
+
+### sl:field-legend
+
+Styling hooks of `<sl:field-legend>`.
+
+**Parts**
+
+| Class | Element |
+| --- | --- |
+| `.field-legend` | `<legend>` |
+
+**Props**
+
+| Prop | Selector | Values |
+| --- | --- | --- |
+| `variant` | `.field-legend[data-variant="…"]`, `.field-legend:not([data-variant])` | `label`; `legend` (default) |
+
+### sl:field-group
+
+Styling hooks of `<sl:field-group>`.
+
+**Parts**
+
+| Class | Element |
+| --- | --- |
+| `.field-group` | `<div>` |

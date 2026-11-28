@@ -81,3 +81,16 @@ Attributes of `<sl:skip-link>`: A link past the navigation to the page's content
 | `for` | *string* | `main` | The `id` of the element it skips to, usually the `main`. |
 
 Every prop can also be set from an expression: `th:for="${...}"`. Any other attribute passes through to the rendered element, and `class` is appended.
+
+## Styling hooks
+
+The classes and attributes your own CSS can select to restyle the component, as explained in
+[your own CSS rules](https://shadleaf.dev/1.2.0-SNAPSHOT/guides/adjustability.md#5-your-own-css-rules).
+
+Styling hooks of `<sl:skip-link>`.
+
+**Parts**
+
+| Class | Element |
+| --- | --- |
+| `.skip-link` | `<a>` |

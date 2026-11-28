@@ -303,6 +303,70 @@ Attributes of `<sl:tabs-content>`: The panel of one tab of a `sl:tabs`, labelled
 
 Every prop can also be set from an expression: `th:tab="${...}"`. Any other attribute passes through to the rendered element, and `class` is appended.
 
+## Styling hooks
+
+The classes and attributes your own CSS can select to restyle the component, as explained in
+[your own CSS rules](https://shadleaf.dev/1.2.0-SNAPSHOT/guides/adjustability.md#5-your-own-css-rules).
+
+### sl:tabs
+
+Styling hooks of `<sl:tabs>`.
+
+**Parts**
+
+| Class | Element |
+| --- | --- |
+| `.tabs` | `<div>` |
+
+**Props**
+
+| Prop | Selector | Values |
+| --- | --- | --- |
+| `orientation` | `.tabs[data-orientation="…"]`, `.tabs:not([data-orientation])` | `vertical`; `horizontal` (default) |
+
+### sl:tabs-list
+
+Styling hooks of `<sl:tabs-list>`.
+
+**Parts**
+
+| Class | Element |
+| --- | --- |
+| `.tabs-list` | `<div>` |
+
+**Props**
+
+| Prop | Selector | Values |
+| --- | --- | --- |
+| `variant` | `.tabs-list[data-variant="…"]`, `.tabs-list:not([data-variant])` | `line`; `default` (default) |
+
+### sl:tabs-trigger
+
+Styling hooks of `<sl:tabs-trigger>`.
+
+**Parts**
+
+| Class | Element |
+| --- | --- |
+| `.tabs-trigger` | `<a>`, `<button>` |
+
+**States**
+
+| Selector | Values |
+| --- | --- |
+| `.tabs-trigger[aria-disabled="…"]` | `true` |
+| `.tabs-trigger[aria-selected="…"]` | `false`, `true` |
+
+### sl:tabs-content
+
+Styling hooks of `<sl:tabs-content>`.
+
+**Parts**
+
+| Class | Element |
+| --- | --- |
+| `.tabs-content` | `<div>` |
+
 ## JavaScript
 
 A small Alpine component, `slTabs`, is on `<sl:tabs>`: it renders as

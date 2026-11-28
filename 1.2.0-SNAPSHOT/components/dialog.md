@@ -340,6 +340,82 @@ Attributes of `<sl:dialog-footer>`: The bottom of a `sl:dialog`, for its actions
 
 Every prop can also be set from an expression: `th:show-close-button="${...}"`. Any other attribute passes through to the rendered element, and `class` is appended.
 
+## Styling hooks
+
+The classes and attributes your own CSS can select to restyle the component, as explained in
+[your own CSS rules](https://shadleaf.dev/1.2.0-SNAPSHOT/guides/adjustability.md#5-your-own-css-rules).
+
+### sl:dialog
+
+Styling hooks of `<sl:dialog>`.
+
+**Parts**
+
+| Class | Element |
+| --- | --- |
+| `.dialog` | `<dialog>` |
+| `.dialog-close` | `<button>` |
+
+### sl:dialog-header
+
+Styling hooks of `<sl:dialog-header>`.
+
+**Parts**
+
+| Class | Element |
+| --- | --- |
+| `.dialog-header` | `<div>` |
+
+### sl:dialog-title
+
+Styling hooks of `<sl:dialog-title>`.
+
+**Parts**
+
+| Class | Element |
+| --- | --- |
+| `.dialog-title` | `<div>` |
+
+### sl:dialog-description
+
+Styling hooks of `<sl:dialog-description>`.
+
+**Parts**
+
+| Class | Element |
+| --- | --- |
+| `.dialog-description` | `<div>` |
+
+### sl:dialog-body
+
+Styling hooks of `<sl:dialog-body>`.
+
+**Parts**
+
+| Class | Element |
+| --- | --- |
+| `.dialog-body` | `<div>` |
+| `.dialog-body-content` | `<div>` |
+| `.dialog-body-error` | `<div>` |
+| `.dialog-body-loading` | `<div>` |
+| `.dialog-body-spinner` | `<svg>` |
+
+**States**
+
+| Selector | Values |
+| --- | --- |
+| `.dialog-body[data-loading="…"]` | `true` |
+
+### sl:dialog-footer
+
+Styling hooks of `<sl:dialog-footer>`.
+
+**Parts**
+
+| Class | Element |
+| --- | --- |
+| `.dialog-footer` | `<div>` |
+
 ## JavaScript
 
 A small Alpine component, `slDialog`, adds what the browser's `<dialog>` cannot do: `<sl:dialog>` renders as

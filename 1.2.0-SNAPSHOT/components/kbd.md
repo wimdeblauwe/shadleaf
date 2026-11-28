@@ -96,3 +96,28 @@ Attributes of `<sl:kbd>`: A key on the keyboard, as text (`Ctrl`) or an `sl:icon
 Attributes of `<sl:kbd-group>`: A key combination: `sl:kbd` elements, with any text between them (such as `+`). HTML nests the keys of a combination in an outer `kbd`, as this does.
 
 `sl:kbd-group` declares no props; every attribute passes through.
+
+## Styling hooks
+
+The classes and attributes your own CSS can select to restyle the component, as explained in
+[your own CSS rules](https://shadleaf.dev/1.2.0-SNAPSHOT/guides/adjustability.md#5-your-own-css-rules).
+
+### sl:kbd
+
+Styling hooks of `<sl:kbd>`.
+
+**Parts**
+
+| Class | Element |
+| --- | --- |
+| `.kbd` | `<kbd>` |
+
+### sl:kbd-group
+
+Styling hooks of `<sl:kbd-group>`.
+
+**Parts**
+
+| Class | Element |
+| --- | --- |
+| `.kbd-group` | `<kbd>` |

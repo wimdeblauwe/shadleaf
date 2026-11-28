@@ -121,3 +121,22 @@ Attributes of `<sl:input>`: A text input. Every attribute that is not a prop (`t
 | `type` | `text`, `email`, `password`, `number`, `search`, `tel`, `url`, `date`, `datetime-local`, `month`, `week`, `time`, `file` | `text` | Type of the input. Checkboxes and radio buttons have components of their own. |
 
 Every prop can also be set from an expression: `th:type="${...}"`. Any other attribute passes through to the rendered element, and `class` is appended.
+
+## Styling hooks
+
+The classes and attributes your own CSS can select to restyle the component, as explained in
+[your own CSS rules](https://shadleaf.dev/1.2.0-SNAPSHOT/guides/adjustability.md#5-your-own-css-rules).
+
+Styling hooks of `<sl:input>`.
+
+**Parts**
+
+| Class | Element |
+| --- | --- |
+| `.input` | `<input>` |
+
+**States**
+
+| Selector | Values |
+| --- | --- |
+| `.input[aria-invalid="…"]` | `true` |
