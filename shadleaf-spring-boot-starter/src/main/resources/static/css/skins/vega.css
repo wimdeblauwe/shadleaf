@@ -1730,27 +1730,87 @@
   }
 
   /*
-    Toast: Sonner's look as shadcn sets it up (the popover's colours, a border, 13px type, a shadow). Only the icon tells
-    the variants apart, as in shadcn; an error's icon takes the destructive colour.
+    Toast: Sonner's look as shadcn sets it up (the popover's colours, a border, 13px type, a shadow). The icon tells the
+    variants apart by its shape and its colour (--success-icon, ...); with the toaster's rich-colors, as Sonner's
+    richColors, the background, border, text and close button take the variant's colours too.
   */
   .toast {
     @apply gap-1.5 border bg-popover p-4 text-[13px] text-popover-foreground shadow-lg
       focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50 rounded-2xl;
   }
 
+  /* Centred on the title's first line (leading-normal, 1.5em), not on the whole toast. */
   .toast > svg {
     @apply size-4;
+    margin-block-start: calc((1.5em - 1rem) / 2);
   }
 
-  .toast:not([data-variant]) > svg,
-  .toast[data-variant='success'] > svg,
-  .toast[data-variant='info'] > svg,
-  .toast[data-variant='warning'] > svg {
+  .toast:not([data-variant]) > svg {
     @apply text-current;
   }
 
+  .toast[data-variant='success'] > svg {
+    @apply text-success-icon;
+  }
+
+  .toast[data-variant='info'] > svg {
+    @apply text-info-icon;
+  }
+
+  .toast[data-variant='warning'] > svg {
+    @apply text-warning-icon;
+  }
+
   .toast[data-variant='error'] > svg {
-    @apply text-destructive-legible;
+    @apply text-error-icon;
+  }
+
+  .toaster-viewport[data-rich-colors='true'] > .toaster-list > .toast[data-variant='success'] {
+    @apply border-success-border bg-success-bg text-success-text focus-visible:border-ring;
+  }
+
+  .toaster-viewport[data-rich-colors='true'] > .toaster-list > .toast[data-variant='success'] > .toast-content > .toast-description {
+    @apply text-success-description;
+  }
+
+  .toaster-viewport[data-rich-colors='true'] > .toaster-list > .toast[data-variant='success'] > .toast-close {
+    @apply text-success-close hover:bg-success-close/10 hover:text-success-close;
+  }
+
+  .toaster-viewport[data-rich-colors='true'] > .toaster-list > .toast[data-variant='info'] {
+    @apply border-info-border bg-info-bg text-info-text focus-visible:border-ring;
+  }
+
+  .toaster-viewport[data-rich-colors='true'] > .toaster-list > .toast[data-variant='info'] > .toast-content > .toast-description {
+    @apply text-info-description;
+  }
+
+  .toaster-viewport[data-rich-colors='true'] > .toaster-list > .toast[data-variant='info'] > .toast-close {
+    @apply text-info-close hover:bg-info-close/10 hover:text-info-close;
+  }
+
+  .toaster-viewport[data-rich-colors='true'] > .toaster-list > .toast[data-variant='warning'] {
+    @apply border-warning-border bg-warning-bg text-warning-text focus-visible:border-ring;
+  }
+
+  .toaster-viewport[data-rich-colors='true'] > .toaster-list > .toast[data-variant='warning'] > .toast-content > .toast-description {
+    @apply text-warning-description;
+  }
+
+  .toaster-viewport[data-rich-colors='true'] > .toaster-list > .toast[data-variant='warning'] > .toast-close {
+    @apply text-warning-close hover:bg-warning-close/10 hover:text-warning-close;
+  }
+
+  .toaster-viewport[data-rich-colors='true'] > .toaster-list > .toast[data-variant='error'] {
+    @apply border-error-border bg-error-bg text-error-text focus-visible:border-ring;
+  }
+
+  .toaster-viewport[data-rich-colors='true'] > .toaster-list > .toast[data-variant='error'] > .toast-content > .toast-description {
+    @apply text-error-description;
+  }
+
+  .toaster-viewport[data-rich-colors='true'] > .toaster-list > .toast[data-variant='error'] > .toast-close {
+    @apply text-error-close hover:bg-error-close/10 hover:text-error-close;
   }
 
   .toast-content {

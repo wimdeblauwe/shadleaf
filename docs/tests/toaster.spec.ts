@@ -1,7 +1,7 @@
 import {expect, test, type Locator, type Page} from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
 import previews from '../src/generated/previews.json' with {type: 'json'};
-import {combinations, openShowcase} from './showcase';
+import {combinations, keepScenarios, openShowcase} from './showcase';
 import {openFixture, type Routes} from './fixture';
 
 // sl:toaster and sl:toast. On the showcase, in every skin and theme: toasts from every variant pass axe, show focus,
@@ -106,6 +106,109 @@ for (const {skin, theme} of combinations) {
       await expect(toasts(page)).toHaveCount(left);
     }
     await expect(trigger).toBeFocused();
+  });
+}
+
+/**
+ * The contrast of each toast's icon, and of its close button's, against the toast's background (WCAG's 3:1 for
+ * graphics; axe checks text only). The colours are read through a canvas, so color-mix() resolves to sRGB.
+ */
+async function iconContrasts(page: Page): Promise<{ variant: string, icon: number, close: number }[]> {
+  return toasts(page).evaluateAll(items => {
+    const canvas = document.createElement('canvas');
+    canvas.width = canvas.height = 1;
+    const context = canvas.getContext('2d', {willReadFrequently: true})!;
+    const rgb = (colour: string) => {
+      context.fillStyle = '#fff';
+      context.fillRect(0, 0, 1, 1);
+      context.fillStyle = colour;
+      context.fillRect(0, 0, 1, 1);
+      return [...context.getImageData(0, 0, 1, 1).data].slice(0, 3);
+    };
+    const luminance = (colour: number[]) => {
+      const [r, g, b] = colour.map(value => {
+        const channel = value / 255;
+        return channel <= 0.03928 ? channel / 12.92 : ((channel + 0.055) / 1.055) ** 2.4;
+      });
+      return 0.2126 * r + 0.7152 * g + 0.0722 * b;
+    };
+    const contrast = (a: string, b: string) => {
+      const [x, y] = [luminance(rgb(a)), luminance(rgb(b))];
+      return (Math.max(x, y) + 0.05) / (Math.min(x, y) + 0.05);
+    };
+    return items.map(item => {
+      const background = getComputedStyle(item).backgroundColor;
+      const icon = item.querySelector(':scope > svg');
+      return {
+        variant: (item as HTMLElement).dataset.variant ?? 'default',
+        icon: icon ? contrast(getComputedStyle(icon).color, background) : Infinity,
+        close: contrast(getComputedStyle(item.querySelector('.toast-close')!).color, background),
+      };
+    });
+  });
+}
+
+for (const {skin, theme} of combinations) {
+  test(`rich colours: every variant is coloured, passes axe and its icons stand out: ${skin}, ${theme}`, async ({page}) => {
+    await openShowcase(page, skin, theme);
+    // On the showcase the first toaster takes every event: keep the rich-colors one only.
+    await keepScenarios(page, ['[data-scenario="toaster--rich-colors"]']);
+    await page.waitForFunction(() => 'Alpine' in window);
+    const buttons = page.locator('[data-scenario="toaster--rich-colors"] .button:not(.toast-close)');
+    for (let i = 0; i < await buttons.count(); i++) {
+      await buttons.nth(i).click();
+    }
+    await expect(toasts(page)).toHaveCount(4);
+    await page.locator('.toaster-list').hover();
+    await settled(toasts(page).last());
+
+    const results = await new AxeBuilder({page}).include('.toaster-viewport').withTags(TAGS).analyze();
+    expect(results.violations.map(violation => `${violation.id}: ${violation.help}\n    ${
+        violation.nodes.map(node => node.target.join(' ')).join('\n    ')}`)).toEqual([]);
+
+    // Four backgrounds of their own, none of them the popover's.
+    const popover = await page.evaluate(() => {
+      const probe = document.body.appendChild(document.createElement('div'));
+      probe.style.backgroundColor = 'var(--popover)';
+      const colour = getComputedStyle(probe).backgroundColor;
+      probe.remove();
+      return colour;
+    });
+    const backgrounds = await toasts(page).evaluateAll(items => items.map(item => getComputedStyle(item).backgroundColor));
+    expect(new Set(backgrounds).size).toBe(4);
+    expect(backgrounds).not.toContain(popover);
+
+    for (const {variant, icon, close} of await iconContrasts(page)) {
+      expect(icon, `${variant}: icon`).toBeGreaterThanOrEqual(3);
+      expect(close, `${variant}: close button`).toBeGreaterThanOrEqual(3);
+    }
+  });
+
+  test(`without rich colours, only the icon is coloured: ${skin}, ${theme}`, async ({page}) => {
+    await openShowcase(page, skin, theme);
+    await keepScenarios(page, ['[data-scenario="toaster--variants"]']);
+    await page.waitForFunction(() => 'Alpine' in window);
+    const buttons = page.locator('[data-scenario="toaster--variants"] .button:not(.toast-close)');
+    for (let i = 0; i < await buttons.count(); i++) {
+      await buttons.nth(i).click();
+    }
+    await expect(toasts(page)).toHaveCount(5);
+    await page.locator('.toaster-list').hover();
+    await settled(toasts(page).last());
+
+    const colours = await toasts(page).evaluateAll(items => items.map(item => ({
+      background: getComputedStyle(item).backgroundColor,
+      text: getComputedStyle(item.querySelector('.toast-title')!).color,
+      icon: item.querySelector(':scope > svg') ? getComputedStyle(item.querySelector(':scope > svg')!).color : null,
+    })));
+    expect(new Set(colours.map(colour => colour.background)).size, 'one background').toBe(1);
+    expect(new Set(colours.map(colour => colour.text)).size, 'one text colour').toBe(1);
+    const icons = colours.slice(1).map(colour => colour.icon);
+    expect(new Set(icons).size, 'an icon colour per variant').toBe(4);
+    expect(icons).not.toContain(colours[0].text);
+    for (const {variant, icon} of (await iconContrasts(page)).slice(1)) {
+      expect(icon, `${variant}: icon`).toBeGreaterThanOrEqual(3);
+    }
   });
 }
 

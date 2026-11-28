@@ -14,7 +14,8 @@ for accessibility.
 - **Names.** The component and part names map one to one (`CardHeader` is `<sl:card-header>`), and so do the variant
   and size names (`variant="outline" size="sm"`). Porting an example is mostly a matter of renaming tags.
 - **Theme.** The colour tokens are shadcn's, verbatim: a theme from tweakcn or the shadcn theme generator drops in
-  unchanged.
+  unchanged. Shadleaf adds status colours, `--success`, `--info` and `--warning` next to `--destructive`, with defaults
+  for light and dark mode, so a theme without them still works (see [Toast](../components/toast/#rich-colours)).
 - **Styles.** The skins are shadcn's styles, all eight of them: `shadleaf.skin=vega` (the default), `nova`, `maia`,
   `lyra`, `mira`, `luma`, `sera` and `rhea`; [Skin](../guides/adjustability/#4-skin) lists them. One more is
   Shadleaf's own: `sketch`, which looks hand-drawn, for mockups.
@@ -642,7 +643,10 @@ same detail as Sonner's options: `{title, description, variant, duration}`. `toa
   toast has a close button (Sonner's `closeButton` is off by default), and there is no swipe to dismiss.
 - There is no action or cancel button: a toast goes away by itself, so it must not hold the only way to do something.
 - An error toast is announced at once (assertive); the others politely, as all of Sonner's are.
-- An error's icon takes the destructive colour; with Sonner every icon has the text colour unless `richColors` is on.
+- Every variant's icon has a colour of its own (green, blue, amber, red); with Sonner every icon has the text colour
+  unless `richColors` is on. `richColors` is `rich-colors` on `<sl:toaster>`, for the whole toaster only: not per
+  toast. Its colours are tokens (`--success-bg`, `--error-text`, ...) instead of Sonner's fixed ones, mixed from
+  `--success`, `--info`, `--warning` and `--destructive`, so a theme changes them too.
 - The toasts move into an open modal dialog, so one shown while a dialog is open can be used and is announced; a
   Sonner toast outside the dialog is inert there.
 

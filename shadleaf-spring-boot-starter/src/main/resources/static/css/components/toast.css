@@ -87,7 +87,7 @@
   }
 
   .toast {
-    @apply relative box-border flex w-full items-center wrap-anywhere outline-none
+    @apply relative box-border flex w-full items-start wrap-anywhere outline-none
       forced-colors:border forced-colors:border-solid
       forced-colors:focus-visible:outline-2 forced-colors:focus-visible:outline-solid;
   }

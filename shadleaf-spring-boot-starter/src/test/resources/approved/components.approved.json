@@ -2828,7 +2828,7 @@
       "type" : "enum",
       "defaultValue" : "default",
       "values" : [ "default", "success", "info", "warning", "error" ],
-      "description" : "The kind of message, shown by its icon: none, a check, an i, a warning triangle or an x. A screen reader announces an `error` at once, interrupting what it reads; the others when it is done."
+      "description" : "The kind of message, shown by its icon: none, a check, an i, a warning triangle or an x, in the variant's colour (`--success-icon`, ...). The toaster's `rich-colors` colours the rest of the toast too. A screen reader announces an `error` at once, interrupting what it reads; the others when it is done."
     }, {
       "name" : "duration",
       "type" : "number",
@@ -2864,6 +2864,12 @@
       "defaultValue" : "3",
       "values" : [ ],
       "description" : "How many toasts show at once, the newest ones. Older ones wait, with their time stopped, and show again when a newer one closes."
+    }, {
+      "name" : "rich-colors",
+      "type" : "boolean",
+      "defaultValue" : "false",
+      "values" : [ ],
+      "description" : "Colour the whole toast by its variant, as Sonner's `richColors`: the background, the border, the title, the description and the close button, besides the icon, which has its variant's colour either way. The colours are tokens (`--success-bg`, `--error-text`, ...), derived from `--success`, `--info`, `--warning` and `--destructive`. A `default` toast keeps its colours."
     } ]
   }, {
     "name" : "toggle",

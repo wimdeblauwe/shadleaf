@@ -28,7 +28,7 @@ class ToastComponentTest {
         .hasAttribute("popover", "manual")
         .hasAttribute("role", "region")
         .hasAttribute("aria-label", "Notifications (Alt+T)")
-        .hasNoAttribute("data-position", "aria-live");
+        .hasNoAttribute("data-position", "data-rich-colors", "aria-live");
     assertThat(rendered).element(".toaster-viewport > ol.toaster-list").hasText("");
     assertThat(rendered).elements(".toaster-viewport > .toaster-announcer")
         .extracting(element -> element.attr("role"), element -> element.attr("aria-live"), Element::text)
@@ -118,6 +118,16 @@ class ToastComponentTest {
         .containsExactly(
             org.assertj.core.groups.Tuple.tuple("success", "Message sent", "We answer within a day.", ""),
             org.assertj.core.groups.Tuple.tuple("error", "Could not reach the mail server", "", "0"));
+  }
+
+  @Test
+  void richColorsMarksTheViewportWhichMovesIntoAnOpenModalDialog() {
+    Rendered rendered = tester.render("<sl:toaster rich-colors/>");
+
+    assertThat(rendered).root().hasNoAttribute("data-rich-colors");
+    assertThat(rendered).element(".toaster > .toaster-viewport").hasAttribute("data-rich-colors", "true");
+    assertThat(tester.render("<sl:toaster rich-colors=\"false\"/>")).element(".toaster-viewport")
+        .hasNoAttribute("data-rich-colors");
   }
 
   @Test
