@@ -6,7 +6,7 @@
   the extension's event when both are loaded: the handler then runs once.
   Not with hx-alpine-compat (htmx 4.0.1), which Shadleaf needs on htmx 4: its own hook on the cache event runs first
   and destroys every Alpine component on the page, which removes these listeners. The tests in dialog.spec.ts and
-  toast.spec.ts fail until that changes (https://github.com/bigskysoftware/htmx/issues/4221).
+  toaster.spec.ts fail until that changes (https://github.com/bigskysoftware/htmx/issues/4221).
 */
 const EVENTS = ['htmx:beforeHistorySave', 'htmx:history:cache:before:save'];
 

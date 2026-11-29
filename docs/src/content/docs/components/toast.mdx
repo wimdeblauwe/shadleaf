@@ -142,20 +142,53 @@ The detail is a toast (`{title, description, variant, duration}`), a list of the
 
 ## Variants
 
-The variant only changes the icon: none, a check (`success`), an i (`info`), a triangle (`warning`) and
-an x (`error`), whose icon takes the destructive colour. A screen reader announces an `error` at once, interrupting
-what it was reading; the others when it is done. Give a toast a title that says what happened on its own ("Could not
-save"), since the icon is decoration and is not read out.
+The variant sets the icon and its colour: none, a green check (`success`), a blue i (`info`), an amber triangle
+(`warning`) and a red x (`error`). A screen reader announces an `error` at once, interrupting what it was reading; the
+others when it is done. Give a toast a title that says what happened on its own ("Could not save"), since the icon is
+decoration and is not read out, and the colour is not seen by everyone.
 
 <ComponentPreview id="toaster--variants" />
 
-An icon of your own replaces the variant's:
+An icon of your own replaces the variant's, and takes its colour:
 
 ```html
 <sl:toast title="Invitation sent">
   <sl:slot name="icon"><sl:icon name="mail"/></sl:slot>
 </sl:toast>
 ```
+
+## Rich colours
+
+`rich-colors` on the toaster, Sonner's `richColors`, colours the whole toast by its variant: the background, the border,
+the title, the description and the close button. A `default` toast keeps its colours.
+
+```html
+<sl:toaster rich-colors/>
+```
+
+<ComponentPreview id="toaster--rich-colors" />
+
+The colours are tokens, one per part and variant, each mixed from a status colour by default: `--success`, `--info`,
+`--warning`, and `--destructive` for `error`. Change a status colour to change all of its parts, or one part on its own:
+
+```css
+:root {
+  --success: oklch(0.6 0.13 175);       /* teal, every part of a success toast */
+  --error-bg: oklch(0.97 0.02 25);      /* only an error toast's background */
+}
+```
+
+| Part | Tokens | Shown |
+| --- | --- | --- |
+| Icon | `--success-icon`, `--info-icon`, `--warning-icon`, `--error-icon` | always |
+| Background | `--success-bg`, ... | with `rich-colors` |
+| Border | `--success-border`, ... | with `rich-colors` |
+| Title | `--success-text`, ... | with `rich-colors` |
+| Description | `--success-description`, ... (the title's colour by default) | with `rich-colors` |
+| Close button | `--success-close`, ... (the title's colour by default) | with `rich-colors` |
+
+The defaults keep the text at 4.5:1 and the icons at 3:1 or more against the toast's background, in light and dark mode
+and with any shadcn theme. A colour of your own needs that contrast too.
 
 ## Timing, pausing and closing
 
@@ -231,7 +264,7 @@ give it `duration="0"`.
 - **Action and cancel buttons**, and **promise and loading toasts**: see above; a loading state belongs on the button
   that started the request.
 - **Swipe to dismiss.** The close button, Escape and the time do it.
-- **Rich colours** (`richColors`), **`expand`** (always spread out), **`invert`**, **`offset`** and **`gap`** as
+- **`expand`** (always spread out), **`invert`**, **`offset`** and **`gap`** as
   props: the skins set the look, and the CSS custom properties `--toaster-offset` and `--toast-gap` on
   `.toaster-viewport` the spacing.
 - **Updating a toast by id.**

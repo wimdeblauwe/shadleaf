@@ -418,6 +418,74 @@
   </template>
 </div>
 
+<!-- <sl:toaster id="rich" rich-colors/> -->
+<div class="toaster" x-data="slToaster" id="rich">
+  <div class="toaster-viewport" popover="manual" role="region" aria-label="Notifications (Alt+T)" data-rich-colors="true">
+    <ol class="toaster-list"></ol>
+    <div class="toaster-announcer sl-sr-only" role="status" aria-live="polite"></div>
+    <div class="toaster-announcer sl-sr-only" role="alert" aria-live="assertive"></div>
+  </div>
+  <template class="toaster-template" data-variant="default">
+    <li class="toast" tabindex="-1">
+      <div class="toast-content">
+        <div class="toast-title"></div>
+        <div class="toast-description"></div>
+      </div>
+      <button class="button toast-close" type="button" data-variant="ghost" data-size="icon-xs" aria-label="Close">
+        <svg xmlns="http://www.w3.org/2000/svg" class="icon" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"></svg>
+      </button>
+    </li>
+  </template>
+  <template class="toaster-template" data-variant="success">
+    <li class="toast" tabindex="-1" data-variant="success">
+      <svg xmlns="http://www.w3.org/2000/svg" class="icon" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"></svg>
+      <div class="toast-content">
+        <div class="toast-title"></div>
+        <div class="toast-description"></div>
+      </div>
+      <button class="button toast-close" type="button" data-variant="ghost" data-size="icon-xs" aria-label="Close">
+        <svg xmlns="http://www.w3.org/2000/svg" class="icon" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"></svg>
+      </button>
+    </li>
+  </template>
+  <template class="toaster-template" data-variant="info">
+    <li class="toast" tabindex="-1" data-variant="info">
+      <svg xmlns="http://www.w3.org/2000/svg" class="icon" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"></svg>
+      <div class="toast-content">
+        <div class="toast-title"></div>
+        <div class="toast-description"></div>
+      </div>
+      <button class="button toast-close" type="button" data-variant="ghost" data-size="icon-xs" aria-label="Close">
+        <svg xmlns="http://www.w3.org/2000/svg" class="icon" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"></svg>
+      </button>
+    </li>
+  </template>
+  <template class="toaster-template" data-variant="warning">
+    <li class="toast" tabindex="-1" data-variant="warning">
+      <svg xmlns="http://www.w3.org/2000/svg" class="icon" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"></svg>
+      <div class="toast-content">
+        <div class="toast-title"></div>
+        <div class="toast-description"></div>
+      </div>
+      <button class="button toast-close" type="button" data-variant="ghost" data-size="icon-xs" aria-label="Close">
+        <svg xmlns="http://www.w3.org/2000/svg" class="icon" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"></svg>
+      </button>
+    </li>
+  </template>
+  <template class="toaster-template" data-variant="error">
+    <li class="toast" tabindex="-1" data-variant="error">
+      <svg xmlns="http://www.w3.org/2000/svg" class="icon" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"></svg>
+      <div class="toast-content">
+        <div class="toast-title"></div>
+        <div class="toast-description"></div>
+      </div>
+      <button class="button toast-close" type="button" data-variant="ghost" data-size="icon-xs" aria-label="Close">
+        <svg xmlns="http://www.w3.org/2000/svg" class="icon" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"></svg>
+      </button>
+    </li>
+  </template>
+</div>
+
 <!-- <sl:toast variant="success" title="Saved"/> -->
 <li class="toast" tabindex="-1" data-variant="success">
   <svg xmlns="http://www.w3.org/2000/svg" class="icon" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"></svg>

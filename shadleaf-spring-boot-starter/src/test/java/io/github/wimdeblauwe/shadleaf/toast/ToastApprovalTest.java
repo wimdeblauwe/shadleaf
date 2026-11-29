@@ -24,6 +24,7 @@ class ToastApprovalTest {
         "<sl:toaster position=\"top-right\"/>",
         "<sl:toaster position=\"bottom-left\"/>",
         "<sl:toaster position=\"bottom-center\"/>",
+        "<sl:toaster id=\"rich\" rich-colors/>",
         "<sl:toast variant=\"success\" title=\"Saved\"/>",
         "<sl:toast variant=\"info\" title=\"Heads up\" duration=\"10000\"/>",
         "<sl:toast variant=\"warning\" title=\"Almost full\" description=\"90% of your storage is used.\"/>",

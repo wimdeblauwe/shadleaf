@@ -18,6 +18,11 @@
       hidden. <code>0</code> keeps toasts until they are closed.</sl:prop>
     <sl:prop name="visible-toasts" type="number" default="3">How many toasts show at once, the newest ones. Older
       ones wait, with their time stopped, and show again when a newer one closes.</sl:prop>
+    <sl:prop name="rich-colors" type="boolean">Colour the whole toast by its variant, as Sonner's
+      <code>richColors</code>: the background, the border, the title, the description and the close button, besides the
+      icon, which has its variant's colour either way. The colours are tokens (<code>--success-bg</code>,
+      <code>--error-text</code>, ...), derived from <code>--success</code>, <code>--info</code>, <code>--warning</code>
+      and <code>--destructive</code>. A <code>default</code> toast keeps its colours.</sl:prop>
   </sl:props>
 </head>
 <body>
@@ -26,6 +31,7 @@
   dialog would make it inert, unclickable and hidden from screen readers. The toasts are not a live region (so they are
   not read twice); the two announcers are, polite and assertive (error toasts), and exist before any toast, so that
   what slToaster writes into them is announced. slToaster keeps the region's role and name only while it holds toasts.
+  data-rich-colors is on the viewport, not the root, because the viewport moves into an open modal dialog.
   The templates are the toasts slToaster fills in for an sl-toast event:
   the text is set as text, never as HTML. */-->
 <div th:fragment="toaster"
@@ -35,10 +41,11 @@
               data-duration=${props.unlessDefault('duration')},
               data-visible-toasts=${props.unlessDefault('visible-toasts')}"
      sl:attrs><div class="toaster-viewport"
-                   popover="manual"
-                   role="region"
-                   th:aria-label="#{sl.toaster.label}"
-                   th:attr="data-position=${props.unlessDefault('position')}"><ol class="toaster-list"><sl:slot/></ol><div
+                    popover="manual"
+                    role="region"
+                    th:aria-label="#{sl.toaster.label}"
+                    th:attr="data-position=${props.unlessDefault('position')},
+                             data-rich-colors=${props['rich-colors'] ? 'true' : null}"><ol class="toaster-list"><sl:slot/></ol><div
     class="toaster-announcer sl-sr-only" role="status" aria-live="polite"></div><div
     class="toaster-announcer sl-sr-only" role="alert" aria-live="assertive"></div></div><template
     th:each="slVariant : ${ {'default', 'success', 'info', 'warning', 'error'} }"

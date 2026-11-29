@@ -18,7 +18,7 @@ scenarios:
 
   - id: variants
     title: Variants
-    description: The variant sets the icon; a screen reader announces an error at once.
+    description: The variant sets the icon and its colour; a screen reader announces an error at once.
     source: |-
       <sl:button variant="outline" x-data x-on:click="$dispatch('sl-toast', {title: 'Event has been created'})">
         Default
@@ -41,6 +41,29 @@ scenarios:
       </sl:button>
 
       <sl:toaster id="toaster-variants"/>
+
+  - id: rich-colors
+    title: Rich colours
+    description: With rich-colors, the toaster colours the whole toast by its variant, as Sonner's richColors.
+    source: |-
+      <sl:button variant="outline" x-data
+                 x-on:click="$dispatch('sl-toast', {title: 'Event has been created', description: 'Monday, January 3rd at 6:00pm', variant: 'success'})">
+        Success
+      </sl:button>
+      <sl:button variant="outline" x-data
+                 x-on:click="$dispatch('sl-toast', {title: 'Be at the area 10 minutes before the event time', description: 'The doors close at 6:00pm.', variant: 'info'})">
+        Info
+      </sl:button>
+      <sl:button variant="outline" x-data
+                 x-on:click="$dispatch('sl-toast', {title: 'Event start time cannot be earlier than 8am', description: 'Pick a later time.', variant: 'warning'})">
+        Warning
+      </sl:button>
+      <sl:button variant="outline" x-data
+                 x-on:click="$dispatch('sl-toast', {title: 'Event has not been created', description: 'The calendar could not be reached.', variant: 'error'})">
+        Error
+      </sl:button>
+
+      <sl:toaster id="toaster-rich-colors" rich-colors/>
 
   - id: stack
     title: Several at once

@@ -2096,6 +2096,10 @@
         "name" : "data-position",
         "prop" : "position",
         "values" : [ "top-left", "top-center", "top-right", "bottom-left", "bottom-center" ]
+      }, {
+        "name" : "data-rich-colors",
+        "prop" : "rich-colors",
+        "values" : [ "true" ]
       } ]
     } ]
   }, {
