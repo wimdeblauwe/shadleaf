@@ -137,7 +137,8 @@ for accessibility.
 - **Names.** The component and part names map one to one (`CardHeader` is `<sl:card-header>`), and so do the variant
   and size names (`variant="outline" size="sm"`). Porting an example is mostly a matter of renaming tags.
 - **Theme.** The colour tokens are shadcn's, verbatim: a theme from tweakcn or the shadcn theme generator drops in
-  unchanged.
+  unchanged. Shadleaf adds status colours, `--success`, `--info` and `--warning` next to `--destructive`, with defaults
+  for light and dark mode, so a theme without them still works (see [Toast](https://shadleaf.dev/1.2.0-SNAPSHOT/components/toast.md#rich-colours)).
 - **Styles.** The skins are shadcn's styles, all eight of them: `shadleaf.skin=vega` (the default), `nova`, `maia`,
   `lyra`, `mira`, `luma`, `sera` and `rhea`; [Skin](https://shadleaf.dev/1.2.0-SNAPSHOT/guides/adjustability.md#4-skin) lists them. One more is
   Shadleaf's own: `sketch`, which looks hand-drawn, for mockups.
@@ -765,7 +766,10 @@ same detail as Sonner's options: `{title, description, variant, duration}`. `toa
   toast has a close button (Sonner's `closeButton` is off by default), and there is no swipe to dismiss.
 - There is no action or cancel button: a toast goes away by itself, so it must not hold the only way to do something.
 - An error toast is announced at once (assertive); the others politely, as all of Sonner's are.
-- An error's icon takes the destructive colour; with Sonner every icon has the text colour unless `richColors` is on.
+- Every variant's icon has a colour of its own (green, blue, amber, red); with Sonner every icon has the text colour
+  unless `richColors` is on. `richColors` is `rich-colors` on `<sl:toaster>`, for the whole toaster only: not per
+  toast. Its colours are tokens (`--success-bg`, `--error-text`, ...) instead of Sonner's fixed ones, mixed from
+  `--success`, `--info`, `--warning` and `--destructive`, so a theme changes them too.
 - The toasts move into an open modal dialog, so one shown while a dialog is open can be used and is announced; a
   Sonner toast outside the dialog is inert there.
 
@@ -8963,12 +8967,12 @@ The detail is a toast (`{title, description, variant, duration}`), a list of the
 
 ### Variants
 
-The variant only changes the icon: none, a check (`success`), an i (`info`), a triangle (`warning`) and
-an x (`error`), whose icon takes the destructive colour. A screen reader announces an `error` at once, interrupting
-what it was reading; the others when it is done. Give a toast a title that says what happened on its own ("Could not
-save"), since the icon is decoration and is not read out.
+The variant sets the icon and its colour: none, a green check (`success`), a blue i (`info`), an amber triangle
+(`warning`) and a red x (`error`). A screen reader announces an `error` at once, interrupting what it was reading; the
+others when it is done. Give a toast a title that says what happened on its own ("Could not save"), since the icon is
+decoration and is not read out, and the colour is not seen by everyone.
 
-**Example: Variants.** The variant sets the icon; a screen reader announces an error at once.
+**Example: Variants.** The variant sets the icon and its colour; a screen reader announces an error at once.
 
 ```html
 <sl:button variant="outline" x-data x-on:click="$dispatch('sl-toast', {title: 'Event has been created'})">
@@ -8994,13 +8998,67 @@ save"), since the icon is decoration and is not read out.
 <sl:toaster id="toaster-variants"/>
 ```
 
-An icon of your own replaces the variant's:
+An icon of your own replaces the variant's, and takes its colour:
 
 ```html
 <sl:toast title="Invitation sent">
   <sl:slot name="icon"><sl:icon name="mail"/></sl:slot>
 </sl:toast>
 ```
+
+### Rich colours
+
+`rich-colors` on the toaster, Sonner's `richColors`, colours the whole toast by its variant: the background, the border,
+the title, the description and the close button. A `default` toast keeps its colours.
+
+```html
+<sl:toaster rich-colors/>
+```
+
+**Example: Rich colours.** With rich-colors, the toaster colours the whole toast by its variant, as Sonner's richColors.
+
+```html
+<sl:button variant="outline" x-data
+           x-on:click="$dispatch('sl-toast', {title: 'Event has been created', description: 'Monday, January 3rd at 6:00pm', variant: 'success'})">
+  Success
+</sl:button>
+<sl:button variant="outline" x-data
+           x-on:click="$dispatch('sl-toast', {title: 'Be at the area 10 minutes before the event time', description: 'The doors close at 6:00pm.', variant: 'info'})">
+  Info
+</sl:button>
+<sl:button variant="outline" x-data
+           x-on:click="$dispatch('sl-toast', {title: 'Event start time cannot be earlier than 8am', description: 'Pick a later time.', variant: 'warning'})">
+  Warning
+</sl:button>
+<sl:button variant="outline" x-data
+           x-on:click="$dispatch('sl-toast', {title: 'Event has not been created', description: 'The calendar could not be reached.', variant: 'error'})">
+  Error
+</sl:button>
+
+<sl:toaster id="toaster-rich-colors" rich-colors/>
+```
+
+The colours are tokens, one per part and variant, each mixed from a status colour by default: `--success`, `--info`,
+`--warning`, and `--destructive` for `error`. Change a status colour to change all of its parts, or one part on its own:
+
+```css
+:root {
+  --success: oklch(0.6 0.13 175);       /* teal, every part of a success toast */
+  --error-bg: oklch(0.97 0.02 25);      /* only an error toast's background */
+}
+```
+
+| Part | Tokens | Shown |
+| --- | --- | --- |
+| Icon | `--success-icon`, `--info-icon`, `--warning-icon`, `--error-icon` | always |
+| Background | `--success-bg`, ... | with `rich-colors` |
+| Border | `--success-border`, ... | with `rich-colors` |
+| Title | `--success-text`, ... | with `rich-colors` |
+| Description | `--success-description`, ... (the title's colour by default) | with `rich-colors` |
+| Close button | `--success-close`, ... (the title's colour by default) | with `rich-colors` |
+
+The defaults keep the text at 4.5:1 and the icons at 3:1 or more against the toast's background, in light and dark mode
+and with any shadcn theme. A colour of your own needs that contrast too.
 
 ### Timing, pausing and closing
 
@@ -9085,7 +9143,7 @@ give it `duration="0"`.
 - **Action and cancel buttons**, and **promise and loading toasts**: see above; a loading state belongs on the button
   that started the request.
 - **Swipe to dismiss.** The close button, Escape and the time do it.
-- **Rich colours** (`richColors`), **`expand`** (always spread out), **`invert`**, **`offset`** and **`gap`** as
+- **`expand`** (always spread out), **`invert`**, **`offset`** and **`gap`** as
   props: the skins set the look, and the CSS custom properties `--toaster-offset` and `--toast-gap` on
   `.toaster-viewport` the spacing.
 - **Updating a toast by id.**
@@ -9107,6 +9165,7 @@ Attributes of `<sl:toaster>`: Where toasts show: short messages in a corner of t
 | `position` | `top-left`, `top-center`, `top-right`, `bottom-left`, `bottom-center`, `bottom-right` | `bottom-right` | The corner or edge the toasts show in. `right` and `left` are the end and the start of a line. |
 | `duration` | *number* | `5000` | How long a toast shows, in milliseconds, unless it sets its own. The time stops while the pointer is on the toasts, while one of them has the focus and while the page is hidden. `0` keeps toasts until they are closed. |
 | `visible-toasts` | *number* | `3` | How many toasts show at once, the newest ones. Older ones wait, with their time stopped, and show again when a newer one closes. |
+| `rich-colors` | *boolean* | — | Colour the whole toast by its variant, as Sonner's `richColors`: the background, the border, the title, the description and the close button, besides the icon, which has its variant's colour either way. The colours are tokens (`--success-bg`, `--error-text`, ...), derived from `--success`, `--info`, `--warning` and `--destructive`. A `default` toast keeps its colours. |
 
 Every prop can also be set from an expression: `th:id="${...}"`. Any other attribute passes through to the rendered element, and `class` is appended.
 
@@ -9118,7 +9177,7 @@ Attributes of `<sl:toast>`: One toast in a `sl:toaster`: a title, an optional de
 | --- | --- | --- | --- |
 | `title` | *string* | **required** | What happened, in a few words: "Member deleted". |
 | `description` | *string* | — | More about it, under the title. |
-| `variant` | `default`, `success`, `info`, `warning`, `error` | `default` | The kind of message, shown by its icon: none, a check, an i, a warning triangle or an x. A screen reader announces an `error` at once, interrupting what it reads; the others when it is done. |
+| `variant` | `default`, `success`, `info`, `warning`, `error` | `default` | The kind of message, shown by its icon: none, a check, an i, a warning triangle or an x, in the variant's colour (`--success-icon`, ...). The toaster's `rich-colors` colours the rest of the toast too. A screen reader announces an `error` at once, interrupting what it reads; the others when it is done. |
 | `duration` | *number* | — | How long this toast shows, in milliseconds, instead of the toaster's `duration`. `0` keeps it until it is closed. |
 
 Every prop can also be set from an expression: `th:title="${...}"`. Any other attribute passes through to the rendered element, and `class` is appended.
@@ -9145,6 +9204,7 @@ Styling hooks of `<sl:toaster>`.
 | Prop | Selector | Values |
 | --- | --- | --- |
 | `position` | `.toaster-viewport[data-position="…"]`, `.toaster-viewport:not([data-position])` | `top-left`, `top-center`, `top-right`, `bottom-left`, `bottom-center`; `bottom-right` (default) |
+| `rich-colors` | `.toaster-viewport[data-rich-colors="…"]`, `.toaster-viewport:not([data-rich-colors])` | `true`; `false` (default) |
 
 **States**
 
@@ -20443,6 +20503,14 @@ The colours, `--radius` and the fonts (`--font-sans`, `--font-mono`) apply. The 
 so a builder's `--shadow-*` variables change nothing. Leave them out, or write [your own rules](#5-your-own-css-rules)
 for the shadows you want.
 
+Shadleaf adds a few of its own, which such a theme leaves at their defaults:
+
+| Token | What it colours |
+| --- | --- |
+| `--success`, `--info`, `--warning` | Status colours, next to shadcn's `--destructive`. Every part below mixes from them. |
+| `--success-icon`, `--info-icon`, `--warning-icon`, `--error-icon` | A toast's icon. |
+| `--{success,info,warning,error}-{bg,border,text,description,close}` | A toast's other parts, with the toaster's [`rich-colors`](https://shadleaf.dev/1.2.0-SNAPSHOT/components/toast.md#rich-colours). |
+
 ### 4. Skin
 
 ```properties
@@ -21282,7 +21350,8 @@ Tailwind's own palette (`bg-slate-100`) keeps working next to these colours, but
 stays the same in dark mode and after a token override.
 
 `inline` makes `bg-primary` compile to `var(--primary)` itself, so a token you override reaches your utilities and the
-components alike. Add `--color-chart-*` and `--color-sidebar-*` the same way when you use them. To change their values,
+components alike. Add `--color-chart-*`, `--color-sidebar-*` and the status colours (`--color-success`, `--color-info`,
+`--color-warning`) the same way when you use them. To change their values,
 see [Token overrides](https://shadleaf.dev/1.2.0-SNAPSHOT/guides/adjustability.md#3-token-overrides).
 
 ##### Borders in the components' colour

@@ -137,7 +137,8 @@ for accessibility.
 - **Names.** The component and part names map one to one (`CardHeader` is `<sl:card-header>`), and so do the variant
   and size names (`variant="outline" size="sm"`). Porting an example is mostly a matter of renaming tags.
 - **Theme.** The colour tokens are shadcn's, verbatim: a theme from tweakcn or the shadcn theme generator drops in
-  unchanged.
+  unchanged. Shadleaf adds status colours, `--success`, `--info` and `--warning` next to `--destructive`, with defaults
+  for light and dark mode, so a theme without them still works (see [Toast](https://shadleaf.dev/1.2.0-SNAPSHOT/components/toast.md#rich-colours)).
 - **Styles.** The skins are shadcn's styles, all eight of them: `shadleaf.skin=vega` (the default), `nova`, `maia`,
   `lyra`, `mira`, `luma`, `sera` and `rhea`; [Skin](https://shadleaf.dev/1.2.0-SNAPSHOT/guides/adjustability.md#4-skin) lists them. One more is
   Shadleaf's own: `sketch`, which looks hand-drawn, for mockups.
@@ -765,7 +766,10 @@ same detail as Sonner's options: `{title, description, variant, duration}`. `toa
   toast has a close button (Sonner's `closeButton` is off by default), and there is no swipe to dismiss.
 - There is no action or cancel button: a toast goes away by itself, so it must not hold the only way to do something.
 - An error toast is announced at once (assertive); the others politely, as all of Sonner's are.
-- An error's icon takes the destructive colour; with Sonner every icon has the text colour unless `richColors` is on.
+- Every variant's icon has a colour of its own (green, blue, amber, red); with Sonner every icon has the text colour
+  unless `richColors` is on. `richColors` is `rich-colors` on `<sl:toaster>`, for the whole toaster only: not per
+  toast. Its colours are tokens (`--success-bg`, `--error-text`, ...) instead of Sonner's fixed ones, mixed from
+  `--success`, `--info`, `--warning` and `--destructive`, so a theme changes them too.
 - The toasts move into an open modal dialog, so one shown while a dialog is open can be used and is announced; a
   Sonner toast outside the dialog is inert there.
 
@@ -3936,6 +3940,14 @@ The colours, `--radius` and the fonts (`--font-sans`, `--font-mono`) apply. The 
 so a builder's `--shadow-*` variables change nothing. Leave them out, or write [your own rules](#5-your-own-css-rules)
 for the shadows you want.
 
+Shadleaf adds a few of its own, which such a theme leaves at their defaults:
+
+| Token | What it colours |
+| --- | --- |
+| `--success`, `--info`, `--warning` | Status colours, next to shadcn's `--destructive`. Every part below mixes from them. |
+| `--success-icon`, `--info-icon`, `--warning-icon`, `--error-icon` | A toast's icon. |
+| `--{success,info,warning,error}-{bg,border,text,description,close}` | A toast's other parts, with the toaster's [`rich-colors`](https://shadleaf.dev/1.2.0-SNAPSHOT/components/toast.md#rich-colours). |
+
 ### 4. Skin
 
 ```properties
@@ -4775,7 +4787,8 @@ Tailwind's own palette (`bg-slate-100`) keeps working next to these colours, but
 stays the same in dark mode and after a token override.
 
 `inline` makes `bg-primary` compile to `var(--primary)` itself, so a token you override reaches your utilities and the
-components alike. Add `--color-chart-*` and `--color-sidebar-*` the same way when you use them. To change their values,
+components alike. Add `--color-chart-*`, `--color-sidebar-*` and the status colours (`--color-success`, `--color-info`,
+`--color-warning`) the same way when you use them. To change their values,
 see [Token overrides](https://shadleaf.dev/1.2.0-SNAPSHOT/guides/adjustability.md#3-token-overrides).
 
 ##### Borders in the components' colour

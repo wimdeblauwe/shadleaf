@@ -82,7 +82,8 @@ for accessibility.</p>
 <li><strong>Names.</strong> The component and part names map one to one (<code dir="auto">CardHeader</code> is <code dir="auto">&lt;sl:card-header&gt;</code>), and so do the variant
 and size names (<code dir="auto">variant="outline" size="sm"</code>). Porting an example is mostly a matter of renaming tags.</li>
 <li><strong>Theme.</strong> The colour tokens are shadcn’s, verbatim: a theme from tweakcn or the shadcn theme generator drops in
-unchanged.</li>
+unchanged. Shadleaf adds status colours, <code dir="auto">--success</code>, <code dir="auto">--info</code> and <code dir="auto">--warning</code> next to <code dir="auto">--destructive</code>, with defaults
+for light and dark mode, so a theme without them still works (see <a href="../components/toast/#rich-colours">Toast</a>).</li>
 <li><strong>Styles.</strong> The skins are shadcn’s styles, all eight of them: <code dir="auto">shadleaf.skin=vega</code> (the default), <code dir="auto">nova</code>, <code dir="auto">maia</code>,
 <code dir="auto">lyra</code>, <code dir="auto">mira</code>, <code dir="auto">luma</code>, <code dir="auto">sera</code> and <code dir="auto">rhea</code>; <a href="../guides/adjustability/#4-skin">Skin</a> lists them. One more is
 Shadleaf’s own: <code dir="auto">sketch</code>, which looks hand-drawn, for mockups.</li>
@@ -645,7 +646,10 @@ same detail as Sonner’s options: <code dir="auto">{title, description, variant
 toast has a close button (Sonner’s <code dir="auto">closeButton</code> is off by default), and there is no swipe to dismiss.</li>
 <li>There is no action or cancel button: a toast goes away by itself, so it must not hold the only way to do something.</li>
 <li>An error toast is announced at once (assertive); the others politely, as all of Sonner’s are.</li>
-<li>An error’s icon takes the destructive colour; with Sonner every icon has the text colour unless <code dir="auto">richColors</code> is on.</li>
+<li>Every variant’s icon has a colour of its own (green, blue, amber, red); with Sonner every icon has the text colour
+unless <code dir="auto">richColors</code> is on. <code dir="auto">richColors</code> is <code dir="auto">rich-colors</code> on <code dir="auto">&lt;sl:toaster&gt;</code>, for the whole toaster only: not per
+toast. Its colours are tokens (<code dir="auto">--success-bg</code>, <code dir="auto">--error-text</code>, …) instead of Sonner’s fixed ones, mixed from
+<code dir="auto">--success</code>, <code dir="auto">--info</code>, <code dir="auto">--warning</code> and <code dir="auto">--destructive</code>, so a theme changes them too.</li>
 <li>The toasts move into an open modal dialog, so one shown while a dialog is open can be used and is announced; a
 Sonner toast outside the dialog is inert there.</li>
 </ul>

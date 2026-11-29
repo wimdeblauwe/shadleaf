@@ -57,6 +57,14 @@ The colours, `--radius` and the fonts (`--font-sans`, `--font-mono`) apply. The 
 so a builder's `--shadow-*` variables change nothing. Leave them out, or write [your own rules](#5-your-own-css-rules)
 for the shadows you want.
 
+Shadleaf adds a few of its own, which such a theme leaves at their defaults:
+
+| Token | What it colours |
+| --- | --- |
+| `--success`, `--info`, `--warning` | Status colours, next to shadcn's `--destructive`. Every part below mixes from them. |
+| `--success-icon`, `--info-icon`, `--warning-icon`, `--error-icon` | A toast's icon. |
+| `--{success,info,warning,error}-{bg,border,text,description,close}` | A toast's other parts, with the toaster's [`rich-colors`](https://shadleaf.dev/1.2.0-SNAPSHOT/components/toast.md#rich-colours). |
+
 ## 4. Skin
 
 ```properties
