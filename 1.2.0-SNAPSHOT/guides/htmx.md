@@ -75,6 +75,8 @@ Setting this to `false` avoids the inline `<style>` that htmx adds by default.
 - [Forms with htmx](https://shadleaf.dev/1.2.0-SNAPSHOT/guides/forms-htmx.md): post a form, get it back with its errors, and where the focus goes; also
 the request headers, history, dialogs, menus, toasts and swapping.
 - [Tables with htmx](https://shadleaf.dev/1.2.0-SNAPSHOT/guides/tables-htmx.md): search as you type, sort and page a server-side table, row actions, load more.
+- [Error handling](https://shadleaf.dev/1.2.0-SNAPSHOT/guides/error-handling.md): an error toast instead of an error page swapped into the target when an htmx
+request fails.
 - [Application shell](https://shadleaf.dev/1.2.0-SNAPSHOT/components/application-shell.md#with-htmx): `hx-boost` on the body, and the check a
 controller then needs to tell a page from a fragment.
 
