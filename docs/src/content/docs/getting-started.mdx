@@ -58,16 +58,37 @@ Add a component to your Thymeleaf template:
 ```
 
 See the [Components](../components/) section for all available components and their attributes.
-There are also [Layouts](../layouts/) with whole page layouts to copy.
 
-## Configuration
+## Next steps
 
-| Property                       | Default      |                                                                                                                                                                                  |
-|--------------------------------|--------------|----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| `shadleaf.skin`                | `vega`       | The visual identity; see [Skin](../guides/adjustability/#4-skin) for the list.                                                                                                   |
-| `shadleaf.assets.variant`      | `standalone` | `embedded` leaves out Tailwind's reset, for applications that compile Tailwind themselves.                                                                                       |
-| `shadleaf.assets.alpine`       | `bundled`    | Where Alpine.js comes from: `bundled`, `csp` or `external`; see [Alpine.js](../guides/alpine/).                                                                                  |
-| `shadleaf.csp.nonce-attribute` | `cspNonce`   | The request attribute holding a CSP nonce for the theme script.                                                                                                                  |
-| `shadleaf.security.login-url`  | `/login`     | Where the user menu's Sign in link goes; `/oauth2/authorization/<id>` with one OAuth2 login client. See [Spring Security](../guides/spring-security/#sign-in-and-sign-out-urls). |
-| `shadleaf.security.logout-url` | `/logout`    | Where the user menu's sign-out form posts to; see [Spring Security](../guides/spring-security/#sign-in-and-sign-out-urls).                                                       |
-| `shadleaf.dev.web-types-file`  |              | Writes IDE metadata for your components; see [IDE completion](../ide-completion/).                                                                                               |
+Build your pages:
+
+- [Layouts](../layouts/): whole page layouts to copy, with a sidebar or a header, as the starting point of your
+  application.
+- [Forms with htmx](../guides/forms-htmx/): post a form and get it back with its errors, without a page load.
+- [Tables with htmx](../guides/tables-htmx/): search, sort and page a server-side table.
+- [Error handling](../guides/error-handling/): error pages and error toasts built from Shadleaf components.
+
+Make it your own:
+
+- [The adjustability ladder](../guides/adjustability/): from a prop to a skin to owning a component's template.
+- [Translating](../guides/translating/): the components' built-in texts in your users' languages.
+
+Fit it into your application:
+
+- [Spring Security](../guides/spring-security/) and [Signing in with OAuth2](../guides/oauth2/): the signed-in user
+  and the user menu.
+- [Content-Security-Policy](../guides/csp/), [htmx](../guides/htmx/), [Tailwind CSS](../guides/tailwind/) and
+  [Alpine.js](../guides/alpine/).
+- [Configuration](../configuration/): every `shadleaf.*` property in one table.
+
+Work faster:
+
+- [IDE completion](../ide-completion/) for `sl:*` tags in IntelliJ IDEA and WebStorm.
+- [Coding agents](../coding-agents/): point Claude Code, Cursor or Copilot at these docs.
+- Know shadcn/ui already? [Coming from shadcn/ui](../coming-from-shadcn/) lists what differs.
+
+## Is Shadleaf right for your project?
+
+Still deciding? [Compared with other libraries](../compared/) sets Shadleaf next to daisyUI, Flowbite, Basecoat, Vaadin
+and others, and says when another one is the better choice.

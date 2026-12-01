@@ -14,7 +14,7 @@ export type DocsEntry = CollectionEntry<'docs'>;
 export type Section = { title: string; entries: DocsEntry[]; groups?: { title: string; entries: DocsEntry[] }[] };
 
 /** The pages of "Start here", in the sidebar's order (astro.config.mjs). */
-const START_HERE = ['index', 'getting-started', 'coming-from-shadcn', 'ide-completion', 'coding-agents'];
+const START_HERE = ['index', 'getting-started', 'coming-from-shadcn', 'ide-completion', 'coding-agents', 'configuration'];
 
 /**
  * The docs in the sidebar's order: Start here, Components (the overview, then by group), Layouts, Guides and Compared

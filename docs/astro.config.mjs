@@ -52,6 +52,7 @@ export default defineConfig({
             'coming-from-shadcn',
             'ide-completion',
             'coding-agents',
+            'configuration',
           ],
         },
         {
