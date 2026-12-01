@@ -1,0 +1,74 @@
+---
+title: Code Block
+description: A block of monospace text that keeps its whitespace, with a copy button; for code, commands, configuration and stack traces.
+---
+
+import ComponentPreview from '../../../components/ComponentPreview.astro';
+import ComponentAttributes from '../../../components/ComponentAttributes.astro';
+import StylingHooks from '../../../components/StylingHooks.astro';
+
+Multiline text in a monospace font, with its whitespace and line breaks kept, and a button that copies it.
+
+<ComponentPreview id="code-block--default" />
+
+## When to use
+
+- A command or a configuration snippet for people to copy.
+- A stack trace or a log on an error page or in a details view.
+- A piece of code, an API key or a token to paste somewhere else.
+
+Use something else for:
+
+- A key or a shortcut: a [kbd](../kbd/).
+- A short value in a list of details, such as an id: an [item](../item/).
+
+The text goes between the tags, as written: start it right after the opening tag, or the block starts with an empty
+line. Text from the model goes in with `[[${...}]]`, which escapes it, so markup in it shows as written.
+`th:text` on the component would replace its copy button too.
+
+<ComponentPreview id="code-block--dynamic" />
+
+## The copy button
+
+The copy button sits in the block's corner. With a mouse it shows while the pointer is over the block; with the
+keyboard, when Tab reaches it; on a touch screen it always shows. A click copies the text and shows a check mark for
+a moment, and screen readers hear "Copied".
+
+The button needs Alpine and the browser's Clipboard API, which browsers only offer on HTTPS and on `localhost`.
+Without either, the button is not shown, and people select the text themselves. Leave it out with `copy="false"`.
+
+<ComponentPreview id="code-block--no-copy" />
+
+The button's name and the "Copied" announcement are the messages `sl.code-block.copy` and `sl.code-block.copied`;
+see [Translating](../../guides/translating/).
+
+## Long lines
+
+Long lines scroll horizontally, so the block never widens the page. The block takes the keyboard focus, so it can be
+scrolled with the arrow keys too. Add `wrap` to break long lines instead.
+
+<ComponentPreview id="code-block--wrap" />
+
+To limit the height of a long block, give the text a `max-height` in your own CSS; it scrolls vertically past it:
+
+```css
+.code-block-content {
+  max-height: 20rem;
+}
+```
+
+## Left out
+
+No syntax highlighting and no line numbers. For highlighted code, run a highlighter (such as highlight.js) over
+`.code-block-content > code` in your own script.
+
+## Attributes
+
+<ComponentAttributes component="code-block" />
+
+## Styling hooks
+
+The classes and attributes your own CSS can select to restyle the component, as explained in
+[your own CSS rules](../../guides/adjustability/#5-your-own-css-rules).
+
+<StylingHooks component="code-block" />

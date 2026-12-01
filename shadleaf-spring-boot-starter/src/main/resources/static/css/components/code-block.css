@@ -1,0 +1,53 @@
+/*
+  Code block: structure only. Colour, radius, padding, font size and the focus ring are identity and live in the skins;
+  the copy button is an sl:button, styled by them too.
+
+  The block is the containing block of the copy button, which sits in its top end corner; the tooltip around the
+  button has no box of its own. The text scrolls inside the pre, so a long line never widens the page. On a device
+  with hover, the button shows while the pointer is over the block, while the button has the keyboard focus, and while
+  it shows the check mark after copying; on a touch screen it always shows.
+*/
+@layer components {
+  .code-block {
+    @apply relative min-w-0;
+  }
+
+  .code-block-content {
+    @apply m-0 overflow-auto whitespace-pre outline-none
+      forced-colors:focus-visible:outline-2 forced-colors:focus-visible:outline-solid;
+  }
+
+  .code-block-content > code {
+    @apply font-[inherit] text-[length:inherit];
+  }
+
+  .code-block[data-wrap='true'] > .code-block-content {
+    @apply whitespace-pre-wrap wrap-anywhere;
+  }
+
+  .code-block-copy {
+    @apply absolute end-2 top-2;
+  }
+
+  /* sl:button's own display would win over the hidden attribute. */
+  .code-block-copy[hidden] {
+    display: none;
+  }
+
+  .code-block-copy[data-copied] > .code-block-copy-icon,
+  .code-block-copy:not([data-copied]) > .code-block-copied-icon {
+    display: none;
+  }
+
+  @media (hover: hover) {
+    .code-block-copy {
+      @apply opacity-0 motion-safe:transition-opacity;
+    }
+
+    .code-block:hover > .tooltip > .code-block-copy,
+    .code-block-copy:focus-visible,
+    .code-block-copy[data-copied] {
+      @apply opacity-100;
+    }
+  }
+}

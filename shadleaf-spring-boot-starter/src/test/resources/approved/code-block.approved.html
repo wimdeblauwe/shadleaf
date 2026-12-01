@@ -1,0 +1,80 @@
+<!-- <sl:code-block>line 1
+  line 2 &lt;x&gt;</sl:code-block> -->
+<div class="code-block" x-data="slCodeBlock">
+  <pre class="code-block-content" tabindex="0">
+    <code>line 1
+  line 2 &lt;x&gt;</code>
+  </pre>
+  <span class="tooltip" x-data="slTooltip">
+    <button class="button code-block-copy" type="button" data-variant="outline" data-size="icon-sm" hidden aria-label="Copy">
+      <svg xmlns="http://www.w3.org/2000/svg" class="icon code-block-copy-icon" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"></svg>
+      <svg xmlns="http://www.w3.org/2000/svg" class="icon code-block-copied-icon" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"></svg>
+    </button>
+    <span class="tooltip-content" role="tooltip" popover="manual" aria-hidden="true">
+      Copy
+      <span class="tooltip-arrow" aria-hidden="true"></span>
+    </span>
+  </span>
+  <span class="code-block-status sl-sr-only" role="status" data-message="Copied"></span>
+</div>
+
+<!-- <sl:code-block wrap>x</sl:code-block> -->
+<div class="code-block" x-data="slCodeBlock" data-wrap="true">
+  <pre class="code-block-content" tabindex="0">
+    <code>x</code>
+  </pre>
+  <span class="tooltip" x-data="slTooltip">
+    <button class="button code-block-copy" type="button" data-variant="outline" data-size="icon-sm" hidden aria-label="Copy">
+      <svg xmlns="http://www.w3.org/2000/svg" class="icon code-block-copy-icon" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"></svg>
+      <svg xmlns="http://www.w3.org/2000/svg" class="icon code-block-copied-icon" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"></svg>
+    </button>
+    <span class="tooltip-content" role="tooltip" popover="manual" aria-hidden="true">
+      Copy
+      <span class="tooltip-arrow" aria-hidden="true"></span>
+    </span>
+  </span>
+  <span class="code-block-status sl-sr-only" role="status" data-message="Copied"></span>
+</div>
+
+<!-- <sl:code-block copy="false">x</sl:code-block> -->
+<div class="code-block" x-data="slCodeBlock">
+  <pre class="code-block-content" tabindex="0">
+    <code>x</code>
+  </pre>
+</div>
+
+<!-- <sl:code-block th:with="snippet='<b>bold</b>'">[[${snippet}]]</sl:code-block> -->
+<div class="code-block" x-data="slCodeBlock">
+  <pre class="code-block-content" tabindex="0">
+    <code>&lt;b&gt;bold&lt;/b&gt;</code>
+  </pre>
+  <span class="tooltip" x-data="slTooltip">
+    <button class="button code-block-copy" type="button" data-variant="outline" data-size="icon-sm" hidden aria-label="Copy">
+      <svg xmlns="http://www.w3.org/2000/svg" class="icon code-block-copy-icon" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"></svg>
+      <svg xmlns="http://www.w3.org/2000/svg" class="icon code-block-copied-icon" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"></svg>
+    </button>
+    <span class="tooltip-content" role="tooltip" popover="manual" aria-hidden="true">
+      Copy
+      <span class="tooltip-arrow" aria-hidden="true"></span>
+    </span>
+  </span>
+  <span class="code-block-status sl-sr-only" role="status" data-message="Copied"></span>
+</div>
+
+<!-- <sl:code-block class="mt-4" id="trace">x</sl:code-block> -->
+<div class="code-block mt-4" x-data="slCodeBlock" id="trace">
+  <pre class="code-block-content" tabindex="0">
+    <code>x</code>
+  </pre>
+  <span class="tooltip" x-data="slTooltip">
+    <button class="button code-block-copy" type="button" data-variant="outline" data-size="icon-sm" hidden aria-label="Copy">
+      <svg xmlns="http://www.w3.org/2000/svg" class="icon code-block-copy-icon" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"></svg>
+      <svg xmlns="http://www.w3.org/2000/svg" class="icon code-block-copied-icon" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"></svg>
+    </button>
+    <span class="tooltip-content" role="tooltip" popover="manual" aria-hidden="true">
+      Copy
+      <span class="tooltip-arrow" aria-hidden="true"></span>
+    </span>
+  </span>
+  <span class="code-block-status sl-sr-only" role="status" data-message="Copied"></span>
+</div>

@@ -612,6 +612,15 @@
     @apply gap-1;
   }
 
+  /* Code block. */
+  .code-block {
+    @apply rounded-xl bg-muted text-foreground;
+  }
+
+  .code-block-content {
+    @apply rounded-[inherit] p-4 font-mono text-sm focus-visible:ring-3 focus-visible:ring-ring/30;
+  }
+
   /* Avatar. text-muted-legible (components/base.css): shadcn's text-muted-foreground is under 4.5:1 on --muted. */
   .avatar {
     @apply rounded-full bg-muted;

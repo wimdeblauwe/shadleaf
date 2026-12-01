@@ -2078,6 +2078,45 @@
           }
         } ]
       }, {
+        "name" : "sl:code-block",
+        "description" : "Multiline text in a monospace font, such as a piece of code, a command or a stack trace, with its whitespace and line breaks kept. A copy button in its corner puts the text on the clipboard; it shows while the pointer is over the block or the keyboard focuses it, and always on a touch screen. The button needs Alpine and the Clipboard API, which browsers only offer on HTTPS and `localhost`; without them it is not shown. Write dynamic text as `[[${...}]]`, which escapes it. Every attribute that is not a prop passes through to the block.",
+        "attributes" : [ {
+          "name" : "wrap",
+          "description" : "Wrap long lines instead of scrolling them horizontally.",
+          "value" : {
+            "kind" : "no-value",
+            "required" : false
+          }
+        }, {
+          "name" : "copy",
+          "description" : "Show the copy button. `false` leaves it out.",
+          "value" : {
+            "kind" : "plain",
+            "type" : "enum",
+            "required" : false
+          },
+          "values" : [ {
+            "name" : "true"
+          }, {
+            "name" : "false"
+          } ],
+          "default" : "true"
+        }, {
+          "name" : "th:wrap",
+          "description" : "`wrap` from a Thymeleaf expression, e.g. `th:wrap=\"${...}\"`.",
+          "value" : {
+            "kind" : "expression",
+            "required" : false
+          }
+        }, {
+          "name" : "th:copy",
+          "description" : "`copy` from a Thymeleaf expression, e.g. `th:copy=\"${...}\"`.",
+          "value" : {
+            "kind" : "expression",
+            "required" : false
+          }
+        } ]
+      }, {
         "name" : "sl:collapsible",
         "description" : "Content that a button shows and hides. Built on the browser's `details` element, so it needs no JavaScript. Holds a `sl:collapsible-trigger` (first) and a `sl:collapsible-content`.",
         "attributes" : [ {

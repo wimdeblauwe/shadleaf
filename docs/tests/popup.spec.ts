@@ -170,7 +170,8 @@ for (const {skin, theme} of combinations) {
 test('a label tooltip shows the name on hover and focus, but neither names nor describes its trigger again', async ({page}) => {
   await openShowcase(page, 'vega', 'light');
   await page.waitForFunction(() => 'Alpine' in window);
-  const trigger = page.locator('.showcase .tooltip:has(> .tooltip-content[aria-hidden="true"]) > button').first();
+  const trigger = page.locator('[data-scenario="tooltip--label"] .tooltip:has(> .tooltip-content[aria-hidden="true"]) > button')
+      .first();
   const content = trigger.locator('xpath=following-sibling::*[contains(@class, "tooltip-content")]');
 
   await expect(trigger).toHaveAccessibleName('Edit');
