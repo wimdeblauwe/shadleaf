@@ -700,6 +700,15 @@
     @apply gap-1;
   }
 
+  /* Code block. A drawn outline like the card's, thinner. */
+  .code-block {
+    @apply sketch-shape-sm border-2 border-foreground/60 bg-muted text-foreground;
+  }
+
+  .code-block-content {
+    @apply rounded-[inherit] p-4 font-mono text-sm focus-visible:ring-[3px] focus-visible:ring-ring/50;
+  }
+
   /* Avatar. text-muted-legible (components/base.css): shadcn's text-muted-foreground is under 4.5:1 on --muted. */
   .avatar {
     @apply sketch-shape-round bg-muted ring-2 ring-foreground/80;

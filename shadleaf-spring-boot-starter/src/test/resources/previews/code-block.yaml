@@ -1,0 +1,28 @@
+# Scenarios for the code block's docs page and the showcase. Rendered by PreviewGeneratorTest; see docs/README.md.
+component: code-block
+scenarios:
+  - id: default
+    title: Code block
+    description: Point at the block, or Tab to its copy button, to copy the text.
+    source: |-
+      <sl:code-block>java.lang.IllegalStateException: Order 1042 has no lines
+          at com.example.orders.OrderService.submit(OrderService.java:42)
+          at com.example.orders.OrderController.submit(OrderController.java:27)</sl:code-block>
+
+  - id: wrap
+    title: Wrapping long lines
+    description: wrap breaks long lines instead of scrolling them.
+    source: |-
+      <sl:code-block wrap>java.lang.IllegalArgumentException: The delivery date 2026-12-24 is after the last date the warehouse in Ghent accepts orders for this year
+          at com.example.orders.delivery.DeliveryDateValidator.validate(DeliveryDateValidator.java:58)</sl:code-block>
+
+  - id: no-copy
+    title: Without the copy button
+    source: |-
+      <sl:code-block copy="false">mvn spring-boot:run</sl:code-block>
+
+  - id: dynamic
+    title: Text from the model
+    description: '[[${...}]] escapes the text, so markup in it shows as written.'
+    source: |-
+      <sl:code-block th:with="snippet='<sl:button>Save</sl:button>'">[[${snippet}]]</sl:code-block>

@@ -608,6 +608,15 @@
     @apply gap-1;
   }
 
+  /* Code block. */
+  .code-block {
+    @apply rounded-none bg-muted text-foreground;
+  }
+
+  .code-block-content {
+    @apply rounded-[inherit] p-3 font-mono text-xs/relaxed focus-visible:ring-[3px] focus-visible:ring-ring/50;
+  }
+
   /* Avatar. Round, as in shadcn's Lyra. */
   .avatar {
     @apply rounded-full bg-muted;

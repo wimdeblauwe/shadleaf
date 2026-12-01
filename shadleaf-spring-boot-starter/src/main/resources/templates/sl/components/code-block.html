@@ -1,0 +1,36 @@
+<!doctype html>
+<html xmlns:th="http://www.thymeleaf.org" xmlns:sl="https://shadleaf.dev/sl">
+<head>
+  <sl:props>
+    <sl:description>Multiline text in a monospace font, such as a piece of code, a command or a stack trace, with its
+      whitespace and line breaks kept. A copy button in its corner puts the text on the clipboard; it shows while the
+      pointer is over the block or the keyboard focuses it, and always on a touch screen. The button needs Alpine and
+      the Clipboard API, which browsers only offer on HTTPS and <code>localhost</code>; without them it is not shown.
+      Write dynamic text as <code>[[${...}]]</code>, which escapes it. Every attribute that is not a prop passes
+      through to the block.</sl:description>
+    <sl:prop name="wrap" type="boolean">Wrap long lines instead of scrolling them horizontally.</sl:prop>
+    <sl:prop name="copy" type="boolean" default="true">Show the copy button. <code>false</code> leaves it out.</sl:prop>
+  </sl:props>
+</head>
+<body>
+<!--/* The text is a pre, which scrolls on its own and takes the focus (tabindex), so a keyboard can scroll it too. The
+  copy button comes after it, so the text is read first, and is rendered hidden: slCodeBlock shows it when the
+  Clipboard API is there, so no button that does nothing is ever shown. The tooltip repeats the button's name, so it
+  is a label tooltip. The status is empty until slCodeBlock says "Copied" in it; the message waits in
+  data-message. */-->
+<div th:fragment="code-block"
+     class="code-block"
+     x-data="slCodeBlock"
+     th:attr="data-wrap=${props.wrap ? 'true' : null}"
+     sl:attrs><pre class="code-block-content" tabindex="0"><code><sl:slot/></code></pre><th:block
+    th:if="${props.copy}"><sl:tooltip mode="label"><sl:button class="code-block-copy"
+                                                              variant="outline"
+                                                              size="icon-sm"
+                                                              hidden="hidden"
+                                                              th:aria-label="#{sl.code-block.copy}"><sl:icon
+    name="copy" class="code-block-copy-icon"/><sl:icon name="check" class="code-block-copied-icon"/></sl:button><sl:tooltip-content
+    >[[#{sl.code-block.copy}]]</sl:tooltip-content></sl:tooltip><span class="code-block-status sl-sr-only"
+                                                                       role="status"
+                                                                       th:attr="data-message=#{sl.code-block.copied}"></span></th:block></div>
+</body>
+</html>

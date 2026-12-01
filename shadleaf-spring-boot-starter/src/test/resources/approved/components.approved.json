@@ -884,6 +884,24 @@
       "description" : "Start in the indeterminate state. HTML has no attribute for it, only the DOM property `indeterminate`: this renders `data-indeterminate`, from which Shadleaf's script sets the property when the page loads (or htmx swaps the checkbox in). A click clears it, as it does on every checkbox. A script can set the property on any checkbox; the minus follows it."
     } ]
   }, {
+    "name" : "code-block",
+    "tag" : "sl:code-block",
+    "description" : "Multiline text in a monospace font, such as a piece of code, a command or a stack trace, with its whitespace and line breaks kept. A copy button in its corner puts the text on the clipboard; it shows while the pointer is over the block or the keyboard focuses it, and always on a touch screen. The button needs Alpine and the Clipboard API, which browsers only offer on HTTPS and `localhost`; without them it is not shown. Write dynamic text as `[[${...}]]`, which escapes it. Every attribute that is not a prop passes through to the block.",
+    "declared" : true,
+    "props" : [ {
+      "name" : "wrap",
+      "type" : "boolean",
+      "defaultValue" : "false",
+      "values" : [ ],
+      "description" : "Wrap long lines instead of scrolling them horizontally."
+    }, {
+      "name" : "copy",
+      "type" : "boolean",
+      "defaultValue" : "true",
+      "values" : [ ],
+      "description" : "Show the copy button. `false` leaves it out."
+    } ]
+  }, {
     "name" : "collapsible",
     "tag" : "sl:collapsible",
     "description" : "Content that a button shows and hides. Built on the browser's `details` element, so it needs no JavaScript. Holds a `sl:collapsible-trigger` (first) and a `sl:collapsible-content`.",

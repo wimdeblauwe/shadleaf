@@ -511,6 +511,37 @@
       "attributes" : [ ]
     } ]
   }, {
+    "name" : "code-block",
+    "classes" : [ {
+      "name" : "code-block",
+      "elements" : [ "div" ],
+      "attributes" : [ {
+        "name" : "data-wrap",
+        "prop" : "wrap",
+        "values" : [ "true" ]
+      } ]
+    }, {
+      "name" : "code-block-content",
+      "elements" : [ "pre" ],
+      "attributes" : [ ]
+    }, {
+      "name" : "code-block-copied-icon",
+      "elements" : [ "svg" ],
+      "attributes" : [ ]
+    }, {
+      "name" : "code-block-copy",
+      "elements" : [ "button" ],
+      "attributes" : [ {
+        "name" : "data-copied",
+        "prop" : null,
+        "values" : [ ]
+      } ]
+    }, {
+      "name" : "code-block-copy-icon",
+      "elements" : [ "svg" ],
+      "attributes" : [ ]
+    } ]
+  }, {
     "name" : "collapsible",
     "classes" : [ {
       "name" : "collapsible",
