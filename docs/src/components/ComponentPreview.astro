@@ -125,6 +125,10 @@ const srcdoc = scenario?.layout ? layoutSrcdoc : scenario && skins.length > 0
     body:has(.tooltip) { padding-block: 3rem; }
     /* Centred, so a tooltip or popover has room on every side of its trigger and flips only where the docs say so. */
     .stage:has(.tooltip, .popover-content) { justify-content: center; }
+    /* The technical details of an error page: the application's CSS from the Error handling guide. */
+    .stage > .error-details { inline-size: 100%; }
+    .stage > .error-details .code-block { background: var(--background); }
+    .stage > .error-details .code-block-content { max-block-size: 30rem; font-size: 0.75rem; }
   </style>
 </head>
 <body>
