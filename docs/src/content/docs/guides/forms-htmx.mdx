@@ -192,7 +192,7 @@ the focus: it goes away.
   A toast sent out of band into `#toaster` needs nothing.
 - **Error answers are swapped in.** A `4xx` or `5xx` response replaces the target like any other. Use
   `hx-status:5xx="swap:none"`, or `"noSwap": [204, 304, "4xx", "5xx"]` in the config, where you would rather leave the
-  page alone.
+  page alone, or answer a failed htmx request with an error toast: see [Error handling](../error-handling/#htmx-requests).
 - **`hx-delete` leaves the enclosing form out**, like `hx-get`: add `hx-include="closest form"` where it needs the
   form's fields.
 - **`hx-disable` disables elements during a request** (`hx-ignore` leaves an element alone). The indicator class is

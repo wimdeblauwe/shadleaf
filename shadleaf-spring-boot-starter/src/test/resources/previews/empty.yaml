@@ -198,3 +198,97 @@ scenarios:
           </sl:table-empty>
         </tbody>
       </sl:table>
+
+  - id: error-page
+    title: On an error page
+    description: The content of a 404 page, from the Error handling guide.
+    source: |-
+      <sl:empty border>
+        <sl:empty-header>
+          <sl:empty-media variant="icon"><sl:icon name="file-question-mark"/></sl:empty-media>
+          <sl:empty-title level="2">This page does not exist</sl:empty-title>
+          <sl:empty-description>
+            The address may be mistyped, or the page has moved. Check the address, or start again from the home page.
+          </sl:empty-description>
+        </sl:empty-header>
+        <sl:empty-content>
+          <sl:button as="a" th:href="@{/}">
+            <sl:slot name="icon-start"><sl:icon name="house"/></sl:slot>
+            Go to the home page
+          </sl:button>
+        </sl:empty-content>
+      </sl:empty>
+
+  - id: server-error-page
+    title: On an error page, with the technical details
+    description: >-
+      The content of a 5xx page with Spring Boot's error details enabled, from the Error handling guide. The details
+      are open here; on the page they start closed.
+    data:
+      exception: java.lang.IllegalStateException
+      message: Could not reach the mail server at smtp.example.com:587
+      trace: |-
+        java.lang.IllegalStateException: Could not reach the mail server at smtp.example.com:587
+        	at com.example.mail.MailService.send(MailService.java:42)
+        	at com.example.members.InvitationService.invite(InvitationService.java:31)
+        	at com.example.members.MemberController.invite(MemberController.java:58)
+        	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
+        	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+        	at org.springframework.web.method.support.InvocableHandlerMethod.doInvoke(InvocableHandlerMethod.java:258)
+        	... 48 more
+        Caused by: java.net.ConnectException: Connection refused
+        	at java.base/sun.nio.ch.Net.connect0(Native Method)
+        	at java.base/sun.nio.ch.Net.connect(Net.java:589)
+        	... 12 more
+    source: |-
+      <sl:empty border>
+        <sl:empty-header>
+          <sl:empty-media variant="icon"><sl:icon name="server-crash"/></sl:empty-media>
+          <sl:empty-title level="2">Something went wrong on our side</sl:empty-title>
+          <sl:empty-description>
+            It is not your fault, and the error has been logged. Try again in a moment, or contact the administrator if
+            it keeps happening.
+          </sl:empty-description>
+        </sl:empty-header>
+        <sl:empty-content>
+          <sl:button as="a" th:href="@{/}">
+            <sl:slot name="icon-start"><sl:icon name="house"/></sl:slot>
+            Go to the home page
+          </sl:button>
+        </sl:empty-content>
+      </sl:empty>
+      <sl:collapsible th:if="${exception != null or message != null or trace != null}"
+                      variant="panel"
+                      class="error-details">
+        <sl:collapsible-trigger>Technical details</sl:collapsible-trigger>
+        <sl:collapsible-content>
+          <sl:code-block th:if="${trace}">[[${trace}]]</sl:code-block>
+          <th:block th:unless="${trace}">
+            <p th:if="${exception}"><code th:text="${exception}"></code></p>
+            <p th:if="${message}" th:text="${message}"></p>
+          </th:block>
+        </sl:collapsible-content>
+      </sl:collapsible>
+    renderSource: |-
+      <sl:empty border>
+        <sl:empty-header>
+          <sl:empty-media variant="icon"><sl:icon name="server-crash"/></sl:empty-media>
+          <sl:empty-title level="2">Something went wrong on our side</sl:empty-title>
+          <sl:empty-description>
+            It is not your fault, and the error has been logged. Try again in a moment, or contact the administrator if
+            it keeps happening.
+          </sl:empty-description>
+        </sl:empty-header>
+        <sl:empty-content>
+          <sl:button as="a" th:href="@{/}">
+            <sl:slot name="icon-start"><sl:icon name="house"/></sl:slot>
+            Go to the home page
+          </sl:button>
+        </sl:empty-content>
+      </sl:empty>
+      <sl:collapsible variant="panel" open class="error-details">
+        <sl:collapsible-trigger>Technical details</sl:collapsible-trigger>
+        <sl:collapsible-content>
+          <sl:code-block>[[${trace}]]</sl:code-block>
+        </sl:collapsible-content>
+      </sl:collapsible>
