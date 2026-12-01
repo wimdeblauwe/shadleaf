@@ -28,6 +28,18 @@ scenarios:
         </sl:collapsible-content>
       </sl:collapsible>
 
+  - id: panel
+    title: Panel
+    description: variant="panel" draws shadcn/ui's basic example.
+    source: |-
+      <sl:collapsible variant="panel" open>
+        <sl:collapsible-trigger>Product details</sl:collapsible-trigger>
+        <sl:collapsible-content>
+          <p>This panel can be expanded or collapsed to reveal additional content.</p>
+          <sl:button size="xs">Learn More</sl:button>
+        </sl:collapsible-content>
+      </sl:collapsible>
+
   - id: disabled
     title: Disabled
     source: |-

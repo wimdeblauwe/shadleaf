@@ -1747,12 +1747,29 @@
   }
 
   /* shadcn's examples put gap-2 between the trigger and the content. */
-  .collapsible-content {
+  .collapsible:not([data-variant]) > .collapsible-content {
     @apply mt-2;
   }
 
   .collapsible-trigger:not(.button) {
     @apply text-sm font-bold;
+  }
+
+  /*
+    The panel variant, shadcn's basic example: muted while open, its trigger (a ghost button) rounded like the panel,
+    and the content inset as far as the trigger's label.
+  */
+  .collapsible[data-variant='panel'],
+  .collapsible[data-variant='panel'] > .collapsible-trigger {
+    @apply sketch-shape-sm;
+  }
+
+  .collapsible[data-variant='panel'][open] {
+    @apply bg-muted;
+  }
+
+  .collapsible[data-variant='panel'] > .collapsible-content {
+    @apply px-3 pb-3;
   }
 
   /*

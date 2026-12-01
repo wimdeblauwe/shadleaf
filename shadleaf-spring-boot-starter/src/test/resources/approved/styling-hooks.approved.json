@@ -519,6 +519,10 @@
         "name" : "data-disabled",
         "prop" : "disabled",
         "values" : [ "true" ]
+      }, {
+        "name" : "data-variant",
+        "prop" : "variant",
+        "values" : [ "panel" ]
       } ]
     } ]
   }, {
@@ -533,6 +537,10 @@
     "classes" : [ {
       "name" : "collapsible-trigger",
       "elements" : [ "summary" ],
+      "attributes" : [ ]
+    }, {
+      "name" : "collapsible-trigger-icon",
+      "elements" : [ "svg" ],
       "attributes" : [ ]
     } ]
   }, {

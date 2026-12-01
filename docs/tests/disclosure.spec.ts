@@ -131,6 +131,46 @@ test('a multiple accordion opens and closes sections on their own', async ({page
   await expect(items.nth(1)).toHaveAttribute('open');
 });
 
+for (const {skin, theme} of combinations) {
+  test(`a panel collapsible: a full-width trigger whose chevron sits at the end and turns, muted while open: ${skin}, ${theme}`,
+      async ({page}) => {
+        await openShowcase(page, skin, theme);
+        const panel = page.locator('[data-scenario="collapsible--panel"] .collapsible');
+        const trigger = panel.locator('> summary');
+        const look = () => panel.evaluate(element => {
+          const summary = element.querySelector(':scope > summary')!;
+          const icon = summary.querySelector(':scope > .collapsible-trigger-icon')!;
+          const box = summary.getBoundingClientRect();
+          const iconBox = icon.getBoundingClientRect();
+          return {
+            background: getComputedStyle(element).backgroundColor,
+            fullWidth: Math.abs(box.width - element.getBoundingClientRect().width) < 1,
+            // The chevron's distance to the trigger's end, against its distance to the start.
+            atEnd: getComputedStyle(element).direction === 'rtl'
+                ? iconBox.left - box.left < box.right - iconBox.right
+                : box.right - iconBox.right < iconBox.left - box.left,
+            rotate: getComputedStyle(icon).rotate,
+          };
+        });
+
+        await expect(panel).toHaveAttribute('open');
+        const open = await look();
+        expect(open.background, 'muted while open').not.toBe('rgba(0, 0, 0, 0)');
+        expect(open.fullWidth, 'the trigger spans the panel').toBe(true);
+        expect(open.atEnd, 'the chevron sits at the end').toBe(true);
+        expect(open.rotate).toBe('180deg');
+
+        await trigger.click();
+        await expect(panel).not.toHaveAttribute('open');
+        const closed = await look();
+        expect(closed.background, 'no background while closed').toBe('rgba(0, 0, 0, 0)');
+        expect(closed.rotate).toBe('none');
+
+        await panel.evaluate(element => element.setAttribute('dir', 'rtl'));
+        expect((await look()).atEnd, 'the chevron sits at the end in a right-to-left page').toBe(true);
+      });
+}
+
 test('the trigger is a disclosure with a heading inside', async ({page, browserName}) => {
   test.skip(browserName !== 'chromium', 'reads the accessibility tree through the Chrome DevTools Protocol');
   await openShowcase(page, 'vega', 'light');

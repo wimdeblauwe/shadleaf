@@ -54,6 +54,16 @@ and sizes. An icon-only trigger (`size="icon"`) needs an `aria-label`.
 
 <ComponentPreview id="collapsible--button" />
 
+## Panel
+
+`variant="panel"` draws shadcn/ui's
+[basic example](https://ui.shadcn.com/docs/components/base/collapsible#basic) without utility classes: the trigger is a
+full-width ghost button with a chevron at its end that turns over while the collapsible is open, and the open
+collapsible a muted panel with its content padded inside. Give the trigger a `variant` or `size` of its own to draw it
+as another button; the chevron stays.
+
+<ComponentPreview id="collapsible--panel" />
+
 ## Disabled
 
 `disabled` keeps it closed (or open, with `open`): the trigger fades, leaves the tab order and ignores the pointer, and
@@ -64,8 +74,9 @@ a closed disabled collapsible renders no content, so find-in-page cannot open it
 ## Left out
 
 - **A trigger outside the collapsible**, or after the content: a `details` element has its `summary` first.
-- **Styling the trigger's icon by state** with utility classes: the bundle has none. In your own CSS,
-  `.collapsible[open] > .collapsible-trigger svg { rotate: 90deg; }` does it.
+- **Styling the trigger's icon by state** with utility classes: the bundle has none. The [panel](#panel) turns its
+  chevron; for another icon, `.collapsible[open] > .collapsible-trigger svg { rotate: 90deg; }` in your own CSS does
+  it.
 
 ## Attributes
 
