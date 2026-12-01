@@ -95,6 +95,7 @@ page ends with its attribute table (props, allowed values, defaults); the exampl
 - [Avatar](https://shadleaf.dev/1.2.0-SNAPSHOT/components/avatar.md): A picture of a person, with initials when there is no picture; for the signed-in user, the author of a comment or the members of a team.
 - [Icon](https://shadleaf.dev/1.2.0-SNAPSHOT/components/icon.md): Inline SVG icons from lucide, or your own; for buttons, menu items, badges, alerts and anywhere a symbol helps the text.
 - [Kbd](https://shadleaf.dev/1.2.0-SNAPSHOT/components/kbd.md): A key on the keyboard, or a combination of keys; for the shortcuts in menus, tooltips and buttons, and in help text.
+- [Code Block](https://shadleaf.dev/1.2.0-SNAPSHOT/components/code-block.md): A block of monospace text that keeps its whitespace, with a copy button; for code, commands, configuration and stack traces.
 - [Separator](https://shadleaf.dev/1.2.0-SNAPSHOT/components/separator.md): A thin line between content; for dividing the sections of a page, a card or a toolbar.
 
 ## Layouts

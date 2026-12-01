@@ -881,6 +881,12 @@ shadcn/ui has no skip link; `<sl:skip-link>` goes first in the body and skips to
 renders `id="main"` and `tabindex="-1"` (shadcn's `SidebarInset` is a bare `main`). See
 [Skip Link](https://shadleaf.dev/1.2.0-SNAPSHOT/components/skip-link.md).
 
+### Code block
+
+shadcn/ui has no code block component: its own docs have one, with a copy button, built into the site.
+`<sl:code-block>` is a block of monospace text with a copy button, without syntax highlighting. See
+[Code Block](https://shadleaf.dev/1.2.0-SNAPSHOT/components/code-block.md).
+
 ## Contrast
 
 A few of shadcn's colour pairs are under the 4.5:1 contrast WCAG asks for small text:

@@ -136,6 +136,13 @@ The texts are shown as written in the file.
 | `sl.toaster.label` | `Notifications (Alt+T)` |
 | `sl.toast.close` | `Close` |
 
+### [Code Block](https://shadleaf.dev/1.2.0-SNAPSHOT/components/code-block.md)
+
+| Key | English |
+| --- | --- |
+| `sl.code-block.copy` | `Copy` |
+| `sl.code-block.copied` | `Copied` |
+
 ### [Theme Toggle](https://shadleaf.dev/1.2.0-SNAPSHOT/components/theme-toggle.md)
 
 | Key | English |
