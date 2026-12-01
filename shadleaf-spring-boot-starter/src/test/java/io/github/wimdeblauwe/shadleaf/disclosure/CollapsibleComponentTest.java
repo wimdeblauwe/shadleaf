@@ -21,11 +21,12 @@ class CollapsibleComponentTest {
 
     assertThat(rendered).hasNoLeakedMarkup();
     assertThat(rendered).root().hasTag("details").hasClass("collapsible").hasAttribute("id", "more")
-        .hasNoAttribute("open", "name", "x-data");
+        .hasNoAttribute("open", "name", "x-data", "data-variant");
     assertThat(rendered.root().child(0)).hasTag("summary").hasClass("collapsible-trigger")
         .hasNoAttribute("data-variant", "data-size");
     assertThat(rendered.root().child(0).classNames()).doesNotContain("button");
     assertThat(rendered).element("div.collapsible-content").hasText("More");
+    assertThat(rendered).hasNoElement(".collapsible-trigger-icon");
   }
 
   @Test
@@ -37,6 +38,51 @@ class CollapsibleComponentTest {
         .root().hasClass("button").hasAttribute("data-size", "sm").hasNoAttribute("data-variant");
     assertThat(tester.render("<sl:collapsible-trigger variant=\"default\" size=\"default\">x</sl:collapsible-trigger>"))
         .root().hasClass("button").hasNoAttribute("data-size", "data-variant");
+  }
+
+  @Test
+  void aPanelDrawsAGhostButtonTriggerEndingInAChevron() {
+    Rendered rendered = tester.render("""
+        <sl:collapsible variant="panel">
+          <sl:collapsible-trigger>Product details</sl:collapsible-trigger>
+          <sl:collapsible-content>Details</sl:collapsible-content>
+        </sl:collapsible>""");
+
+    assertThat(rendered).hasNoLeakedMarkup();
+    assertThat(rendered).root().hasAttribute("data-variant", "panel");
+    assertThat(rendered).element("summary").hasClass("button", "collapsible-trigger")
+        .hasAttribute("data-variant", "ghost").hasText("Product details");
+    assertThat(rendered).element("summary > svg:last-child").hasClass("collapsible-trigger-icon");
+  }
+
+  @Test
+  void aPanelKeepsTheTriggersOwnVariant() {
+    Rendered rendered = tester.render("""
+        <sl:collapsible variant="panel">
+          <sl:collapsible-trigger variant="outline">Product details</sl:collapsible-trigger>
+          <sl:collapsible-content>Details</sl:collapsible-content>
+        </sl:collapsible>""");
+
+    assertThat(rendered).element("summary").hasAttribute("data-variant", "outline");
+    assertThat(rendered).element("summary > .collapsible-trigger-icon").isNotNull();
+  }
+
+  @Test
+  void aCollapsibleInsideAPanelIsNoPanel() {
+    Rendered rendered = tester.render("""
+        <sl:collapsible variant="panel">
+          <sl:collapsible-trigger>Outer</sl:collapsible-trigger>
+          <sl:collapsible-content>
+            <sl:collapsible id="inner">
+              <sl:collapsible-trigger>Inner</sl:collapsible-trigger>
+              <sl:collapsible-content>Inner content</sl:collapsible-content>
+            </sl:collapsible>
+          </sl:collapsible-content>
+        </sl:collapsible>""");
+
+    assertThat(rendered).element("#inner").hasNoAttribute("data-variant");
+    assertThat(rendered).element("#inner > summary").hasNoAttribute("data-variant");
+    assertThat(rendered).hasNoElement("#inner > summary > .collapsible-trigger-icon");
   }
 
   @Test

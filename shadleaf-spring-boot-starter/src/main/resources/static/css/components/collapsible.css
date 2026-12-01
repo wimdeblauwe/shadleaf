@@ -2,6 +2,10 @@
   Collapsible and its parts: structure only. A <details> element whose <summary> is the trigger, without the marker;
   the browser opens and closes it, and opens it when find-in-page finds a match inside. It does not animate, as
   shadcn/ui's does not. A trigger drawn as a button takes the button's classes (.button), which set its look.
+
+  The panel variant (shadcn's basic example): the trigger spans the width, its chevron sits at the end and turns over
+  while the collapsible is open. The muted background, radius and padding are the skins'. In forced-colors mode the
+  background is gone; the chevron still shows the state.
 */
 @layer components {
   .collapsible-trigger {
@@ -15,5 +19,17 @@
 
   .collapsible[data-disabled] > .collapsible-trigger {
     @apply pointer-events-none opacity-50 forced-colors:text-[GrayText] forced-colors:opacity-100;
+  }
+
+  .collapsible[data-variant='panel'] > .collapsible-trigger {
+    @apply w-full;
+  }
+
+  .collapsible-trigger-icon {
+    @apply pointer-events-none ms-auto shrink-0 motion-safe:transition-transform;
+  }
+
+  .collapsible[open] > .collapsible-trigger > .collapsible-trigger-icon {
+    @apply rotate-180;
   }
 }

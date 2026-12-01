@@ -2081,6 +2081,20 @@
         "name" : "sl:collapsible",
         "description" : "Content that a button shows and hides. Built on the browser's `details` element, so it needs no JavaScript. Holds a `sl:collapsible-trigger` (first) and a `sl:collapsible-content`.",
         "attributes" : [ {
+          "name" : "variant",
+          "description" : "`panel` draws shadcn/ui's basic example: the trigger a full-width ghost button with a chevron at its end that turns over while open, and the open collapsible a muted panel with its content padded inside.",
+          "value" : {
+            "kind" : "plain",
+            "type" : "enum",
+            "required" : false
+          },
+          "values" : [ {
+            "name" : "default"
+          }, {
+            "name" : "panel"
+          } ],
+          "default" : "default"
+        }, {
           "name" : "open",
           "description" : "Render it open.",
           "value" : {
@@ -2092,6 +2106,13 @@
           "description" : "It cannot be opened or closed: its trigger is out of the tab order and ignores the pointer, and closed it renders no content, so find-in-page cannot open it.",
           "value" : {
             "kind" : "no-value",
+            "required" : false
+          }
+        }, {
+          "name" : "th:variant",
+          "description" : "`variant` from a Thymeleaf expression, e.g. `th:variant=\"${...}\"`.",
+          "value" : {
+            "kind" : "expression",
             "required" : false
           }
         }, {
@@ -2115,7 +2136,7 @@
         "attributes" : [ ]
       }, {
         "name" : "sl:collapsible-trigger",
-        "description" : "What the user clicks to open and close a `sl:collapsible`: its `details` element's `summary`, so it must come first. Plain text by default; `variant` or `size` draws it as a `sl:button`. Requires `aria-label` or `aria-labelledby` when `size` is `icon`, `icon-xs`, `icon-sm` or `icon-lg`.",
+        "description" : "What the user clicks to open and close a `sl:collapsible`: its `details` element's `summary`, so it must come first. Plain text by default; `variant` or `size` draws it as a `sl:button`. In a `panel` collapsible it is a ghost button by default and ends in a chevron. Requires `aria-label` or `aria-labelledby` when `size` is `icon`, `icon-xs`, `icon-sm` or `icon-lg`.",
         "attributes" : [ {
           "name" : "variant",
           "description" : "Draw the trigger as a button of this variant, as on `sl:button`.",

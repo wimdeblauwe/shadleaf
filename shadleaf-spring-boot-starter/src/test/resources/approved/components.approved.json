@@ -889,6 +889,12 @@
     "description" : "Content that a button shows and hides. Built on the browser's `details` element, so it needs no JavaScript. Holds a `sl:collapsible-trigger` (first) and a `sl:collapsible-content`.",
     "declared" : true,
     "props" : [ {
+      "name" : "variant",
+      "type" : "enum",
+      "defaultValue" : "default",
+      "values" : [ "default", "panel" ],
+      "description" : "`panel` draws shadcn/ui's basic example: the trigger a full-width ghost button with a chevron at its end that turns over while open, and the open collapsible a muted panel with its content padded inside."
+    }, {
       "name" : "open",
       "type" : "boolean",
       "defaultValue" : "false",
@@ -910,7 +916,7 @@
   }, {
     "name" : "collapsible-trigger",
     "tag" : "sl:collapsible-trigger",
-    "description" : "What the user clicks to open and close a `sl:collapsible`: its `details` element's `summary`, so it must come first. Plain text by default; `variant` or `size` draws it as a `sl:button`.",
+    "description" : "What the user clicks to open and close a `sl:collapsible`: its `details` element's `summary`, so it must come first. Plain text by default; `variant` or `size` draws it as a `sl:button`. In a `panel` collapsible it is a ghost button by default and ends in a chevron.",
     "declared" : true,
     "props" : [ {
       "name" : "variant",

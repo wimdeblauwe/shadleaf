@@ -440,6 +440,8 @@ no JavaScript. That changes a few things:
 - No `open`/`onOpenChange` on a collapsible: `open` renders it open, and the browser's `toggle` event reports changes.
 - A collapsible's trigger in shadcn's examples turns its icon with `group-data-[state=open]:rotate-90`; without
   utility classes, write `.collapsible[open] > .collapsible-trigger svg { rotate: 90deg; }` in your CSS.
+- shadcn's basic example (a full-width ghost trigger with a chevron that turns, a muted panel while open) is
+  `<sl:collapsible variant="panel">`, a variant shadcn's collapsible does not have; the chevron comes with it.
 
 See [Accordion](../components/accordion/) and [Collapsible](../components/collapsible/).
 

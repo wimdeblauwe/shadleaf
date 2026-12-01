@@ -27,6 +27,11 @@ class CollapsibleApprovalTest {
               <sl:collapsible-content>Shipped</sl:collapsible-content>
             </sl:collapsible>""",
         """
+            <sl:collapsible variant="panel" open>
+              <sl:collapsible-trigger>Product details</sl:collapsible-trigger>
+              <sl:collapsible-content>Details</sl:collapsible-content>
+            </sl:collapsible>""",
+        """
             <sl:collapsible disabled>
               <sl:collapsible-trigger variant="outline" size="icon" aria-label="More">+</sl:collapsible-trigger>
               <sl:collapsible-content>More</sl:collapsible-content>
