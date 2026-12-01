@@ -74,6 +74,26 @@ and sizes. An icon-only trigger (`size="icon"`) needs an `aria-label`.
 </sl:collapsible>
 ```
 
+## Panel
+
+`variant="panel"` draws shadcn/ui's
+[basic example](https://ui.shadcn.com/docs/components/base/collapsible#basic) without utility classes: the trigger is a
+full-width ghost button with a chevron at its end that turns over while the collapsible is open, and the open
+collapsible a muted panel with its content padded inside. Give the trigger a `variant` or `size` of its own to draw it
+as another button; the chevron stays.
+
+**Example: Panel.** variant="panel" draws shadcn/ui's basic example.
+
+```html
+<sl:collapsible variant="panel" open>
+  <sl:collapsible-trigger>Product details</sl:collapsible-trigger>
+  <sl:collapsible-content>
+    <p>This panel can be expanded or collapsed to reveal additional content.</p>
+    <sl:button size="xs">Learn More</sl:button>
+  </sl:collapsible-content>
+</sl:collapsible>
+```
+
 ## Disabled
 
 `disabled` keeps it closed (or open, with `open`): the trigger fades, leaves the tab order and ignores the pointer, and
@@ -91,8 +111,9 @@ a closed disabled collapsible renders no content, so find-in-page cannot open it
 ## Left out
 
 - **A trigger outside the collapsible**, or after the content: a `details` element has its `summary` first.
-- **Styling the trigger's icon by state** with utility classes: the bundle has none. In your own CSS,
-  `.collapsible[open] > .collapsible-trigger svg { rotate: 90deg; }` does it.
+- **Styling the trigger's icon by state** with utility classes: the bundle has none. The [panel](#panel) turns its
+  chevron; for another icon, `.collapsible[open] > .collapsible-trigger svg { rotate: 90deg; }` in your own CSS does
+  it.
 
 ## Attributes
 
@@ -102,14 +123,15 @@ Attributes of `<sl:collapsible>`: Content that a button shows and hides. Built o
 
 | Attribute | Values | Default | Description |
 | --- | --- | --- | --- |
+| `variant` | `default`, `panel` | `default` | `panel` draws shadcn/ui's basic example: the trigger a full-width ghost button with a chevron at its end that turns over while open, and the open collapsible a muted panel with its content padded inside. |
 | `open` | *boolean* | — | Render it open. |
 | `disabled` | *boolean* | — | It cannot be opened or closed: its trigger is out of the tab order and ignores the pointer, and closed it renders no content, so find-in-page cannot open it. |
 
-Every prop can also be set from an expression: `th:open="${...}"`. Any other attribute passes through to the rendered element, and `class` is appended.
+Every prop can also be set from an expression: `th:variant="${...}"`. Any other attribute passes through to the rendered element, and `class` is appended.
 
 ### sl:collapsible-trigger
 
-Attributes of `<sl:collapsible-trigger>`: What the user clicks to open and close a `sl:collapsible`: its `details` element's `summary`, so it must come first. Plain text by default; `variant` or `size` draws it as a `sl:button`.
+Attributes of `<sl:collapsible-trigger>`: What the user clicks to open and close a `sl:collapsible`: its `details` element's `summary`, so it must come first. Plain text by default; `variant` or `size` draws it as a `sl:button`. In a `panel` collapsible it is a ghost button by default and ends in a chevron.
 
 | Attribute | Values | Default | Description |
 | --- | --- | --- | --- |
@@ -144,6 +166,7 @@ Styling hooks of `<sl:collapsible>`.
 | Prop | Selector | Values |
 | --- | --- | --- |
 | `disabled` | `.collapsible[data-disabled="…"]`, `.collapsible:not([data-disabled])` | `true`; `false` (default) |
+| `variant` | `.collapsible[data-variant="…"]`, `.collapsible:not([data-variant])` | `panel`; `default` (default) |
 
 ### sl:collapsible-trigger
 
@@ -154,6 +177,7 @@ Styling hooks of `<sl:collapsible-trigger>`.
 | Class | Element |
 | --- | --- |
 | `.collapsible-trigger` | `<summary>` |
+| `.collapsible-trigger-icon` | `<svg>` |
 
 ### sl:collapsible-content
 
