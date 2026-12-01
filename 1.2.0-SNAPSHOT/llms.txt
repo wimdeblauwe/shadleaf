@@ -15,6 +15,7 @@ page ends with its attribute table (props, allowed values, defaults); the exampl
 - [Coming from shadcn/ui](https://shadleaf.dev/1.2.0-SNAPSHOT/coming-from-shadcn.md): What carries over from shadcn/ui unchanged, and where Shadleaf differs, and why.
 - [IDE completion](https://shadleaf.dev/1.2.0-SNAPSHOT/ide-completion.md): Completion for sl:* tags, their attributes and values in IntelliJ IDEA and WebStorm.
 - [Using Shadleaf with coding agents](https://shadleaf.dev/1.2.0-SNAPSHOT/coding-agents.md): Point Claude Code, Codex, Cursor, Copilot and other coding agents at these docs, and give them the rules they get wrong.
+- [Configuration](https://shadleaf.dev/1.2.0-SNAPSHOT/configuration.md): The shadleaf.* properties of the Spring Boot starter, with their defaults.
 
 ## Components
 
