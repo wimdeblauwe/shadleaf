@@ -35,6 +35,15 @@ takes the alert's colour and sits beside both. Use either part on its own.
 
 <ComponentPreview id="alert--destructive" />
 
+## Status variants
+
+`success`, `info` and `warning` are Shadleaf's own, for an order that shipped, a notice or a limit that is close. As the
+destructive alert, they colour the text, the icon and the description: in `--success-text`, `--info-text` and
+`--warning-text`, the same tokens as a [toast's rich colours](../toast/#rich-colours), which keep 4.5:1 or more on the
+card background in light and dark mode.
+
+<ComponentPreview id="alert--status" />
+
 ## Announcing an alert
 
 An alert is not announced by itself. Most alerts are part of the page when it loads, and a screen reader reads them in

@@ -102,6 +102,12 @@ shadcn's `Alert` always has `role="alert"`, so a screen reader interrupts the us
 the page when it loads, where that interruption helps nobody. Add `role="alert"` yourself when an alert appears later,
 for example in an htmx response. See [Alert](../components/alert/).
 
+### Alert status variants
+
+Next to `default` and `destructive`, `<sl:alert>` has three variants shadcn does not have: `success`, `info` and
+`warning`, coloured as the destructive alert in the status colours. See
+[Alert](../components/alert/#status-variants).
+
 ### Rendering fails without an accessible name
 
 Rendering fails when a component that needs an accessible name has none, such as an icon-only button without an

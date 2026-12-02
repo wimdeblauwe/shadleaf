@@ -62,8 +62,8 @@
       "name" : "variant",
       "type" : "enum",
       "defaultValue" : "default",
-      "values" : [ "default", "destructive" ],
-      "description" : "Visual style of the alert."
+      "values" : [ "default", "destructive", "success", "info", "warning" ],
+      "description" : "Visual style of the alert. `success`, `info` and `warning` are Shadleaf's own, in the status colours."
     } ]
   }, {
     "name" : "alert-description",

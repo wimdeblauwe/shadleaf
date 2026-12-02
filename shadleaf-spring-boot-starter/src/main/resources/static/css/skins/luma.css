@@ -231,6 +231,31 @@
     @apply text-destructive-legible;
   }
 
+  /* Status variants, Shadleaf's own: as the destructive alert, in the status text colours (--success-text, ...). */
+  .alert[data-variant='success'] {
+    @apply bg-card text-success-text;
+  }
+
+  .alert[data-variant='success'] > .alert-description {
+    @apply text-success-text;
+  }
+
+  .alert[data-variant='info'] {
+    @apply bg-card text-info-text;
+  }
+
+  .alert[data-variant='info'] > .alert-description {
+    @apply text-info-text;
+  }
+
+  .alert[data-variant='warning'] {
+    @apply bg-card text-warning-text;
+  }
+
+  .alert[data-variant='warning'] > .alert-description {
+    @apply text-warning-text;
+  }
+
   /* Empty. border draws the dashed line; the media's icon variant puts the icon on a muted square. */
   .empty {
     @apply gap-4 rounded-2xl p-12 border-dashed data-border:border;

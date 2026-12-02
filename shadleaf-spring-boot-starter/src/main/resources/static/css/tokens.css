@@ -95,7 +95,7 @@
     at least 4.5:1 and icons at least 3:1 on the toast's background, light and dark. Mixed in oklab, not oklch: the
     neutral tokens have hue 0, which an oklch mix would pull green and blue towards red. Declared on .dark too, so they
     follow the dark values inside a .dark element. Override one part, or the base colour to change all of its parts.
-    The badge's status variants use the --x-text colours too, on a tint of the status colour.
+    The status variants of the badge and the alert use the --x-text colours too.
   */
   :root,
   .dark {
