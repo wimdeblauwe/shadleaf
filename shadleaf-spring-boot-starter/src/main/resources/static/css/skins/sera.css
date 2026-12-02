@@ -126,6 +126,19 @@
       dark:focus-visible:ring-destructive/40;
   }
 
+  /* Status variants, Shadleaf's own: coloured text as the destructive badge, in the status text colours. */
+  .badge[data-variant='success'] {
+    @apply text-success-text [a]:hover:underline focus-visible:ring-success/20 dark:focus-visible:ring-success/40;
+  }
+
+  .badge[data-variant='info'] {
+    @apply text-info-text [a]:hover:underline focus-visible:ring-info/20 dark:focus-visible:ring-info/40;
+  }
+
+  .badge[data-variant='warning'] {
+    @apply text-warning-text [a]:hover:underline focus-visible:ring-warning/20 dark:focus-visible:ring-warning/40;
+  }
+
   /* Card. data-size on the card sets the spacing of its direct parts. */
   .card {
     @apply rounded-none bg-card text-sm text-card-foreground shadow-sm ring-1 ring-foreground/5

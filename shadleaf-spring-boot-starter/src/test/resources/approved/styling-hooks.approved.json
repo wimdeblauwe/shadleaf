@@ -241,7 +241,7 @@
       }, {
         "name" : "data-variant",
         "prop" : "variant",
-        "values" : [ "secondary", "destructive", "outline", "ghost", "link" ]
+        "values" : [ "secondary", "destructive", "success", "info", "warning", "outline", "ghost", "link" ]
       } ]
     }, {
       "name" : "badge-icon",

@@ -29,6 +29,15 @@ The same variants as the [button](../button/).
 
 <ComponentPreview id="badge--variants" />
 
+## Status variants
+
+`success`, `info` and `warning` are Shadleaf's own, for a state such as Paid, In progress or Due soon. They stand next
+to `destructive` and are tinted the same way, in the status colours: `--success`, `--info` and `--warning` for the
+tint, `--success-text`, `--info-text` and `--warning-text` for the text (the same tokens as a
+[toast's rich colours](../toast/#rich-colours)). The text keeps 4.5:1 or more on the tint, in light and dark mode.
+
+<ComponentPreview id="badge--status" />
+
 ## With an icon
 
 Put an [`<sl:icon>`](../icon/) in the `icon-start` or `icon-end` slot. It takes the badge's colour and a 12 pixel size.
