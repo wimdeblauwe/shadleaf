@@ -39,6 +39,26 @@ The same variants as the [button](https://shadleaf.dev/1.2.0-SNAPSHOT/components
 <sl:badge variant="link">Link</sl:badge>
 ```
 
+## Status variants
+
+`success`, `info` and `warning` are Shadleaf's own, for a state such as Paid, In progress or Due soon. They stand next
+to `destructive` and are tinted the same way, in the status colours: `--success`, `--info` and `--warning` for the
+tint, `--success-text`, `--info-text` and `--warning-text` for the text (the same tokens as a
+[toast's rich colours](https://shadleaf.dev/1.2.0-SNAPSHOT/components/toast.md#rich-colours)). The text keeps 4.5:1 or more on the tint, in light and dark mode.
+
+**Example: Status variants.** Shadleaf's own, in the status colours.
+
+```html
+<sl:badge variant="success">Paid</sl:badge>
+<sl:badge variant="info">In progress</sl:badge>
+<sl:badge variant="warning">Due soon</sl:badge>
+<sl:badge variant="destructive">Overdue</sl:badge>
+<sl:badge as="a" href="/orders?status=paid" variant="success">
+  <sl:slot name="icon-start"><sl:icon name="circle-check"/></sl:slot>
+  Paid
+</sl:badge>
+```
+
 ## With an icon
 
 Put an [`<sl:icon>`](https://shadleaf.dev/1.2.0-SNAPSHOT/components/icon.md) in the `icon-start` or `icon-end` slot. It takes the badge's colour and a 12 pixel size.
@@ -98,7 +118,7 @@ Attributes of `<sl:badge>`: A small label for a status, a count or a category; w
 
 | Attribute | Values | Default | Description |
 | --- | --- | --- | --- |
-| `variant` | `default`, `secondary`, `destructive`, `outline`, `ghost`, `link` | `default` | Visual style of the badge. |
+| `variant` | `default`, `secondary`, `destructive`, `success`, `info`, `warning`, `outline`, `ghost`, `link` | `default` | Visual style of the badge. `success`, `info` and `warning` are Shadleaf's own, in the status colours. |
 | `as` | `span`, `a` | `span` | Element to render: a `span`, or an anchor (`a`) for a badge that links somewhere. Only a linked badge reacts to hover. |
 
 Every prop can also be set from an expression: `th:variant="${...}"`. Any other attribute passes through to the rendered element, and `class` is appended.
@@ -121,7 +141,7 @@ Styling hooks of `<sl:badge>`.
 
 | Prop | Selector | Values |
 | --- | --- | --- |
-| `variant` | `.badge[data-variant="…"]`, `.badge:not([data-variant])` | `secondary`, `destructive`, `outline`, `ghost`, `link`; `default` (default) |
+| `variant` | `.badge[data-variant="…"]`, `.badge:not([data-variant])` | `secondary`, `destructive`, `success`, `info`, `warning`, `outline`, `ghost`, `link`; `default` (default) |
 
 **States**
 
