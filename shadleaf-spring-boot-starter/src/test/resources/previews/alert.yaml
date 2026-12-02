@@ -26,6 +26,26 @@ scenarios:
         </sl:alert-description>
       </sl:alert>
 
+  - id: status
+    title: Status variants
+    description: Shadleaf's own, in the status colours.
+    source: |-
+      <sl:alert variant="success">
+        <sl:icon name="circle-check"/>
+        <sl:alert-title>Order shipped</sl:alert-title>
+        <sl:alert-description>It should arrive on Thursday.</sl:alert-description>
+      </sl:alert>
+      <sl:alert variant="info">
+        <sl:icon name="info"/>
+        <sl:alert-title>New invoices are monthly</sl:alert-title>
+        <sl:alert-description>From January, you get one invoice per month instead of one per order.</sl:alert-description>
+      </sl:alert>
+      <sl:alert variant="warning">
+        <sl:icon name="triangle-alert"/>
+        <sl:alert-title>Storage almost full</sl:alert-title>
+        <sl:alert-description>You have used 90% of your storage. Delete old files or upgrade your plan.</sl:alert-description>
+      </sl:alert>
+
   - id: title-only
     title: Title only, no icon
     source: |-

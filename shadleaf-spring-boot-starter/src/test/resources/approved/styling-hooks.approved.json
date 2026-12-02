@@ -47,7 +47,7 @@
       "attributes" : [ {
         "name" : "data-variant",
         "prop" : "variant",
-        "values" : [ "destructive" ]
+        "values" : [ "destructive", "success", "info", "warning" ]
       } ]
     } ]
   }, {
