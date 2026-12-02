@@ -1,0 +1,20 @@
+<!doctype html>
+<html xmlns:th="http://www.thymeleaf.org" xmlns:sl="https://shadleaf.dev/sl">
+<head>
+  <sl:props>
+    <sl:description>A bar that shows how far a task has come: a native <code>progress</code> element, so the browser
+      gives it the progressbar role and its value and range. <code>value</code> and <code>max</code> (100 unless set)
+      pass through as attributes, as every attribute that is not a prop; <code>class</code> is appended to
+      <code>progress</code>. Without a value it is indeterminate: an empty track. It needs an accessible name: an
+      <code>aria-label</code>, or an <code>aria-labelledby</code> with the id of a visible label.</sl:description>
+    <sl:accessible-name/>
+  </sl:props>
+</head>
+<body>
+<!--/* max defaults to shadcn's 100 (a native progress's default is 1); the caller's max or th:max replaces it. */-->
+<progress th:fragment="progress"
+          class="progress"
+          max="100"
+          sl:attrs></progress>
+</body>
+</html>

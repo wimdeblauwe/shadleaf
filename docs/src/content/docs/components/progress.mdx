@@ -1,0 +1,75 @@
+---
+title: Progress
+description: A bar that shows how far a task has come; for an upload, the steps of a wizard or how full something is.
+---
+
+import ComponentPreview from '../../../components/ComponentPreview.astro';
+import ComponentAttributes from '../../../components/ComponentAttributes.astro';
+import StylingHooks from '../../../components/StylingHooks.astro';
+
+A horizontal bar that fills up as a task gets done, or shows how much of something is used. It is a native `<progress>`
+element, so screen readers announce it as a progress bar with its value.
+
+<ComponentPreview id="progress--default" />
+
+## When to use
+
+- An upload or an import whose progress the server reports.
+- The steps of a form spread over several pages: step 3 of 8.
+- How much of something is used or left, such as storage or stock.
+
+Use something else for:
+
+- Something that is loading, without a share to show: a [spinner](../spinner/) or a [skeleton](../skeleton/).
+- The progress of files the user uploads: the [file upload](../file-upload/) shows it on each file.
+
+## Value and maximum
+
+`value` is how far the task has come, out of `max`: 100 unless you set it. Both are the native element's attributes, so
+`th:value` and `th:max` set them from an expression. A value above the maximum shows a full bar.
+
+<ComponentPreview id="progress--max" />
+
+<ComponentPreview id="progress--expression" />
+
+## A name
+
+A progress bar needs an accessible name, or rendering fails: an `aria-label`, or an `aria-labelledby` with the id of a
+visible label. In a [field](../field/), the field label is that label:
+
+<ComponentPreview id="progress--label" />
+
+## Indeterminate
+
+Without a value the bar is indeterminate: it shows an empty track, as shadcn's, and a screen reader announces a progress
+bar without a value. A `th:value` whose expression is null still writes an empty `value` attribute, which the browser
+reads as 0; for a value that may be null, use `th:attr`, which leaves the attribute out:
+
+```html
+<sl:progress th:attr="value=${export.percent}" aria-label="Export"/>
+```
+
+<ComponentPreview id="progress--indeterminate" />
+
+## Updating with htmx
+
+The server renders the value, so to show progress while a task runs, swap the bar in again: poll a fragment with
+`hx-trigger="every 1s"` around it, or send it out of band with each response. A progress element is not a live region;
+put the text that matters (such as "Import done") in a status message or a [toast](../toast/).
+
+## Everything else passes through
+
+<ComponentPreview id="progress--pass-through" />
+
+## Attributes
+
+<ComponentAttributes component="progress" />
+
+## Styling hooks
+
+The classes and attributes your own CSS can select to restyle the component, as explained in
+[your own CSS rules](../../guides/adjustability/#5-your-own-css-rules). The bar is the element itself; the indicator is
+the browser's `::-webkit-progress-value` (Chrome, Safari) and `::-moz-progress-bar` (Firefox), each in a rule of its
+own.
+
+<StylingHooks component="progress" />

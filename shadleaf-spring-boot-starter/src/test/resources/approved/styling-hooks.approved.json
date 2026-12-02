@@ -1450,6 +1450,13 @@
     "name" : "popover-trigger",
     "classes" : [ ]
   }, {
+    "name" : "progress",
+    "classes" : [ {
+      "name" : "progress",
+      "elements" : [ "progress" ],
+      "attributes" : [ ]
+    } ]
+  }, {
     "name" : "query-params",
     "classes" : [ ]
   }, {

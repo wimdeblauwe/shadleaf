@@ -709,6 +709,22 @@
   }
 
   /*
+    Progress: a pill drawn in ink, filled with the primary colour. The element is the track, the value pseudo-element
+    the indicator, one rule per browser.
+  */
+  .progress {
+    @apply h-3 sketch-shape-pill border-[1.5px] border-solid border-foreground/80 bg-background;
+  }
+
+  .progress::-webkit-progress-value {
+    @apply bg-primary;
+  }
+
+  .progress::-moz-progress-bar {
+    @apply bg-primary;
+  }
+
+  /*
     Skeleton: a hatched placeholder in a dashed outline, as a wireframe marks what comes later. The sizes are defaults;
     an application's own class overrides them.
   */

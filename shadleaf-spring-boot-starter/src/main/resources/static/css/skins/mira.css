@@ -634,6 +634,19 @@
     @apply w-px;
   }
 
+  /* Progress: the element is the track, the value pseudo-element the indicator, one rule per browser. */
+  .progress {
+    @apply h-1 rounded-md bg-muted;
+  }
+
+  .progress::-webkit-progress-value {
+    @apply bg-primary;
+  }
+
+  .progress::-moz-progress-bar {
+    @apply bg-primary;
+  }
+
   /* Skeleton. The sizes are defaults; an application's own class overrides them. */
   .skeleton {
     @apply bg-accent motion-safe:animate-pulse;
