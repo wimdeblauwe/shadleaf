@@ -330,8 +330,8 @@
       "name" : "variant",
       "type" : "enum",
       "defaultValue" : "default",
-      "values" : [ "default", "secondary", "destructive", "outline", "ghost", "link" ],
-      "description" : "Visual style of the badge."
+      "values" : [ "default", "secondary", "destructive", "success", "info", "warning", "outline", "ghost", "link" ],
+      "description" : "Visual style of the badge. `success`, `info` and `warning` are Shadleaf's own, in the status colours."
     }, {
       "name" : "as",
       "type" : "enum",

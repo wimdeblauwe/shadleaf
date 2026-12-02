@@ -701,7 +701,7 @@
         "description" : "A small label for a status, a count or a category; with `as=\"a\"`, a link that looks the same. Every attribute that is not a prop passes through; `class` is appended to `badge`.",
         "attributes" : [ {
           "name" : "variant",
-          "description" : "Visual style of the badge.",
+          "description" : "Visual style of the badge. `success`, `info` and `warning` are Shadleaf's own, in the status colours.",
           "value" : {
             "kind" : "plain",
             "type" : "enum",
@@ -713,6 +713,12 @@
             "name" : "secondary"
           }, {
             "name" : "destructive"
+          }, {
+            "name" : "success"
+          }, {
+            "name" : "info"
+          }, {
+            "name" : "warning"
           }, {
             "name" : "outline"
           }, {

@@ -135,6 +135,28 @@
       dark:bg-destructive/20 dark:[a]:hover:bg-destructive/30 dark:focus-visible:ring-destructive/40;
   }
 
+  /*
+    Status variants, Shadleaf's own: tinted as the destructive badge, in the status text colours (--success-text, ...),
+    which keep 4.5:1 on the tint.
+  */
+  .badge[data-variant='success'] {
+    @apply bg-success/10 text-success-text
+      [a]:hover:bg-success/20 focus-visible:ring-success/20
+      dark:bg-success/20 dark:[a]:hover:bg-success/30 dark:focus-visible:ring-success/40;
+  }
+
+  .badge[data-variant='info'] {
+    @apply bg-info/10 text-info-text
+      [a]:hover:bg-info/20 focus-visible:ring-info/20
+      dark:bg-info/20 dark:[a]:hover:bg-info/30 dark:focus-visible:ring-info/40;
+  }
+
+  .badge[data-variant='warning'] {
+    @apply bg-warning/10 text-warning-text
+      [a]:hover:bg-warning/20 focus-visible:ring-warning/20
+      dark:bg-warning/20 dark:[a]:hover:bg-warning/30 dark:focus-visible:ring-warning/40;
+  }
+
   /* Card. data-size on the card sets the spacing of its direct parts. */
   .card {
     @apply rounded-4xl bg-card text-sm text-card-foreground shadow-md ring-1 ring-foreground/5
