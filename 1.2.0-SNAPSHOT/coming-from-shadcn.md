@@ -669,6 +669,20 @@ See [Toast](https://shadleaf.dev/1.2.0-SNAPSHOT/components/toast.md).
 `<sl:spinner>` turns slower, not still, when the user asks for reduced motion; shadcn's keeps spinning at full speed.
 Its name, "Loading", is a message (`sl.spinner.label`) you can translate.
 
+### Progress
+
+`<sl:progress>` is a native `<progress>` element instead of Radix's `div`s with `role="progressbar"`: the browser
+gives it the role, the value and the range, and no inline style moves the indicator, which a strict CSP would block.
+
+- `value` and `max` are the element's attributes and work as shadcn's props; `max` is 100 unless you set it.
+- Without a value the bar is indeterminate, as Radix's with `value={null}`. A `th:value` that is null writes an empty
+  value (0); use `th:attr="value=${...}"` for a value that may be null.
+- It needs an accessible name (`aria-label` or `aria-labelledby`), or rendering fails. shadcn's label example uses a
+  `FieldLabel` with `htmlFor`; with Shadleaf, give the label an id and point `aria-labelledby` at it.
+- No `getValueLabel`: a screen reader announces the value as a percentage of `max`.
+
+See [Progress](https://shadleaf.dev/1.2.0-SNAPSHOT/components/progress.md).
+
 ## Application shell
 
 ### Sidebar

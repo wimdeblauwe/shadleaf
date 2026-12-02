@@ -60,6 +60,7 @@ page ends with its attribute table (props, allowed values, defaults); the exampl
 
 - [Alert](https://shadleaf.dev/1.2.0-SNAPSHOT/components/alert.md): A callout for a message the user should notice; for an error on the page, a warning or a notice about the account.
 - [Toast](https://shadleaf.dev/1.2.0-SNAPSHOT/components/toast.md): A short message in a corner of the page that closes itself, sent by the server; for confirming an action, such as a saved form or a deleted row.
+- [Progress](https://shadleaf.dev/1.2.0-SNAPSHOT/components/progress.md): A bar that shows how far a task has come; for an upload, the steps of a wizard or how full something is.
 - [Skeleton](https://shadleaf.dev/1.2.0-SNAPSHOT/components/skeleton.md): A placeholder that pulses while content loads; for the cards, rows and text that htmx loads after the page.
 - [Spinner](https://shadleaf.dev/1.2.0-SNAPSHOT/components/spinner.md): A spinning icon that says something is loading; for a busy button or a part of the page that waits for the server.
 - [Empty](https://shadleaf.dev/1.2.0-SNAPSHOT/components/empty.md): What a list, a table, a search or a page shows when there is nothing to show yet; with an icon, a title, a text and a next step.
