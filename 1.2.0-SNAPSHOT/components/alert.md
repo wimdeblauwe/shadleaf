@@ -60,6 +60,33 @@ takes the alert's colour and sits beside both. Use either part on its own.
 </sl:alert>
 ```
 
+## Status variants
+
+`success`, `info` and `warning` are Shadleaf's own, for an order that shipped, a notice or a limit that is close. As the
+destructive alert, they colour the text, the icon and the description: in `--success-text`, `--info-text` and
+`--warning-text`, the same tokens as a [toast's rich colours](https://shadleaf.dev/1.2.0-SNAPSHOT/components/toast.md#rich-colours), which keep 4.5:1 or more on the
+card background in light and dark mode.
+
+**Example: Status variants.** Shadleaf's own, in the status colours.
+
+```html
+<sl:alert variant="success">
+  <sl:icon name="circle-check"/>
+  <sl:alert-title>Order shipped</sl:alert-title>
+  <sl:alert-description>It should arrive on Thursday.</sl:alert-description>
+</sl:alert>
+<sl:alert variant="info">
+  <sl:icon name="info"/>
+  <sl:alert-title>New invoices are monthly</sl:alert-title>
+  <sl:alert-description>From January, you get one invoice per month instead of one per order.</sl:alert-description>
+</sl:alert>
+<sl:alert variant="warning">
+  <sl:icon name="triangle-alert"/>
+  <sl:alert-title>Storage almost full</sl:alert-title>
+  <sl:alert-description>You have used 90% of your storage. Delete old files or upgrade your plan.</sl:alert-description>
+</sl:alert>
+```
+
 ## Announcing an alert
 
 An alert is not announced by itself. Most alerts are part of the page when it loads, and a screen reader reads them in
@@ -90,7 +117,7 @@ Attributes of `<sl:alert>`: A callout for a message the user should notice: an o
 
 | Attribute | Values | Default | Description |
 | --- | --- | --- | --- |
-| `variant` | `default`, `destructive` | `default` | Visual style of the alert. |
+| `variant` | `default`, `destructive`, `success`, `info`, `warning` | `default` | Visual style of the alert. `success`, `info` and `warning` are Shadleaf's own, in the status colours. |
 
 Every prop can also be set from an expression: `th:variant="${...}"`. Any other attribute passes through to the rendered element, and `class` is appended.
 
@@ -129,7 +156,7 @@ Styling hooks of `<sl:alert>`.
 
 | Prop | Selector | Values |
 | --- | --- | --- |
-| `variant` | `.alert[data-variant="…"]`, `.alert:not([data-variant])` | `destructive`; `default` (default) |
+| `variant` | `.alert[data-variant="…"]`, `.alert:not([data-variant])` | `destructive`, `success`, `info`, `warning`; `default` (default) |
 
 ### sl:alert-title
 

@@ -248,8 +248,8 @@ The colours are tokens, one per part and variant, each mixed from a status colou
 The defaults keep the text at 4.5:1 and the icons at 3:1 or more against the toast's background, in light and dark mode
 and with any shadcn theme. A colour of your own needs that contrast too.
 
-The [badge's status variants](https://shadleaf.dev/1.2.0-SNAPSHOT/components/badge.md#status-variants) use the `--success-text`, `--info-text` and `--warning-text`
-tokens as well.
+The status variants of the [badge](https://shadleaf.dev/1.2.0-SNAPSHOT/components/badge.md#status-variants) and the [alert](https://shadleaf.dev/1.2.0-SNAPSHOT/components/alert.md#status-variants) use the
+`--success-text`, `--info-text` and `--warning-text` tokens as well.
 
 ## Timing, pausing and closing
 

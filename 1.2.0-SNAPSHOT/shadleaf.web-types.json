@@ -129,7 +129,7 @@
         "description" : "A callout for a message the user should notice: an optional `sl:icon`, then `sl:alert-title` and `sl:alert-description`. It is not announced by itself; add `role=\"alert\"` when it appears after the page loaded, such as in an htmx response.",
         "attributes" : [ {
           "name" : "variant",
-          "description" : "Visual style of the alert.",
+          "description" : "Visual style of the alert. `success`, `info` and `warning` are Shadleaf's own, in the status colours.",
           "value" : {
             "kind" : "plain",
             "type" : "enum",
@@ -139,6 +139,12 @@
             "name" : "default"
           }, {
             "name" : "destructive"
+          }, {
+            "name" : "success"
+          }, {
+            "name" : "info"
+          }, {
+            "name" : "warning"
           } ],
           "default" : "default"
         }, {
