@@ -1,0 +1,38 @@
+# Scenarios for the progress's docs page and the showcase. Rendered by PreviewGeneratorTest; see docs/README.md.
+component: progress
+scenarios:
+  - id: default
+    title: Progress
+    source: '<sl:progress value="33" aria-label="Upload progress"/>'
+
+  - id: label
+    title: With a label
+    description: aria-labelledby names the bar after the visible label.
+    source: |-
+      <sl:field>
+        <sl:field-label id="upload-label">Upload progress</sl:field-label>
+        <sl:progress value="66" aria-labelledby="upload-label"/>
+        <sl:field-description>8 of 12 MB</sl:field-description>
+      </sl:field>
+
+  - id: max
+    title: Out of another maximum
+    source: '<sl:progress value="3" max="8" aria-label="Steps done"/>'
+
+  - id: indeterminate
+    title: Indeterminate
+    description: Without a value, the bar says that work goes on without saying how far it is.
+    source: '<sl:progress aria-label="Preparing the export"/>'
+
+  - id: expression
+    title: Values from an expression
+    source: |-
+      <sl:progress th:value="${task.done}" th:max="${task.total}"
+                   th:aria-label="${task.name}"/>
+    renderSource: |-
+      <sl:progress th:value="${750}" th:max="${1000}" th:aria-label="${'Import contacts'}"/>
+
+  - id: pass-through
+    title: Pass-through attributes
+    description: Anything that is not a prop lands on the progress element; class is appended.
+    source: '<sl:progress value="80" aria-label="Storage used" class="app-wide" id="storage" data-testid="storage"/>'
