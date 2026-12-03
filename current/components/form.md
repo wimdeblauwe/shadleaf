@@ -4,6 +4,9 @@
 
 Source: https://shadleaf.dev/current/components/form/
 
+A `<form>` that validates its fields on the server while the user types, with htmx 4. Without `validate` it is a plain
+form.
+
 **Example: Form.** A form element that passes every attribute on (th:object, th:action, method). sl:field-group lays out its fields.
 
 ```html
@@ -23,6 +26,15 @@ Source: https://shadleaf.dev/current/components/form/
   </sl:field-group>
 </sl:form>
 ```
+
+## When to use
+
+- A form whose fields show their errors before it is submitted, such as a sign-up that checks whether a name is taken.
+
+Use something else for:
+
+- A form that is validated only when it is submitted: a plain `<form>` works as well.
+- The layout of the fields: a [field group](https://shadleaf.dev/current/components/field.md#layout).
 
 `<sl:form>` renders a `<form class="form">` and passes every attribute on: `th:object`, `th:action`, `method`,
 `novalidate`, `enctype`, `hx-*`. It has no styling of its own; a [`<sl:field-group>`](https://shadleaf.dev/current/components/field.md#layout) lays out the
@@ -124,7 +136,7 @@ Sample-01's "Book a room" page (`samples/shadleaf-sample-01`, `/room-booking`) i
 constraint for the rules over several fields, a room that may already be booked, and a chain of `depends-on`.
 
 **It needs htmx 4** (`htmx.org` 4.x, with its `hx-alpine-compat` extension; see
-[htmx 2 and htmx 4](https://shadleaf.dev/current/guides/htmx.md#htmx-2-and-htmx-4)). It swaps with `outerMorph` and `<hx-partial>`, which
+[Still using htmx 2?](https://shadleaf.dev/current/guides/htmx.md#still-using-htmx-2)). It swaps with `outerMorph` and `<hx-partial>`, which
 htmx 2 does not have: do not use `validate` with htmx 2. Without htmx, or without JavaScript, the controls are plain
 controls and the form is validated when it is submitted, as before. Keep the submit's own validation either way: the
 validation while typing is a help to the user, not a check.
@@ -227,3 +239,10 @@ Every prop can also be set from an expression: `th:validate="${...}"`. Any other
 | Attribute     | Value                                                                                                                                                                       |
 |---------------|-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
 | `sl:validate` | The URL of the validation endpoint: an expression (`@{/signup/validate}`, `${url}`) or a literal (`/signup/validate`). `false` leaves the control out of a validating form. |
+
+## Styling hooks
+
+The classes and attributes your own CSS can select to restyle the component, as explained in
+[your own CSS rules](https://shadleaf.dev/current/guides/adjustability.md#5-your-own-css-rules).
+
+`sl:form` has no styling hooks of its own: style the components it renders or holds.

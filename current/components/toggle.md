@@ -1,8 +1,10 @@
 # Toggle
 
-> A button that is on or off, as a checkbox drawn as a button, bound to a boolean form field with th:field.
+> A button that is on or off, as a checkbox drawn as a button, bound to a boolean form field with th:field; for Bold in a toolbar, or marking a favourite.
 
 Source: https://shadleaf.dev/current/components/toggle/
+
+A button that stays pressed or not, such as Bold. Underneath it is a checkbox, bound to a boolean form field.
 
 **Example: Toggle.**
 
@@ -11,6 +13,17 @@ Source: https://shadleaf.dev/current/components/toggle/
   <sl:icon name="bookmark"/> Bookmark
 </sl:toggle>
 ```
+
+## When to use
+
+- A formatting option in a toolbar, such as Bold or Italic.
+- Marking something, such as a favourite or a pin.
+
+Use something else for:
+
+- A setting in a settings page: a [switch](https://shadleaf.dev/current/components/switch.md).
+- Several related toggles: a [toggle group](https://shadleaf.dev/current/components/toggle-group.md).
+- A button that runs an action: a [button](https://shadleaf.dev/current/components/button.md).
 
 A toggle is a checkbox drawn as a button: a `<label>` with the checkbox inside it, covering it. A click anywhere on the
 toggle checks or unchecks it, the form submits it as a checkbox, and it works without JavaScript. A screen reader
@@ -91,3 +104,30 @@ Attributes of `<sl:toggle>`: A button that is on or off: a checkbox drawn as a b
 | `size` | `sm`, `default`, `lg` | `default` | Size of the toggle. |
 
 Every prop can also be set from an expression: `th:variant="${...}"`. Any other attribute passes through to the rendered element, and `class` is appended.
+
+## Styling hooks
+
+The classes and attributes your own CSS can select to restyle the component, as explained in
+[your own CSS rules](https://shadleaf.dev/current/guides/adjustability.md#5-your-own-css-rules).
+
+Styling hooks of `<sl:toggle>`.
+
+**Parts**
+
+| Class | Element |
+| --- | --- |
+| `.toggle` | `<label>` |
+| `.toggle-input` | `<input>` |
+
+**Props**
+
+| Prop | Selector | Values |
+| --- | --- | --- |
+| `size` | `.toggle[data-size="…"]`, `.toggle:not([data-size])` | `sm`, `lg`; `default` (default) |
+| `variant` | `.toggle[data-variant="…"]`, `.toggle:not([data-variant])` | `outline`; `default` (default) |
+
+**States**
+
+| Selector | Values |
+| --- | --- |
+| `.toggle-input[aria-invalid="…"]` | `true` |

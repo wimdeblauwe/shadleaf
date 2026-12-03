@@ -1,8 +1,10 @@
 # Kbd
 
-> A key on the keyboard, or a combination of keys.
+> A key on the keyboard, or a combination of keys; for the shortcuts in menus, tooltips and buttons, and in help text.
 
 Source: https://shadleaf.dev/current/components/kbd/
+
+A key, or a combination of keys, drawn the way it looks on a keyboard.
 
 **Example: Kbd.**
 
@@ -11,6 +13,15 @@ Source: https://shadleaf.dev/current/components/kbd/
 <sl:kbd>Enter</sl:kbd>
 <sl:kbd>/</sl:kbd>
 ```
+
+## When to use
+
+- The shortcut of an action, in a tooltip, a menu or a button.
+- Instructions in text, such as "Press Ctrl K to search".
+
+Use something else for:
+
+- A status or a category: a [badge](https://shadleaf.dev/current/components/badge.md).
 
 `<sl:kbd>` renders HTML's own `<kbd>` element, so it fits in running text.
 
@@ -85,3 +96,28 @@ Attributes of `<sl:kbd>`: A key on the keyboard, as text (`Ctrl`) or an `sl:icon
 Attributes of `<sl:kbd-group>`: A key combination: `sl:kbd` elements, with any text between them (such as `+`). HTML nests the keys of a combination in an outer `kbd`, as this does.
 
 `sl:kbd-group` declares no props; every attribute passes through.
+
+## Styling hooks
+
+The classes and attributes your own CSS can select to restyle the component, as explained in
+[your own CSS rules](https://shadleaf.dev/current/guides/adjustability.md#5-your-own-css-rules).
+
+### sl:kbd
+
+Styling hooks of `<sl:kbd>`.
+
+**Parts**
+
+| Class | Element |
+| --- | --- |
+| `.kbd` | `<kbd>` |
+
+### sl:kbd-group
+
+Styling hooks of `<sl:kbd-group>`.
+
+**Parts**
+
+| Class | Element |
+| --- | --- |
+| `.kbd-group` | `<kbd>` |

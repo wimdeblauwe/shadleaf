@@ -1,8 +1,11 @@
 # User Menu
 
-> The signed-in user with a menu that signs out, or a Sign in link, for the sidebar's footer or the site header.
+> The signed-in user with a menu that signs out, or a Sign in link; for the sidebar's footer or the site header.
 
 Source: https://shadleaf.dev/current/components/user-menu/
+
+The signed-in user's picture and name, opening a menu with your own links and Sign out. When nobody is signed in, it is
+a Sign in link.
 
 **Example: User menu.** In the sidebar's footer, the signed-in user as a large menu button: picture, name and email. It opens a menu beside the sidebar (below the button in the phone panel) with the user, the application's items and Sign out, which posts to #slUser.logoutUrl with the CSRF token. Collapsed to icons, the picture stays, with the name as a tooltip.
 
@@ -25,6 +28,16 @@ Source: https://shadleaf.dev/current/components/user-menu/
   </sl:sidebar-inset>
 </sl:sidebar-provider>
 ```
+
+## When to use
+
+- The footer of the sidebar.
+- The end of the site header.
+
+Use something else for:
+
+- Another menu of actions: a [dropdown menu](https://shadleaf.dev/current/components/dropdown-menu.md).
+- The picture alone: an [avatar](https://shadleaf.dev/current/components/avatar.md).
 
 ## Usage
 
@@ -147,7 +160,7 @@ default `/logout` then signs the user out and redirects to `/login?logout`. With
 provider too with Spring Security's `OidcClientInitiatedLogoutSuccessHandler`: see
 [Signing out at Keycloak](https://shadleaf.dev/current/guides/oauth2.md#signing-out-at-keycloak).
 
-`hx-boost="false"` keeps a [boosted](https://shadleaf.dev/current/guides/htmx.md) page from sending it with htmx: signing out should load a
+`hx-boost="false"` keeps a [boosted](https://shadleaf.dev/current/components/application-shell.md#with-htmx) page from sending it with htmx: signing out should load a
 whole page, with a new CSRF token. The Sign in link has it too, as signing in usually redirects to an identity
 provider, which an htmx request cannot follow.
 
@@ -219,3 +232,20 @@ Attributes of `<sl:user-menu>`: The signed-in user (`#slUser.current`) with a me
 | `align` | `start`, `center`, `end` | `end` | How the menu lines up with the button along that side, as on `sl:dropdown-menu-content`. |
 
 Every prop can also be set from an expression: `th:placement="${...}"`. Any other attribute passes through to the rendered element, and `class` is appended.
+
+## Styling hooks
+
+The classes and attributes your own CSS can select to restyle the component, as explained in
+[your own CSS rules](https://shadleaf.dev/current/guides/adjustability.md#5-your-own-css-rules).
+
+Styling hooks of `<sl:user-menu>`.
+
+**Parts**
+
+| Class | Element |
+| --- | --- |
+| `.user-menu-detail` | `<span>` |
+| `.user-menu-label` | `<div>` |
+| `.user-menu-name` | `<span>` |
+| `.user-menu-text` | `<span>` |
+| `.user-menu-trigger` | `<button>` |

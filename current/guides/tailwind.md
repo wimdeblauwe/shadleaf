@@ -152,7 +152,8 @@ Tailwind's own palette (`bg-slate-100`) keeps working next to these colours, but
 stays the same in dark mode and after a token override.
 
 `inline` makes `bg-primary` compile to `var(--primary)` itself, so a token you override reaches your utilities and the
-components alike. Add `--color-chart-*` and `--color-sidebar-*` the same way when you use them. To change their values,
+components alike. Add `--color-chart-*`, `--color-sidebar-*` and the status colours (`--color-success`, `--color-info`,
+`--color-warning`) the same way when you use them. To change their values,
 see [Token overrides](https://shadleaf.dev/current/guides/adjustability.md#3-token-overrides).
 
 #### Borders in the components' colour

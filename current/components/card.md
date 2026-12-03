@@ -1,8 +1,11 @@
 # Card
 
-> A container for related content and actions, built from its parts.
+> A bordered box for related content and actions, built from its parts; for a sign-in form, a dashboard tile or a section of a settings page.
 
 Source: https://shadleaf.dev/current/components/card/
+
+A bordered box that groups content about one thing, with an optional header (title, description, an action) and
+footer. It holds anything: text, a form, a table, a chart.
 
 **Example: Card.**
 
@@ -21,6 +24,19 @@ Source: https://shadleaf.dev/current/components/card/
   </sl:card-footer>
 </sl:card>
 ```
+
+## When to use
+
+- A sign-in or settings form in a box of its own.
+- A tile on a dashboard: a figure, a chart, a short list.
+- One section of a settings or detail page, such as "Billing" or "Notifications".
+- A grid of things to choose from, such as plans or projects.
+
+Use something else for:
+
+- A row in a list (a file, a member, a notification): an [item](https://shadleaf.dev/current/components/item.md), or several in an item group.
+- A message the user should notice: an [alert](https://shadleaf.dev/current/components/alert.md).
+- Nothing to show yet: an [empty state](https://shadleaf.dev/current/components/empty.md).
 
 ## Built from parts
 
@@ -141,3 +157,96 @@ Attributes of `<sl:card-footer>`: The bottom of a card, for actions or a summary
 | `border` | *boolean* | — | A dividing line above the footer, with matching spacing. |
 
 Every prop can also be set from an expression: `th:border="${...}"`. Any other attribute passes through to the rendered element, and `class` is appended.
+
+## Styling hooks
+
+The classes and attributes your own CSS can select to restyle the component, as explained in
+[your own CSS rules](https://shadleaf.dev/current/guides/adjustability.md#5-your-own-css-rules).
+
+### sl:card
+
+Styling hooks of `<sl:card>`.
+
+**Parts**
+
+| Class | Element |
+| --- | --- |
+| `.card` | `<div>` |
+
+**Props**
+
+| Prop | Selector | Values |
+| --- | --- | --- |
+| `size` | `.card[data-size="…"]`, `.card:not([data-size])` | `sm`; `default` (default) |
+
+### sl:card-header
+
+Styling hooks of `<sl:card-header>`.
+
+**Parts**
+
+| Class | Element |
+| --- | --- |
+| `.card-header` | `<div>` |
+
+**Props**
+
+| Prop | Selector | Values |
+| --- | --- | --- |
+| `border` | `.card-header[data-border="…"]`, `.card-header:not([data-border])` | `bottom`; `false` (default) |
+
+### sl:card-title
+
+Styling hooks of `<sl:card-title>`.
+
+**Parts**
+
+| Class | Element |
+| --- | --- |
+| `.card-title` | `<div>` |
+
+### sl:card-description
+
+Styling hooks of `<sl:card-description>`.
+
+**Parts**
+
+| Class | Element |
+| --- | --- |
+| `.card-description` | `<div>` |
+
+### sl:card-action
+
+Styling hooks of `<sl:card-action>`.
+
+**Parts**
+
+| Class | Element |
+| --- | --- |
+| `.card-action` | `<div>` |
+
+### sl:card-content
+
+Styling hooks of `<sl:card-content>`.
+
+**Parts**
+
+| Class | Element |
+| --- | --- |
+| `.card-content` | `<div>` |
+
+### sl:card-footer
+
+Styling hooks of `<sl:card-footer>`.
+
+**Parts**
+
+| Class | Element |
+| --- | --- |
+| `.card-footer` | `<div>` |
+
+**Props**
+
+| Prop | Selector | Values |
+| --- | --- | --- |
+| `border` | `.card-footer[data-border="…"]`, `.card-footer:not([data-border])` | `top`; `false` (default) |

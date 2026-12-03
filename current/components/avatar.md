@@ -1,8 +1,10 @@
 # Avatar
 
-> A picture of a person, with initials when there is no picture.
+> A picture of a person, with initials when there is no picture; for the signed-in user, the author of a comment or the members of a team.
 
 Source: https://shadleaf.dev/current/components/avatar/
+
+A round picture of a person, or their initials when there is no picture or it fails to load.
 
 **Example: Avatar.**
 
@@ -12,6 +14,17 @@ Source: https://shadleaf.dev/current/components/avatar/
   <sl:avatar-fallback>AM</sl:avatar-fallback>
 </sl:avatar>
 ```
+
+## When to use
+
+- The signed-in user in a header or a sidebar.
+- The author next to a comment, a message or a change.
+- The members of a team in a list or a table.
+
+Use something else for:
+
+- The signed-in user with a menu that signs out: the [user menu](https://shadleaf.dev/current/components/user-menu.md).
+- The thumbnail of a file: an [attachment](https://shadleaf.dev/current/components/attachment.md).
 
 ## Image and fallback
 
@@ -133,3 +146,44 @@ Attributes of `<sl:avatar-image>`: The picture inside `sl:avatar`. Pass `src` or
 Attributes of `<sl:avatar-fallback>`: What `sl:avatar` shows when its image has no `src`, while it loads and when it fails to load: usually the person's initials, or an `sl:icon`.
 
 `sl:avatar-fallback` declares no props; every attribute passes through.
+
+## Styling hooks
+
+The classes and attributes your own CSS can select to restyle the component, as explained in
+[your own CSS rules](https://shadleaf.dev/current/guides/adjustability.md#5-your-own-css-rules).
+
+### sl:avatar
+
+Styling hooks of `<sl:avatar>`.
+
+**Parts**
+
+| Class | Element |
+| --- | --- |
+| `.avatar` | `<span>` |
+
+**Props**
+
+| Prop | Selector | Values |
+| --- | --- | --- |
+| `size` | `.avatar[data-size="…"]`, `.avatar:not([data-size])` | `sm`, `lg`; `default` (default) |
+
+### sl:avatar-image
+
+Styling hooks of `<sl:avatar-image>`.
+
+**Parts**
+
+| Class | Element |
+| --- | --- |
+| `.avatar-image` | `<img>` |
+
+### sl:avatar-fallback
+
+Styling hooks of `<sl:avatar-fallback>`.
+
+**Parts**
+
+| Class | Element |
+| --- | --- |
+| `.avatar-fallback` | `<span>` |

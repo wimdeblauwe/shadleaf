@@ -1,14 +1,31 @@
 # Button
 
-> A button, or a link that looks like one.
+> A button that submits a form, opens a dialog or runs an action, or a link that looks like one; with an icon, or icon-only for toolbars and table rows.
 
 Source: https://shadleaf.dev/current/components/button/
+
+A button the user presses to do something: submit a form, open a dialog, delete a row, start an htmx request.
+With `as="a"` it is a link that looks like a button, for navigation that should stand out.
 
 **Example: Button.**
 
 ```html
 <sl:button>Save</sl:button>
 ```
+
+## When to use
+
+- The main action of a form or a page (`default`), and the actions next to it (`outline`, `secondary`, `ghost`).
+- An action that destroys something, such as Delete (`destructive`).
+- An icon-only action in a toolbar, a table row or a card header (the `icon` sizes).
+- A link that should look like an action, such as "Create project" leading to a form (`as="a"`).
+
+Use something else for:
+
+- A button that stays on or off, such as Bold in a toolbar: a [toggle](https://shadleaf.dev/current/components/toggle.md), or a
+  [toggle group](https://shadleaf.dev/current/components/toggle-group.md) for several.
+- A list of actions behind one button: a [dropdown menu](https://shadleaf.dev/current/components/dropdown-menu.md).
+- A link inside running text: a plain `<a>`.
 
 ## A button never submits by accident
 
@@ -189,3 +206,37 @@ Attributes of `<sl:button>`: A button, or with `as="a"` an anchor that looks the
 | `loading` | *boolean* | — | Show a spinner, announce the busy state and disable the button. |
 
 Every prop can also be set from an expression: `th:variant="${...}"`. Any other attribute passes through to the rendered element, and `class` is appended. An `aria-label` or `aria-labelledby` is required when `size` is `icon` or `icon-xs` or `icon-sm` or `icon-lg`; rendering fails without one.
+
+## Styling hooks
+
+The classes and attributes your own CSS can select to restyle the component, as explained in
+[your own CSS rules](https://shadleaf.dev/current/guides/adjustability.md#5-your-own-css-rules).
+
+Styling hooks of `<sl:button>`.
+
+**Parts**
+
+| Class | Element |
+| --- | --- |
+| `.button` | `<a>`, `<button>`, `<label>`, `<summary>` |
+| `.button-icon` | `<span>` |
+| `.button-spinner` | `<svg>` |
+
+**Props**
+
+| Prop | Selector | Values |
+| --- | --- | --- |
+| `size` | `.button[data-size="…"]`, `.button:not([data-size])` | `xs`, `sm`, `lg`, `icon`, `icon-xs`, `icon-sm`, `icon-lg`; `default` (default) |
+| `variant` | `.button[data-variant="…"]`, `.button:not([data-variant])` | `outline`, `ghost`, `destructive`, `secondary`, `link`; `default` (default) |
+
+**States**
+
+| Selector | Values |
+| --- | --- |
+| `.button[aria-current="…"]` | `page` |
+| `.button[aria-disabled="…"]` | `true` |
+| `.button[aria-expanded="…"]` | `true` |
+| `.button[aria-haspopup="…"]` | `dialog`, `menu` |
+| `.button[aria-invalid="…"]` | `true` |
+| `.button[data-empty="…"]` | `true` |
+| `.button-icon[data-icon="…"]` | `inline-end`, `inline-start` |

@@ -1,14 +1,20 @@
 # Theme Toggle
 
-> Switches the page between the light and the dark theme, and remembers the choice in the browser.
+> Switches the page between the light and the dark theme, and remembers the choice in the browser; for the site header or the sidebar.
 
 Source: https://shadleaf.dev/current/components/theme-toggle/
+
+A button that switches the page between the light and the dark theme, and remembers the choice in the browser.
 
 **Example: Theme toggle.** An icon button opening a menu with Light, Dark and System; the icon shows the page's theme.
 
 ```html
 <sl:theme-toggle/>
 ```
+
+## When to use
+
+- In the site header or the sidebar of any application with a dark theme.
 
 ## Usage
 
@@ -55,7 +61,7 @@ that matters.
 The server cannot know what the browser stored, so neither the menu's check mark nor the button's pressed state is in
 the markup: the toggle's Alpine component sets them when it starts. Nothing shows wrong in the meantime. The icon comes
 from the `dark` class the theme script put on `<html>` before the first paint, and the menu is closed until someone
-opens it. A toggle that htmx swaps in, or brings back from its history cache, works the same way.
+opens it. A toggle that htmx swaps in, or renders again for back, works the same way.
 
 ## Several toggles, several tabs
 
@@ -114,6 +120,21 @@ Attributes of `<sl:theme-toggle>`: Switches the page between the light and the d
 | `align` | `start`, `center`, `end` | `end` | How the menu lines up with the button along that side, as on `sl:dropdown-menu-content`: `end` lines up the end edges. |
 
 Every prop can also be set from an expression: `th:as="${...}"`. Any other attribute passes through to the rendered element, and `class` is appended.
+
+## Styling hooks
+
+The classes and attributes your own CSS can select to restyle the component, as explained in
+[your own CSS rules](https://shadleaf.dev/current/guides/adjustability.md#5-your-own-css-rules).
+
+Styling hooks of `<sl:theme-toggle>`.
+
+**Parts**
+
+| Class | Element |
+| --- | --- |
+| `.theme-toggle` | `<div>` |
+| `.theme-toggle-dark` | `<svg>` |
+| `.theme-toggle-light` | `<svg>` |
 
 ## JavaScript
 

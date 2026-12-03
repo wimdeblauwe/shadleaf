@@ -1,8 +1,11 @@
 # Toast
 
-> A short message in a corner of the page that closes itself, sent by the server.
+> A short message in a corner of the page that closes itself, sent by the server; for confirming an action, such as a saved form or a deleted row.
 
 Source: https://shadleaf.dev/current/components/toast/
+
+A short message that appears in a corner of the page and closes by itself. The server sends it, in an htmx response or
+after a redirect.
 
 **Example: Toast.** The button sends an sl-toast event; the toaster shows it, and a screen reader announces it.
 
@@ -14,6 +17,17 @@ Source: https://shadleaf.dev/current/components/toast/
 
 <sl:toaster id="toaster-default"/>
 ```
+
+## When to use
+
+- Confirming an action, such as "Member deleted" or "Settings saved".
+- Saying that an htmx request failed.
+- A message after a redirect, from a flash attribute.
+
+Use something else for:
+
+- A message that stays until the page changes: an [alert](https://shadleaf.dev/current/components/alert.md).
+- A question the user must answer: an [alert dialog](https://shadleaf.dev/current/components/alert-dialog.md).
 
 ## One toaster, toasts from the server
 
@@ -64,15 +78,14 @@ public String delete(@PathVariable long id, HtmxResponse htmxResponse, Model mod
 ```
 
 The response gets `HX-Trigger: {"sl-toast": {"title": "Ada Lovelace was deleted", "description": null,
-"variant": "success", "duration": null}}`; htmx dispatches the event when the response arrives, and the toaster shows
-it. Several toasts in one response are a list: `htmxResponse.addTrigger("sl-toast", List.of(first, second))`.
+"variant": "success", "duration": null}}`; htmx dispatches the event after the swap, on the element that sent the
+request or, when the swap removed it (a deleted row), on the document, and the toaster shows it. Several toasts in one response are a list: `htmxResponse.addTrigger("sl-toast", List.of(first, second))`.
 
 - **The text is only ever text.** The toaster puts the title and description in with `textContent`, so a name such as
   `<b>Ada</b>` shows as typed and can never inject markup.
-- **Use `HX-Trigger`**, not `HX-Trigger-After-Swap` or `-After-Settle`: those are dispatched on the element that sent
-  the request, and when the swap removed it (a deleted row), the event reaches no one. htmx 4 has only `HX-Trigger`
-  (and htmx-spring-boot 6 only `addTrigger`), which it dispatches after the swap: see
-  [htmx 2 and htmx 4](https://shadleaf.dev/current/guides/htmx.md#htmx-2-and-htmx-4).
+- **On htmx 2, use `HX-Trigger`**, not `HX-Trigger-After-Swap` or `-After-Settle` (which htmx 4 no longer has): those
+  are dispatched on the element that sent the request, and when the swap removed it, the event reaches no one. See
+  [Still using htmx 2?](https://shadleaf.dev/current/guides/htmx.md#still-using-htmx-2).
 - **Not with a redirect.** An `HX-Redirect` or `HX-Location` loads another page, and the toast with it is gone. Put
   it in a flash attribute instead (next section).
 
@@ -142,12 +155,12 @@ The detail is a toast (`{title, description, variant, duration}`), a list of the
 
 ## Variants
 
-The variant only changes the icon: none, a check (`success`), an i (`info`), a triangle (`warning`) and
-an x (`error`), whose icon takes the destructive colour. A screen reader announces an `error` at once, interrupting
-what it was reading; the others when it is done. Give a toast a title that says what happened on its own ("Could not
-save"), since the icon is decoration and is not read out.
+The variant sets the icon and its colour: none, a green check (`success`), a blue i (`info`), an amber triangle
+(`warning`) and a red x (`error`). A screen reader announces an `error` at once, interrupting what it was reading; the
+others when it is done. Give a toast a title that says what happened on its own ("Could not save"), since the icon is
+decoration and is not read out, and the colour is not seen by everyone.
 
-**Example: Variants.** The variant sets the icon; a screen reader announces an error at once.
+**Example: Variants.** The variant sets the icon and its colour; a screen reader announces an error at once.
 
 ```html
 <sl:button variant="outline" x-data x-on:click="$dispatch('sl-toast', {title: 'Event has been created'})">
@@ -173,13 +186,70 @@ save"), since the icon is decoration and is not read out.
 <sl:toaster id="toaster-variants"/>
 ```
 
-An icon of your own replaces the variant's:
+An icon of your own replaces the variant's, and takes its colour:
 
 ```html
 <sl:toast title="Invitation sent">
   <sl:slot name="icon"><sl:icon name="mail"/></sl:slot>
 </sl:toast>
 ```
+
+## Rich colours
+
+`rich-colors` on the toaster, Sonner's `richColors`, colours the whole toast by its variant: the background, the border,
+the title, the description and the close button. A `default` toast keeps its colours.
+
+```html
+<sl:toaster rich-colors/>
+```
+
+**Example: Rich colours.** With rich-colors, the toaster colours the whole toast by its variant, as Sonner's richColors.
+
+```html
+<sl:button variant="outline" x-data
+           x-on:click="$dispatch('sl-toast', {title: 'Event has been created', description: 'Monday, January 3rd at 6:00pm', variant: 'success'})">
+  Success
+</sl:button>
+<sl:button variant="outline" x-data
+           x-on:click="$dispatch('sl-toast', {title: 'Be at the area 10 minutes before the event time', description: 'The doors close at 6:00pm.', variant: 'info'})">
+  Info
+</sl:button>
+<sl:button variant="outline" x-data
+           x-on:click="$dispatch('sl-toast', {title: 'Event start time cannot be earlier than 8am', description: 'Pick a later time.', variant: 'warning'})">
+  Warning
+</sl:button>
+<sl:button variant="outline" x-data
+           x-on:click="$dispatch('sl-toast', {title: 'Event has not been created', description: 'The calendar could not be reached.', variant: 'error'})">
+  Error
+</sl:button>
+
+<sl:toaster id="toaster-rich-colors" rich-colors/>
+```
+
+The colours are tokens, one per part and variant, each mixed from a status colour by default: `--success`, `--info`,
+`--warning`, and `--destructive` for `error`. Change a status colour to change all of its parts, or one part on its own:
+
+```css
+:root {
+  --success: oklch(0.6 0.13 175);       /* teal, every part of a success toast */
+  --error-bg: oklch(0.97 0.02 25);      /* only an error toast's background */
+}
+```
+
+| Part | Tokens | Shown |
+| --- | --- | --- |
+| Icon | `--success-icon`, `--info-icon`, `--warning-icon`, `--error-icon` | always |
+| Background | `--success-bg`, ... | with `rich-colors` |
+| Border | `--success-border`, ... | with `rich-colors` |
+| Title | `--success-text`, ... | with `rich-colors` |
+| Description | `--success-description`, ... (the title's colour by default) | with `rich-colors` |
+| Close button | `--success-close`, ... (the title's colour by default) | with `rich-colors` |
+
+The defaults keep the text at 4.5:1 and the icons at 3:1 or more against the toast's background, in light and dark mode
+and with any shadcn theme. A colour of your own needs that contrast too.
+
+The status variants of the [badge](https://shadleaf.dev/current/components/badge.md#status-variants) and the [alert](https://shadleaf.dev/current/components/alert.md#status-variants) use the
+`--success-text`, `--info-text` and `--warning-text` tokens as well.
 
 ## Timing, pausing and closing
 
@@ -264,7 +334,7 @@ give it `duration="0"`.
 - **Action and cancel buttons**, and **promise and loading toasts**: see above; a loading state belongs on the button
   that started the request.
 - **Swipe to dismiss.** The close button, Escape and the time do it.
-- **Rich colours** (`richColors`), **`expand`** (always spread out), **`invert`**, **`offset`** and **`gap`** as
+- **`expand`** (always spread out), **`invert`**, **`offset`** and **`gap`** as
   props: the skins set the look, and the CSS custom properties `--toaster-offset` and `--toast-gap` on
   `.toaster-viewport` the spacing.
 - **Updating a toast by id.**
@@ -286,6 +356,7 @@ Attributes of `<sl:toaster>`: Where toasts show: short messages in a corner of t
 | `position` | `top-left`, `top-center`, `top-right`, `bottom-left`, `bottom-center`, `bottom-right` | `bottom-right` | The corner or edge the toasts show in. `right` and `left` are the end and the start of a line. |
 | `duration` | *number* | `5000` | How long a toast shows, in milliseconds, unless it sets its own. The time stops while the pointer is on the toasts, while one of them has the focus and while the page is hidden. `0` keeps toasts until they are closed. |
 | `visible-toasts` | *number* | `3` | How many toasts show at once, the newest ones. Older ones wait, with their time stopped, and show again when a newer one closes. |
+| `rich-colors` | *boolean* | — | Colour the whole toast by its variant, as Sonner's `richColors`: the background, the border, the title, the description and the close button, besides the icon, which has its variant's colour either way. The colours are tokens (`--success-bg`, `--error-text`, ...), derived from `--success`, `--info`, `--warning` and `--destructive`. A `default` toast keeps its colours. |
 
 Every prop can also be set from an expression: `th:id="${...}"`. Any other attribute passes through to the rendered element, and `class` is appended.
 
@@ -297,10 +368,69 @@ Attributes of `<sl:toast>`: One toast in a `sl:toaster`: a title, an optional de
 | --- | --- | --- | --- |
 | `title` | *string* | **required** | What happened, in a few words: "Member deleted". |
 | `description` | *string* | — | More about it, under the title. |
-| `variant` | `default`, `success`, `info`, `warning`, `error` | `default` | The kind of message, shown by its icon: none, a check, an i, a warning triangle or an x. A screen reader announces an `error` at once, interrupting what it reads; the others when it is done. |
+| `variant` | `default`, `success`, `info`, `warning`, `error` | `default` | The kind of message, shown by its icon: none, a check, an i, a warning triangle or an x, in the variant's colour (`--success-icon`, ...). The toaster's `rich-colors` colours the rest of the toast too. A screen reader announces an `error` at once, interrupting what it reads; the others when it is done. |
 | `duration` | *number* | — | How long this toast shows, in milliseconds, instead of the toaster's `duration`. `0` keeps it until it is closed. |
 
 Every prop can also be set from an expression: `th:title="${...}"`. Any other attribute passes through to the rendered element, and `class` is appended.
+
+## Styling hooks
+
+The classes and attributes your own CSS can select to restyle the component, as explained in
+[your own CSS rules](https://shadleaf.dev/current/guides/adjustability.md#5-your-own-css-rules).
+
+### sl:toaster
+
+Styling hooks of `<sl:toaster>`.
+
+**Parts**
+
+| Class | Element |
+| --- | --- |
+| `.toaster` | `<div>` |
+| `.toaster-list` | `<ol>` |
+| `.toaster-viewport` | `<div>` |
+
+**Props**
+
+| Prop | Selector | Values |
+| --- | --- | --- |
+| `position` | `.toaster-viewport[data-position="…"]`, `.toaster-viewport:not([data-position])` | `top-left`, `top-center`, `top-right`, `bottom-left`, `bottom-center`; `bottom-right` (default) |
+| `rich-colors` | `.toaster-viewport[data-rich-colors="…"]`, `.toaster-viewport:not([data-rich-colors])` | `true`; `false` (default) |
+
+**States**
+
+| Selector | Values |
+| --- | --- |
+| `.toaster-list[data-expanded]` | *present or absent* |
+| `.toaster-list[data-stacked]` | *present or absent* |
+
+### sl:toast
+
+Styling hooks of `<sl:toast>`.
+
+**Parts**
+
+| Class | Element |
+| --- | --- |
+| `.toast` | `<li>` |
+| `.toast-close` | `<button>` |
+| `.toast-content` | `<div>` |
+| `.toast-description` | `<div>` |
+| `.toast-title` | `<div>` |
+
+**Props**
+
+| Prop | Selector | Values |
+| --- | --- | --- |
+| `variant` | `.toast[data-variant="…"]`, `.toast:not([data-variant])` | `success`, `info`, `warning`, `error`; `default` (default) |
+
+**States**
+
+| Selector | Values |
+| --- | --- |
+| `.toast[data-behind]` | *present or absent* |
+| `.toast[data-hidden]` | *present or absent* |
+| `.toast[data-removed]` | *present or absent* |
 
 ## JavaScript
 
@@ -311,8 +441,8 @@ A small Alpine component, `slToaster`, is on `<sl:toaster>`: it renders as
   enough. See [Alpine](https://shadleaf.dev/current/guides/alpine.md).
 - **Keep your own `x-data` off `<sl:toaster>`.** An element has one `x-data`.
 - **One toaster per page.** A second one works, but the first takes every event.
-- **htmx history:** the toaster removes its toasts before htmx saves the page in its history cache, so going back never
-  shows an old toast again.
+- **htmx history:** back and forward ask the server for the page again, so going back never shows an old toast. On
+  htmx 2, the toaster removes its toasts before htmx saves the page in its history cache, with the same result.
 
 | Event | On | Effect |
 | --- | --- | --- |

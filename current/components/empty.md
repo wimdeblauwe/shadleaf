@@ -1,8 +1,10 @@
 # Empty
 
-> What a list, a table, a search or a page shows when there is nothing to show yet.
+> What a list, a table, a search or a page shows when there is nothing to show yet; with an icon, a title, a text and a next step.
 
 Source: https://shadleaf.dev/current/components/empty/
+
+A centred block with an icon, a title, a description and what to do next, in the place where content would be.
 
 **Example: Empty.**
 
@@ -23,6 +25,17 @@ Source: https://shadleaf.dev/current/components/empty/
   </sl:button>
 </sl:empty>
 ```
+
+## When to use
+
+- A list or a table without rows yet, with a button to create the first.
+- A search that found nothing, with a way to change it.
+- An inbox, a cart or a list of notifications with nothing in it.
+
+Use something else for:
+
+- An error: an [alert](https://shadleaf.dev/current/components/alert.md).
+- Content that is still loading: a [skeleton](https://shadleaf.dev/current/components/skeleton.md).
 
 ## Built from parts
 
@@ -241,3 +254,80 @@ Attributes of `<sl:empty-description>`: The text below the title of an `sl:empty
 Attributes of `<sl:empty-content>`: What to do next in an `sl:empty`, below its header: a button, a search field, a link.
 
 `sl:empty-content` declares no props; every attribute passes through.
+
+## Styling hooks
+
+The classes and attributes your own CSS can select to restyle the component, as explained in
+[your own CSS rules](https://shadleaf.dev/current/guides/adjustability.md#5-your-own-css-rules).
+
+### sl:empty
+
+Styling hooks of `<sl:empty>`.
+
+**Parts**
+
+| Class | Element |
+| --- | --- |
+| `.empty` | `<div>` |
+
+**Props**
+
+| Prop | Selector | Values |
+| --- | --- | --- |
+| `border` | `.empty[data-border="…"]`, `.empty:not([data-border])` | `dashed`; `false` (default) |
+
+### sl:empty-header
+
+Styling hooks of `<sl:empty-header>`.
+
+**Parts**
+
+| Class | Element |
+| --- | --- |
+| `.empty-header` | `<div>` |
+
+### sl:empty-media
+
+Styling hooks of `<sl:empty-media>`.
+
+**Parts**
+
+| Class | Element |
+| --- | --- |
+| `.empty-media` | `<div>` |
+
+**Props**
+
+| Prop | Selector | Values |
+| --- | --- | --- |
+| `variant` | `.empty-media[data-variant="…"]`, `.empty-media:not([data-variant])` | `icon`; `default` (default) |
+
+### sl:empty-title
+
+Styling hooks of `<sl:empty-title>`.
+
+**Parts**
+
+| Class | Element |
+| --- | --- |
+| `.empty-title` | `<div>` |
+
+### sl:empty-description
+
+Styling hooks of `<sl:empty-description>`.
+
+**Parts**
+
+| Class | Element |
+| --- | --- |
+| `.empty-description` | `<div>` |
+
+### sl:empty-content
+
+Styling hooks of `<sl:empty-content>`.
+
+**Parts**
+
+| Class | Element |
+| --- | --- |
+| `.empty-content` | `<div>` |

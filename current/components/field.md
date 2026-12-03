@@ -1,8 +1,11 @@
 # Field
 
-> A label, a control, a description and the binding's error messages, wired together from one th:field.
+> A label, a control, a description and the binding's error messages, wired together from one th:field; for every control of a form bound to an object.
 
 Source: https://shadleaf.dev/current/components/field/
+
+The frame around one form control: its label, an optional description and the field's error messages, all bound from one
+`th:field` and wired to the control for screen readers.
 
 **Example: Field.**
 
@@ -14,6 +17,18 @@ Source: https://shadleaf.dev/current/components/field/
   <sl:field-error/>
 </sl:field>
 ```
+
+## When to use
+
+- Every input, select, textarea or combobox in a form bound to an object.
+- A checkbox or a switch with its label and a description next to it.
+- A group of radio buttons or checkboxes with one legend.
+- The layout of a form's fields, with field groups and field sets.
+
+Use something else for:
+
+- Errors that belong to no single field: [form errors](https://shadleaf.dev/current/components/form-errors.md).
+- A label on its own: a [label](https://shadleaf.dev/current/components/label.md).
 
 ## One th:field for the whole field
 
@@ -81,7 +96,7 @@ only show with errors.
 The error has no `role="alert"`. After a submit the whole page loads again, and a screen reader would read out every
 error at once. The control is `aria-invalid` and described by its error instead, so the message is read when the user
 reaches the control. When htmx swaps the whole form in, `<sl:form-errors autofocus/>` moves focus to the first
-control with an error, which reads it out; see [Forms with htmx](https://shadleaf.dev/current/guides/htmx.md). If you swap a single field in
+control with an error, which reads it out; see [Forms with htmx](https://shadleaf.dev/current/guides/forms-htmx.md). If you swap a single field in
 while focus stays elsewhere, for example to validate it as the user leaves it, add `role="alert"` to its error
 yourself.
 
@@ -232,6 +247,11 @@ heading.
   </sl:field-group>
 </sl:field-set>
 ```
+
+> **Tip: Give a shrink-to-fit container a width**
+>
+> A field group takes the width of its container. Inside a box that sizes to its content (a centred flex column, for
+> example), give the form or the group a width, or its inputs collapse.
 
 `orientation="responsive"` puts the label and the control side by side when the enclosing field group is at least
 28rem wide, and stacks them when it is narrower.
@@ -395,3 +415,112 @@ Every prop can also be set from an expression: `th:variant="${...}"`. Any other 
 Attributes of `<sl:field-group>`: Stacks `sl:field`s and `sl:field-set`s with even spacing. Fields with `orientation="responsive"` inside it go side by side when it is wide enough.
 
 `sl:field-group` declares no props; every attribute passes through.
+
+## Styling hooks
+
+The classes and attributes your own CSS can select to restyle the component, as explained in
+[your own CSS rules](https://shadleaf.dev/current/guides/adjustability.md#5-your-own-css-rules).
+
+### sl:field
+
+Styling hooks of `<sl:field>`.
+
+**Parts**
+
+| Class | Element |
+| --- | --- |
+| `.field` | `<div>` |
+
+**Props**
+
+| Prop | Selector | Values |
+| --- | --- | --- |
+| `orientation` | `.field[data-orientation="…"]`, `.field:not([data-orientation])` | `horizontal`, `responsive`; `vertical` (default) |
+
+**States**
+
+| Selector | Values |
+| --- | --- |
+| `.field[data-invalid="…"]` | `true` |
+
+### sl:field-label
+
+Styling hooks of `<sl:field-label>`.
+
+**Parts**
+
+| Class | Element |
+| --- | --- |
+| `.field-label` | `<label>` |
+
+### sl:field-description
+
+Styling hooks of `<sl:field-description>`.
+
+**Parts**
+
+| Class | Element |
+| --- | --- |
+| `.field-description` | `<p>` |
+
+### sl:field-error
+
+Styling hooks of `<sl:field-error>`.
+
+**Parts**
+
+| Class | Element |
+| --- | --- |
+| `.field-error` | `<div>` |
+
+### sl:field-content
+
+Styling hooks of `<sl:field-content>`.
+
+**Parts**
+
+| Class | Element |
+| --- | --- |
+| `.field-content` | `<div>` |
+
+### sl:field-set
+
+Styling hooks of `<sl:field-set>`.
+
+**Parts**
+
+| Class | Element |
+| --- | --- |
+| `.field-set` | `<fieldset>` |
+
+**States**
+
+| Selector | Values |
+| --- | --- |
+| `.field-set[data-invalid="…"]` | `true` |
+
+### sl:field-legend
+
+Styling hooks of `<sl:field-legend>`.
+
+**Parts**
+
+| Class | Element |
+| --- | --- |
+| `.field-legend` | `<legend>` |
+
+**Props**
+
+| Prop | Selector | Values |
+| --- | --- | --- |
+| `variant` | `.field-legend[data-variant="…"]`, `.field-legend:not([data-variant])` | `label`; `legend` (default) |
+
+### sl:field-group
+
+Styling hooks of `<sl:field-group>`.
+
+**Parts**
+
+| Class | Element |
+| --- | --- |
+| `.field-group` | `<div>` |

@@ -1,5 +1,5 @@
 {
-  "version" : "1.1.0",
+  "version" : "1.2.0",
   "components" : [ {
     "name" : "accordion",
     "tag" : "sl:accordion",
@@ -62,8 +62,8 @@
       "name" : "variant",
       "type" : "enum",
       "defaultValue" : "default",
-      "values" : [ "default", "destructive" ],
-      "description" : "Visual style of the alert."
+      "values" : [ "default", "destructive", "success", "info", "warning" ],
+      "description" : "Visual style of the alert. `success`, `info` and `warning` are Shadleaf's own, in the status colours."
     } ]
   }, {
     "name" : "alert-description",
@@ -330,8 +330,8 @@
       "name" : "variant",
       "type" : "enum",
       "defaultValue" : "default",
-      "values" : [ "default", "secondary", "destructive", "outline", "ghost", "link" ],
-      "description" : "Visual style of the badge."
+      "values" : [ "default", "secondary", "destructive", "success", "info", "warning", "outline", "ghost", "link" ],
+      "description" : "Visual style of the badge. `success`, `info` and `warning` are Shadleaf's own, in the status colours."
     }, {
       "name" : "as",
       "type" : "enum",
@@ -884,11 +884,35 @@
       "description" : "Start in the indeterminate state. HTML has no attribute for it, only the DOM property `indeterminate`: this renders `data-indeterminate`, from which Shadleaf's script sets the property when the page loads (or htmx swaps the checkbox in). A click clears it, as it does on every checkbox. A script can set the property on any checkbox; the minus follows it."
     } ]
   }, {
+    "name" : "code-block",
+    "tag" : "sl:code-block",
+    "description" : "Multiline text in a monospace font, such as a piece of code, a command or a stack trace, with its whitespace and line breaks kept. A copy button in its corner puts the text on the clipboard; it shows while the pointer is over the block or the keyboard focuses it, and always on a touch screen. The button needs Alpine and the Clipboard API, which browsers only offer on HTTPS and `localhost`; without them it is not shown. Write dynamic text as `[[${...}]]`, which escapes it. Every attribute that is not a prop passes through to the block.",
+    "declared" : true,
+    "props" : [ {
+      "name" : "wrap",
+      "type" : "boolean",
+      "defaultValue" : "false",
+      "values" : [ ],
+      "description" : "Wrap long lines instead of scrolling them horizontally."
+    }, {
+      "name" : "copy",
+      "type" : "boolean",
+      "defaultValue" : "true",
+      "values" : [ ],
+      "description" : "Show the copy button. `false` leaves it out."
+    } ]
+  }, {
     "name" : "collapsible",
     "tag" : "sl:collapsible",
     "description" : "Content that a button shows and hides. Built on the browser's `details` element, so it needs no JavaScript. Holds a `sl:collapsible-trigger` (first) and a `sl:collapsible-content`.",
     "declared" : true,
     "props" : [ {
+      "name" : "variant",
+      "type" : "enum",
+      "defaultValue" : "default",
+      "values" : [ "default", "panel" ],
+      "description" : "`panel` draws shadcn/ui's basic example: the trigger a full-width ghost button with a chevron at its end that turns over while open, and the open collapsible a muted panel with its content padded inside."
+    }, {
       "name" : "open",
       "type" : "boolean",
       "defaultValue" : "false",
@@ -910,7 +934,7 @@
   }, {
     "name" : "collapsible-trigger",
     "tag" : "sl:collapsible-trigger",
-    "description" : "What the user clicks to open and close a `sl:collapsible`: its `details` element's `summary`, so it must come first. Plain text by default; `variant` or `size` draws it as a `sl:button`.",
+    "description" : "What the user clicks to open and close a `sl:collapsible`: its `details` element's `summary`, so it must come first. Plain text by default; `variant` or `size` draws it as a `sl:button`. In a `panel` collapsible it is a ghost button by default and ends in a chevron.",
     "declared" : true,
     "props" : [ {
       "name" : "variant",
@@ -1619,6 +1643,101 @@
     "declared" : true,
     "props" : [ ]
   }, {
+    "name" : "item",
+    "tag" : "sl:item",
+    "description" : "A row of content: an `sl:item-media` (an icon, an avatar or an image), an `sl:item-content` with an `sl:item-title` and an `sl:item-description`, and `sl:item-actions`; `sl:item-header` and `sl:item-footer` take a line of their own. Group items in an `sl:item-group`, which makes them a list. For a form control with its label, use `sl:field` instead.",
+    "declared" : true,
+    "props" : [ {
+      "name" : "variant",
+      "type" : "enum",
+      "defaultValue" : "default",
+      "values" : [ "default", "outline", "muted" ],
+      "description" : "Visual style: `default` has no border or background, `outline` a border, `muted` a muted background."
+    }, {
+      "name" : "size",
+      "type" : "enum",
+      "defaultValue" : "default",
+      "values" : [ "default", "sm", "xs" ],
+      "description" : "Size of the item: its padding, gaps and the size of an image in its media."
+    }, {
+      "name" : "as",
+      "type" : "enum",
+      "defaultValue" : "div",
+      "values" : [ "div", "a" ],
+      "description" : "Element to render: a `div`, or an anchor (`a`, give it an `href`) that makes the whole item a link, tinted on hover. A link item holds no other links or buttons."
+    } ]
+  }, {
+    "name" : "item-actions",
+    "tag" : "sl:item-actions",
+    "description" : "The buttons (or an icon, such as a chevron) at the end of an `sl:item`.",
+    "declared" : true,
+    "props" : [ ]
+  }, {
+    "name" : "item-content",
+    "tag" : "sl:item-content",
+    "description" : "The text of an `sl:item`: its `sl:item-title` and `sl:item-description`. Takes the space the media and the actions leave; a second content after it (a duration, a price) is as wide as its text.",
+    "declared" : true,
+    "props" : [ ]
+  }, {
+    "name" : "item-description",
+    "tag" : "sl:item-description",
+    "description" : "What else to know about an `sl:item`, below its title, in muted text. Cut off after two lines. A link in it is underlined.",
+    "declared" : true,
+    "props" : [ ]
+  }, {
+    "name" : "item-footer",
+    "tag" : "sl:item-footer",
+    "description" : "A line of its own below the rest of an `sl:item`, the full width of it, its content at either end.",
+    "declared" : true,
+    "props" : [ ]
+  }, {
+    "name" : "item-group",
+    "tag" : "sl:item-group",
+    "description" : "A list of `sl:item`s (`role=\"list\"`, each item a list item), stacked with a gap that follows their size, or in a grid. Put an `sl:item-separator` between items for a line.",
+    "declared" : true,
+    "props" : [ {
+      "name" : "layout",
+      "type" : "enum",
+      "defaultValue" : "list",
+      "values" : [ "list", "grid" ],
+      "description" : "`list` stacks the items; `grid` lays them out in as many columns as fit the width, for cards with an image in their `sl:item-header`."
+    } ]
+  }, {
+    "name" : "item-header",
+    "tag" : "sl:item-header",
+    "description" : "A line of its own above the rest of an `sl:item`, the full width of it: an image, or a title and an action at either end.",
+    "declared" : true,
+    "props" : [ ]
+  }, {
+    "name" : "item-media",
+    "tag" : "sl:item-media",
+    "description" : "The icon, avatar or image at the start of an `sl:item`. With an `sl:item-description` in the item it aligns with the title instead of the middle.",
+    "declared" : true,
+    "props" : [ {
+      "name" : "variant",
+      "type" : "enum",
+      "defaultValue" : "default",
+      "values" : [ "default", "icon", "image" ],
+      "description" : "`default` shows its content as it is (an `sl:avatar`, or a few of them), `icon` sizes an icon, `image` crops an `&lt;img&gt;` to a square that follows the item's size."
+    } ]
+  }, {
+    "name" : "item-separator",
+    "tag" : "sl:item-separator",
+    "description" : "A horizontal line between the items of an `sl:item-group`: an `sl:separator`, decorative by default. Any attribute passes through to it.",
+    "declared" : true,
+    "props" : [ ]
+  }, {
+    "name" : "item-title",
+    "tag" : "sl:item-title",
+    "description" : "The title of an `sl:item`, in its `sl:item-content`. It can hold an icon or an `sl:badge` next to the text.",
+    "declared" : true,
+    "props" : [ {
+      "name" : "level",
+      "type" : "enum",
+      "values" : [ "1", "2", "3", "4", "5", "6" ],
+      "description" : "Heading level. With it the title is a heading (`role=\"heading\"` and `aria-level`) that screen reader users can jump to; without it, plain text. Pick the level that fits the page's outline."
+    } ]
+  }, {
     "name" : "kbd",
     "tag" : "sl:kbd",
     "description" : "A key on the keyboard, as text (`Ctrl`) or an `sl:icon`. Several keys pressed together go in an `sl:kbd-group`.",
@@ -1911,6 +2030,15 @@
       "values" : [ "xs", "sm", "default", "lg", "icon", "icon-xs", "icon-sm", "icon-lg" ],
       "description" : "Size of the button, as on `sl:button`. The `icon` sizes need an `aria-label`."
     } ]
+  }, {
+    "name" : "progress",
+    "tag" : "sl:progress",
+    "description" : "A bar that shows how far a task has come: a native `progress` element, so the browser gives it the progressbar role and its value and range. `value` and `max` (100 unless set) pass through as attributes, as every attribute that is not a prop; `class` is appended to `progress`. Without a value it is indeterminate: an empty track. It needs an accessible name: an `aria-label`, or an `aria-labelledby` with the id of a visible label.",
+    "declared" : true,
+    "props" : [ ],
+    "accessibleName" : {
+      "values" : [ ]
+    }
   }, {
     "name" : "query-params",
     "tag" : "sl:query-params",
@@ -2733,7 +2861,7 @@
       "type" : "enum",
       "defaultValue" : "default",
       "values" : [ "default", "success", "info", "warning", "error" ],
-      "description" : "The kind of message, shown by its icon: none, a check, an i, a warning triangle or an x. A screen reader announces an `error` at once, interrupting what it reads; the others when it is done."
+      "description" : "The kind of message, shown by its icon: none, a check, an i, a warning triangle or an x, in the variant's colour (`--success-icon`, ...). The toaster's `rich-colors` colours the rest of the toast too. A screen reader announces an `error` at once, interrupting what it reads; the others when it is done."
     }, {
       "name" : "duration",
       "type" : "number",
@@ -2769,6 +2897,12 @@
       "defaultValue" : "3",
       "values" : [ ],
       "description" : "How many toasts show at once, the newest ones. Older ones wait, with their time stopped, and show again when a newer one closes."
+    }, {
+      "name" : "rich-colors",
+      "type" : "boolean",
+      "defaultValue" : "false",
+      "values" : [ ],
+      "description" : "Colour the whole toast by its variant, as Sonner's `richColors`: the background, the border, the title, the description and the close button, besides the icon, which has its variant's colour either way. The colours are tokens (`--success-bg`, `--error-text`, ...), derived from `--success`, `--info`, `--warning` and `--destructive`. A `default` toast keeps its colours."
     } ]
   }, {
     "name" : "toggle",

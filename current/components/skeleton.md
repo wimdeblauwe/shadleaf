@@ -1,8 +1,10 @@
 # Skeleton
 
-> A placeholder that pulses while content loads.
+> A placeholder that pulses while content loads; for the cards, rows and text that htmx loads after the page.
 
 Source: https://shadleaf.dev/current/components/skeleton/
+
+A grey shape that pulses in the place where content will appear, while it loads.
 
 **Example: Skeleton.**
 
@@ -10,6 +12,16 @@ Source: https://shadleaf.dev/current/components/skeleton/
 <sl:skeleton/>
 <sl:skeleton/>
 ```
+
+## When to use
+
+- The cards, rows or text of a part of the page that htmx loads after the page itself.
+- The avatars and lines of text of a list that is being fetched.
+
+Use something else for:
+
+- An action that is busy, such as a button that saves: a [spinner](https://shadleaf.dev/current/components/spinner.md), or the button's `loading`.
+- Nothing to show once it has loaded: an [empty state](https://shadleaf.dev/current/components/empty.md).
 
 ## Shapes and sizes
 
@@ -46,3 +58,22 @@ Attributes of `<sl:skeleton>`: A placeholder that pulses while content loads. It
 | `shape` | `line`, `circle` | `line` | A line of text (full width, one line high) or a circle (an avatar). |
 
 Every prop can also be set from an expression: `th:shape="${...}"`. Any other attribute passes through to the rendered element, and `class` is appended.
+
+## Styling hooks
+
+The classes and attributes your own CSS can select to restyle the component, as explained in
+[your own CSS rules](https://shadleaf.dev/current/guides/adjustability.md#5-your-own-css-rules).
+
+Styling hooks of `<sl:skeleton>`.
+
+**Parts**
+
+| Class | Element |
+| --- | --- |
+| `.skeleton` | `<div>` |
+
+**Props**
+
+| Prop | Selector | Values |
+| --- | --- | --- |
+| `shape` | `.skeleton[data-shape="…"]`, `.skeleton:not([data-shape])` | `circle`; `line` (default) |

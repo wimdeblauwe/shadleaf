@@ -1,8 +1,11 @@
 # Calendar
 
-> A month to pick from, drawn over native date inputs, bound with th:field; a date or a range of dates.
+> A month to pick from, drawn over native date inputs, bound with th:field; a date or a range of dates, always visible in the page.
 
 Source: https://shadleaf.dev/current/components/calendar/
+
+A month the user picks a date, or a range of dates, from. It stays open in the page, and binds to a form field as a date
+input does.
 
 **Example: Calendar.** A date in a field; th:field binds the date input the calendar draws over.
 
@@ -12,6 +15,17 @@ Source: https://shadleaf.dev/current/components/calendar/
   <sl:calendar/>
 </sl:field>
 ```
+
+## When to use
+
+- Picking a date where there is room to show the month, such as a booking form.
+- Picking a range, such as the dates of a holiday or the period of a report.
+- A filter by day beside a list.
+
+Use something else for:
+
+- A date in a form where space is tight: a [date picker](https://shadleaf.dev/current/components/date-picker.md), a button that opens a calendar.
+- Data per day, without picking: a [month view](https://shadleaf.dev/current/components/month-view.md).
 
 ## Drawn over date inputs
 
@@ -170,7 +184,8 @@ When the focus moves past the months that show, the calendar shows the next ones
 
 ## With htmx
 
-- Back restores the calendar as htmx saved it, and `slCalendar` draws it again.
+- Back renders the page again on the server, and `slCalendar` draws the calendar again (on htmx 2, from the markup
+  htmx saved).
 - `hx-trigger="change"` on the calendar's input (or on the form) sends the picked date.
 
 ## Left out
@@ -199,6 +214,30 @@ Attributes of `<sl:calendar>`: A month calendar to pick a date or a range of dat
 | `disabled-dates` | *string* | — | Days that cannot be picked, comma-separated: a date (`2026-12-25`), a range (`2026-12-24..2026-12-31`) or a day of the week (`sat`, `sun`). The inputs' `min` and `max` disable the days outside them too. Only the calendar knows: check the date on the server as well. |
 
 Every prop can also be set from an expression: `th:caption-layout="${...}"`. Any other attribute passes through to the rendered element, and `class` is appended.
+
+## Styling hooks
+
+The classes and attributes your own CSS can select to restyle the component, as explained in
+[your own CSS rules](https://shadleaf.dev/current/guides/adjustability.md#5-your-own-css-rules).
+
+Styling hooks of `<sl:calendar>`.
+
+**Parts**
+
+| Class | Element |
+| --- | --- |
+| `.calendar` | `<div>` |
+| `.calendar-dropdown` | `<label>` |
+| `.calendar-dropdown-label` | `<span>` |
+| `.calendar-nav` | `<div>` |
+| `.calendar-nav-button` | `<button>` |
+| `.calendar-select` | `<select>` |
+
+**States**
+
+| Selector | Values |
+| --- | --- |
+| `.calendar[data-enhanced]` | *present or absent* |
 
 ## JavaScript
 

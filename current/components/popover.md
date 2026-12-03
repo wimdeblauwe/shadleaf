@@ -1,8 +1,11 @@
 # Popover
 
-> Rich content in a panel next to the button that opens it, on the browser's Popover API.
+> Rich content in a panel next to the button that opens it, on the browser's Popover API; for a small inline form, details with links, or a share panel.
 
 Source: https://shadleaf.dev/current/components/popover/
+
+A panel that opens next to the button that triggers it and closes when the user clicks elsewhere or presses Escape.
+It holds anything: text, links, a small form. The rest of the page stays usable while it is open.
 
 **Example: Popover.** A small form next to its trigger. Focus moves to the first field when it opens.
 
@@ -27,6 +30,20 @@ Source: https://shadleaf.dev/current/components/popover/
   </sl:popover-content>
 </sl:popover>
 ```
+
+## When to use
+
+- A small form that edits one thing in place, such as dimensions, a rename or a filter.
+- Extra details about something on the page, with links in them.
+- A share panel, a colour choice or a set of options that does not need a page or a dialog of its own.
+
+Use something else for:
+
+- A list of actions or links: a [dropdown menu](https://shadleaf.dev/current/components/dropdown-menu.md), which has the keyboard behaviour of a menu.
+- A short hint while the pointer rests on an element: a [tooltip](https://shadleaf.dev/current/components/tooltip.md).
+- Content the user must deal with before going on, or a larger form: a [dialog](https://shadleaf.dev/current/components/dialog.md), or a
+  [sheet](https://shadleaf.dev/current/components/sheet.md) from the edge of the screen.
+- Picking a date: a [date picker](https://shadleaf.dev/current/components/date-picker.md).
 
 ## Built from parts
 
@@ -92,8 +109,7 @@ Alpine component places it from the trigger's position instead.
 ## A form in a popover, with htmx
 
 A form in the panel can post with htmx and swap only what it changes. An `HX-Trigger: sl-popover-close` response
-header closes the popover after a valid save, and focus returns to the trigger (htmx 2; for htmx 4, see
-[htmx 2 and htmx 4](https://shadleaf.dev/current/guides/htmx.md#htmx-2-and-htmx-4)):
+header closes the popover after a valid save, and focus returns to the trigger:
 
 ```html
 <h2 id="team-name" th:text="${team.name}">Design</h2>
@@ -116,13 +132,16 @@ public String rename(@Valid @ModelAttribute("renameForm") RenameForm form, Bindi
   }
   model.addAttribute("team", teamService.rename(form.getName()));
   htmxResponse.addTrigger("sl-popover-close");
+  htmxResponse.setReswap(HtmxReswap.none());  // the form stays, for the event
   return "team :: team-name-oob";  // the heading, with hx-swap-oob="true"
 }
 ```
 
-htmx fires `sl-popover-close` on the form; it bubbles up to the popover, which closes. A popover nested in another
-closes only itself. Back never brings a popover back open: whether it is open is not part of the markup htmx saves in
-its history cache.
+htmx fires `sl-popover-close` on the form after the swap; it bubbles up to the popover, which closes. So the form must
+still be there: swap nothing where it is (`HtmxReswap.none()`), or target something else. A popover nested in another
+closes only itself. Back never brings a popover back open: htmx asks the server for the page again. On htmx 2, which
+fires the event before the swap, the example works as it is: see
+[Still using htmx 2?](https://shadleaf.dev/current/guides/htmx.md#still-using-htmx-2).
 
 ## Left out
 
@@ -186,6 +205,66 @@ Every prop can also be set from an expression: `th:level="${...}"`. Any other at
 Attributes of `<sl:popover-description>`: Supporting text below a `sl:popover-title`, which describes the popover (`aria-describedby`). Its id derives from the popover's (`dimensions-description`).
 
 `sl:popover-description` declares no props; every attribute passes through.
+
+## Styling hooks
+
+The classes and attributes your own CSS can select to restyle the component, as explained in
+[your own CSS rules](https://shadleaf.dev/current/guides/adjustability.md#5-your-own-css-rules).
+
+### sl:popover
+
+`sl:popover` has no styling hooks of its own: style the components it renders or holds.
+
+### sl:popover-trigger
+
+`sl:popover-trigger` has no styling hooks of its own: style the components it renders or holds.
+
+### sl:popover-content
+
+Styling hooks of `<sl:popover-content>`.
+
+**Parts**
+
+| Class | Element |
+| --- | --- |
+| `.popover-content` | `<div>` |
+
+**Props**
+
+| Prop | Selector | Values |
+| --- | --- | --- |
+| `align` | `.popover-content[data-align="…"]`, `.popover-content:not([data-align])` | `start`, `end`; `center` (default) |
+| `side` | `.popover-content[data-side="…"]`, `.popover-content:not([data-side])` | `top`, `right`, `left`; `bottom` (default) |
+
+### sl:popover-header
+
+Styling hooks of `<sl:popover-header>`.
+
+**Parts**
+
+| Class | Element |
+| --- | --- |
+| `.popover-header` | `<div>` |
+
+### sl:popover-title
+
+Styling hooks of `<sl:popover-title>`.
+
+**Parts**
+
+| Class | Element |
+| --- | --- |
+| `.popover-title` | `<div>` |
+
+### sl:popover-description
+
+Styling hooks of `<sl:popover-description>`.
+
+**Parts**
+
+| Class | Element |
+| --- | --- |
+| `.popover-description` | `<p>` |
 
 ## JavaScript
 

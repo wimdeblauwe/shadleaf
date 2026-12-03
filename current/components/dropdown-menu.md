@@ -1,8 +1,11 @@
 # Dropdown Menu
 
-> A menu of actions or links that opens from a button, on the browser's Popover API.
+> A menu of actions or links that opens from a button, on the browser's Popover API; for the actions of a table row, a More button or an account menu.
 
 Source: https://shadleaf.dev/current/components/dropdown-menu/
+
+A list of actions or links that opens from a button, with the keyboard behaviour of a menu. Items can also be checkboxes
+or radio buttons.
 
 **Example: Dropdown menu.** Labels, groups, separators and shortcuts; links and buttons; a disabled item.
 
@@ -41,6 +44,18 @@ Source: https://shadleaf.dev/current/components/dropdown-menu/
 </sl:dropdown-menu>
 <form id="logout-form" method="post" action="/logout"></form>
 ```
+
+## When to use
+
+- The actions of a table row behind a button with an ellipsis.
+- A More menu in a toolbar or a card header.
+- Options that are on or off, such as the columns a table shows.
+
+Use something else for:
+
+- Choosing a value in a form: a [select](https://shadleaf.dev/current/components/select.md) or a [combobox](https://shadleaf.dev/current/components/combobox.md).
+- Rich content or a small form: a [popover](https://shadleaf.dev/current/components/popover.md).
+- The signed-in user's menu: the [user menu](https://shadleaf.dev/current/components/user-menu.md), built on this one.
 
 ## Built from parts
 
@@ -267,8 +282,8 @@ focus to the trigger when it closes.
 ## With htmx
 
 - A swap that replaces an open menu leaves nothing behind: the new menu starts closed and works like the old one.
-- Back never brings a menu back open: whether a popover is open is not part of the markup htmx saves in its history
-  cache, and the restored menu starts again.
+- Back never brings a menu back open: htmx asks the server for the page again (on htmx 2, whether a popover is open is
+  not part of the markup it saves in its history cache, and the restored menu starts again).
 - An `hx-*` item sends its request and the menu closes; an `hx-target` can be anything, the menu's own row included.
 
 ## Left out
@@ -393,6 +408,143 @@ Attributes of `<sl:dropdown-menu-separator>`: A line between groups of items in 
 Attributes of `<sl:dropdown-menu-shortcut>`: A keyboard shortcut at the end of a `sl:dropdown-menu-item`, such as `⌘S`. It only shows the shortcut; the application handles the keys. Typeahead ignores it.
 
 `sl:dropdown-menu-shortcut` declares no props; every attribute passes through.
+
+## Styling hooks
+
+The classes and attributes your own CSS can select to restyle the component, as explained in
+[your own CSS rules](https://shadleaf.dev/current/guides/adjustability.md#5-your-own-css-rules).
+
+### sl:dropdown-menu
+
+`sl:dropdown-menu` has no styling hooks of its own: style the components it renders or holds.
+
+### sl:dropdown-menu-trigger
+
+`sl:dropdown-menu-trigger` has no styling hooks of its own: style the components it renders or holds.
+
+### sl:dropdown-menu-content
+
+Styling hooks of `<sl:dropdown-menu-content>`.
+
+**Parts**
+
+| Class | Element |
+| --- | --- |
+| `.dropdown-menu-content` | `<div>` |
+
+**Props**
+
+| Prop | Selector | Values |
+| --- | --- | --- |
+| `align` | `.dropdown-menu-content[data-align="…"]`, `.dropdown-menu-content:not([data-align])` | `center`, `end`; `start` (default) |
+| `side` | `.dropdown-menu-content[data-side="…"]`, `.dropdown-menu-content:not([data-side])` | `top`, `right`, `left`; `bottom` (default) |
+
+### sl:dropdown-menu-item
+
+Styling hooks of `<sl:dropdown-menu-item>`.
+
+**Parts**
+
+| Class | Element |
+| --- | --- |
+| `.dropdown-menu-item` | `<a>`, `<button>` |
+| `.dropdown-menu-item-indicator` | `<span>` |
+
+**Props**
+
+| Prop | Selector | Values |
+| --- | --- | --- |
+| `inset` | `.dropdown-menu-item[data-inset="…"]`, `.dropdown-menu-item:not([data-inset])` | `true`; `false` (default) |
+| `variant` | `.dropdown-menu-item[data-variant="…"]`, `.dropdown-menu-item:not([data-variant])` | `destructive`; `default` (default) |
+
+### sl:dropdown-menu-checkbox-item
+
+Styling hooks of `<sl:dropdown-menu-checkbox-item>`.
+
+**Parts**
+
+| Class | Element |
+| --- | --- |
+| `.dropdown-menu-checkbox-item` | `<a>`, `<button>` |
+
+**Props**
+
+| Prop | Selector | Values |
+| --- | --- | --- |
+| `inset` | `.dropdown-menu-checkbox-item[data-inset="…"]`, `.dropdown-menu-checkbox-item:not([data-inset])` | `true`; `false` (default) |
+
+**States**
+
+| Selector | Values |
+| --- | --- |
+| `.dropdown-menu-checkbox-item[aria-checked="…"]` | `false`, `true` |
+| `.dropdown-menu-checkbox-item[aria-disabled="…"]` | `true` |
+
+### sl:dropdown-menu-radio-group
+
+`sl:dropdown-menu-radio-group` has no styling hooks of its own: style the components it renders or holds.
+
+### sl:dropdown-menu-radio-item
+
+Styling hooks of `<sl:dropdown-menu-radio-item>`.
+
+**Parts**
+
+| Class | Element |
+| --- | --- |
+| `.dropdown-menu-radio-item` | `<a>`, `<button>` |
+
+**Props**
+
+| Prop | Selector | Values |
+| --- | --- | --- |
+| `inset` | `.dropdown-menu-radio-item[data-inset="…"]`, `.dropdown-menu-radio-item:not([data-inset])` | `true`; `false` (default) |
+
+**States**
+
+| Selector | Values |
+| --- | --- |
+| `.dropdown-menu-radio-item[aria-checked="…"]` | `false`, `true` |
+
+### sl:dropdown-menu-label
+
+Styling hooks of `<sl:dropdown-menu-label>`.
+
+**Parts**
+
+| Class | Element |
+| --- | --- |
+| `.dropdown-menu-label` | `<div>` |
+
+**Props**
+
+| Prop | Selector | Values |
+| --- | --- | --- |
+| `inset` | `.dropdown-menu-label[data-inset="…"]`, `.dropdown-menu-label:not([data-inset])` | `true`; `false` (default) |
+
+### sl:dropdown-menu-group
+
+`sl:dropdown-menu-group` has no styling hooks of its own: style the components it renders or holds.
+
+### sl:dropdown-menu-separator
+
+Styling hooks of `<sl:dropdown-menu-separator>`.
+
+**Parts**
+
+| Class | Element |
+| --- | --- |
+| `.dropdown-menu-separator` | `<div>` |
+
+### sl:dropdown-menu-shortcut
+
+Styling hooks of `<sl:dropdown-menu-shortcut>`.
+
+**Parts**
+
+| Class | Element |
+| --- | --- |
+| `.dropdown-menu-shortcut` | `<span>` |
 
 ## JavaScript
 

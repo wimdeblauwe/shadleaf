@@ -1,8 +1,11 @@
 # Select
 
-> A select drawn in the page's style on a real select element, bound with th:field; the browser's customizable select where it has one.
+> A select drawn in the page's style on a real select element, bound with th:field; for one value out of a short list.
 
 Source: https://shadleaf.dev/current/components/select/
+
+A select whose list is drawn in the page's style, with a check mark on the chosen item, and icons and groups if you want
+them. Underneath it is a real `<select>`, bound and submitted as one.
 
 **Example: Select.** A placeholder until an option is chosen; th:field marks the bound one.
 
@@ -20,6 +23,17 @@ Source: https://shadleaf.dev/current/components/select/
   </sl:select>
 </sl:field>
 ```
+
+## When to use
+
+- One value out of a few to a few dozen, such as a status, a role or a sort order.
+- A list with icons or groups.
+
+Use something else for:
+
+- A long list, or the phone's own picker: a [native select](https://shadleaf.dev/current/components/select-native.md).
+- A list the user searches, or several values: a [combobox](https://shadleaf.dev/current/components/combobox.md).
+- A few options that are all visible: a [radio group](https://shadleaf.dev/current/components/radio-group.md).
 
 ## Built from parts
 
@@ -238,9 +252,10 @@ also works around a Chrome bug: after a form reset the select showed the option 
 ## With htmx
 
 - A response that renders the form again with errors keeps the chosen value (`th:field` marks it), and focus goes
-  where `autofocus` says, the select included; see [Forms with htmx](https://shadleaf.dev/current/guides/htmx.md).
+  where `autofocus` says, the select included; see [Forms with htmx](https://shadleaf.dev/current/guides/forms-htmx.md).
 - A swap that replaces an open select leaves nothing open behind.
-- Back restores the select as htmx saved it; Shadleaf's list box builds itself again from the restored select.
+- Back renders the page again on the server, and Shadleaf's list box builds itself again from the select. (htmx 2
+  restores the select as it saved it, with the same result.)
 - A select can trigger a request itself: `hx-get="/cities" hx-trigger="change" hx-target="#city-field"`. Swapping in
   new items (`hx-target` on the select) is picked up by the list box.
 
@@ -322,6 +337,76 @@ Every prop can also be set from an expression: `th:label="${...}"`. Any other at
 Attributes of `<sl:select-separator>`: A line between items or groups of a `sl:select`: an `hr`, which every current browser draws in a select's list.
 
 `sl:select-separator` declares no props; every attribute passes through.
+
+## Styling hooks
+
+The classes and attributes your own CSS can select to restyle the component, as explained in
+[your own CSS rules](https://shadleaf.dev/current/guides/adjustability.md#5-your-own-css-rules).
+
+### sl:select
+
+Styling hooks of `<sl:select>`.
+
+**Parts**
+
+| Class | Element |
+| --- | --- |
+| `.select` | `<select>` |
+| `.select-icon` | `<svg>` |
+| `.select-wrapper` | `<div>` |
+
+**Props**
+
+| Prop | Selector | Values |
+| --- | --- | --- |
+| `size` | `.select-wrapper[data-size="…"]`, `.select-wrapper:not([data-size])` | `sm`; `default` (default) |
+
+**States**
+
+| Selector | Values |
+| --- | --- |
+| `.select[aria-invalid="…"]` | `true` |
+| `.select[data-placeholder]` | *present or absent* |
+| `.select-wrapper[data-enhanced]` | *present or absent* |
+
+### sl:select-item
+
+Styling hooks of `<sl:select-item>`.
+
+**Parts**
+
+| Class | Element |
+| --- | --- |
+| `.select-item` | `<option>` |
+| `.select-item-indicator` | `<svg>` |
+
+**States**
+
+| Selector | Values |
+| --- | --- |
+| `.select-item[aria-disabled="…"]` | `true` |
+| `.select-item[data-active]` | *present or absent* |
+| `.select-item[data-placeholder="…"]` | `true` |
+
+### sl:select-group
+
+Styling hooks of `<sl:select-group>`.
+
+**Parts**
+
+| Class | Element |
+| --- | --- |
+| `.select-group` | `<optgroup>` |
+
+### sl:select-separator
+
+Styling hooks of `<sl:select-separator>`.
+
+**Parts**
+
+| Class | Element |
+| --- | --- |
+| `.select-separator` | `<hr>` |
 
 ## JavaScript
 

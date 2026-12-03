@@ -1,14 +1,26 @@
 # Switch
 
-> An on/off control, bound to a boolean form field with th:field.
+> An on/off control, bound to a boolean form field with th:field; for settings that are on or off, such as email notifications.
 
 Source: https://shadleaf.dev/current/components/switch/
+
+A control that slides between on and off, bound to a boolean form field.
 
 **Example: Switch.**
 
 ```html
 <sl:label><sl:switch th:field="*{airplaneMode}"/>Airplane mode</sl:label>
 ```
+
+## When to use
+
+- A setting that is on or off, such as email notifications or a public profile.
+- A feature in a settings page, with a description next to it in a field.
+
+Use something else for:
+
+- Accepting terms, or picking several options: a [checkbox](https://shadleaf.dev/current/components/checkbox.md).
+- A button that is pressed or not, such as Bold: a [toggle](https://shadleaf.dev/current/components/toggle.md).
 
 A switch is a checkbox with `role="switch"`, so a screen reader announces it as on or off and a form submits it as a
 checkbox. `th:field` on a boolean field works as it does on the [checkbox](https://shadleaf.dev/current/components/checkbox.md), including the numbered `id`:
@@ -55,3 +67,28 @@ Attributes of `<sl:switch>`: A switch: a checkbox with `role="switch"`, announce
 | `size` | `sm`, `default` | `default` | Size of the switch. |
 
 Every prop can also be set from an expression: `th:size="${...}"`. Any other attribute passes through to the rendered element, and `class` is appended.
+
+## Styling hooks
+
+The classes and attributes your own CSS can select to restyle the component, as explained in
+[your own CSS rules](https://shadleaf.dev/current/guides/adjustability.md#5-your-own-css-rules).
+
+Styling hooks of `<sl:switch>`.
+
+**Parts**
+
+| Class | Element |
+| --- | --- |
+| `.switch` | `<input>` |
+
+**Props**
+
+| Prop | Selector | Values |
+| --- | --- | --- |
+| `size` | `.switch[data-size="…"]`, `.switch:not([data-size])` | `sm`; `default` (default) |
+
+**States**
+
+| Selector | Values |
+| --- | --- |
+| `.switch[aria-invalid="…"]` | `true` |

@@ -15,7 +15,8 @@ for accessibility.
 - **Names.** The component and part names map one to one (`CardHeader` is `<sl:card-header>`), and so do the variant
   and size names (`variant="outline" size="sm"`). Porting an example is mostly a matter of renaming tags.
 - **Theme.** The colour tokens are shadcn's, verbatim: a theme from tweakcn or the shadcn theme generator drops in
-  unchanged.
+  unchanged. Shadleaf adds status colours, `--success`, `--info` and `--warning` next to `--destructive`, with defaults
+  for light and dark mode, so a theme without them still works (see [Toast](https://shadleaf.dev/current/components/toast.md#rich-colours)).
 - **Styles.** The skins are shadcn's styles, all eight of them: `shadleaf.skin=vega` (the default), `nova`, `maia`,
   `lyra`, `mira`, `luma`, `sera` and `rhea`; [Skin](https://shadleaf.dev/current/guides/adjustability.md#4-skin) lists them. One more is
   Shadleaf's own: `sketch`, which looks hand-drawn, for mockups.
@@ -102,6 +103,12 @@ shadcn's `Alert` always has `role="alert"`, so a screen reader interrupts the us
 the page when it loads, where that interruption helps nobody. Add `role="alert"` yourself when an alert appears later,
 for example in an htmx response. See [Alert](https://shadleaf.dev/current/components/alert.md).
 
+### Alert status variants
+
+Next to `default` and `destructive`, `<sl:alert>` has three variants shadcn does not have: `success`, `info` and
+`warning`, coloured as the destructive alert in the status colours. See
+[Alert](https://shadleaf.dev/current/components/alert.md#status-variants).
+
 ### Rendering fails without an accessible name
 
 Rendering fails when a component that needs an accessible name has none, such as an icon-only button without an
@@ -116,7 +123,8 @@ so they swap on a right-to-left page.
 
 The rendered markup uses class names (`class="card-header"`) where shadcn uses `data-slot="card-header"`, and a
 `data-variant` or `data-size` attribute only when the value is not the default. It matters only if you port CSS written
-against shadcn's markup.
+against shadcn's markup: select `.card-header` where it selects `[data-slot=card-header]`. Every component's page
+lists the classes and attributes your CSS can rely on under its attribute table.
 
 ## Overlays
 
@@ -439,6 +447,8 @@ no JavaScript. That changes a few things:
 - No `open`/`onOpenChange` on a collapsible: `open` renders it open, and the browser's `toggle` event reports changes.
 - A collapsible's trigger in shadcn's examples turns its icon with `group-data-[state=open]:rotate-90`; without
   utility classes, write `.collapsible[open] > .collapsible-trigger svg { rotate: 90deg; }` in your CSS.
+- shadcn's basic example (a full-width ghost trigger with a chevron that turns, a muted panel while open) is
+  `<sl:collapsible variant="panel">`, a variant shadcn's collapsible does not have; the chevron comes with it.
 
 See [Accordion](https://shadleaf.dev/current/components/accordion.md) and [Collapsible](https://shadleaf.dev/current/components/collapsible.md).
 
@@ -579,6 +589,28 @@ The parts and props are shadcn's.
 
 See [Attachment](https://shadleaf.dev/current/components/attachment.md).
 
+### Item
+
+The parts and props are shadcn's.
+
+- `<Item render={<a href="..." />}>` (`asChild` in the Radix version) is `<sl:item as="a" th:href="...">`.
+- shadcn's group has `role="list"` but leaves the items without a role, so you add `role="listitem"` yourself. In
+  `<sl:item-group>` every item is a list item: a `div` item takes the role, and a link item is wrapped in a `div` with
+  it, because `role="listitem"` on the link would take away its link role.
+- shadcn's header example builds a grid with utility classes; `<sl:item-group layout="grid">` is that grid, its
+  columns from the skin.
+- shadcn's group keeps its gap when it holds `ItemSeparator`s, which adds the separator's margins to it: three times
+  the space of a group without them. A Shadleaf group with separators drops its gap, so the separator's margins are the
+  space between the items.
+- An image in `<sl:item-header>` is cropped to a square with the media's radius, where shadcn's example styles it with
+  classes.
+- `<sl:item-title level="3">` is announced as a heading, as the card's title. Without a `level` it is plain text, as
+  in shadcn.
+- The description of a muted item, and of a link item on hover, uses the legible muted colour (see
+  [Contrast](#contrast)). Under Windows' high-contrast mode a focused link item gets an outline.
+
+See [Item](https://shadleaf.dev/current/components/item.md).
+
 ### Avatar
 
 shadcn's avatar renders the image only once it has loaded in the browser, and the fallback until then. Shadleaf
@@ -601,6 +633,9 @@ name. With one, it is announced as a single image with that name.
 shadcn's ghost badge changes colour on hover even when it is a plain label. A Shadleaf badge only reacts to hover, and
 takes keyboard focus, when it is a link (`as="a"`).
 
+Shadleaf adds three variants shadcn does not have: `success`, `info` and `warning`, tinted as the destructive badge in
+the status colours. See [Badge](https://shadleaf.dev/current/components/badge.md#status-variants).
+
 ### Skeleton
 
 The skeleton is hidden from assistive technology; put `aria-busy="true"` on the region that is loading.
@@ -620,7 +655,10 @@ same detail as Sonner's options: `{title, description, variant, duration}`. `toa
   toast has a close button (Sonner's `closeButton` is off by default), and there is no swipe to dismiss.
 - There is no action or cancel button: a toast goes away by itself, so it must not hold the only way to do something.
 - An error toast is announced at once (assertive); the others politely, as all of Sonner's are.
-- An error's icon takes the destructive colour; with Sonner every icon has the text colour unless `richColors` is on.
+- Every variant's icon has a colour of its own (green, blue, amber, red); with Sonner every icon has the text colour
+  unless `richColors` is on. `richColors` is `rich-colors` on `<sl:toaster>`, for the whole toaster only: not per
+  toast. Its colours are tokens (`--success-bg`, `--error-text`, ...) instead of Sonner's fixed ones, mixed from
+  `--success`, `--info`, `--warning` and `--destructive`, so a theme changes them too.
 - The toasts move into an open modal dialog, so one shown while a dialog is open can be used and is announced; a
   Sonner toast outside the dialog is inert there.
 
@@ -630,6 +668,20 @@ See [Toast](https://shadleaf.dev/current/components/toast.md).
 
 `<sl:spinner>` turns slower, not still, when the user asks for reduced motion; shadcn's keeps spinning at full speed.
 Its name, "Loading", is a message (`sl.spinner.label`) you can translate.
+
+### Progress
+
+`<sl:progress>` is a native `<progress>` element instead of Radix's `div`s with `role="progressbar"`: the browser
+gives it the role, the value and the range, and no inline style moves the indicator, which a strict CSP would block.
+
+- `value` and `max` are the element's attributes and work as shadcn's props; `max` is 100 unless you set it.
+- Without a value the bar is indeterminate, as Radix's with `value={null}`. A `th:value` that is null writes an empty
+  value (0); use `th:attr="value=${...}"` for a value that may be null.
+- It needs an accessible name (`aria-label` or `aria-labelledby`), or rendering fails. shadcn's label example uses a
+  `FieldLabel` with `htmlFor`; with Shadleaf, give the label an id and point `aria-labelledby` at it.
+- No `getValueLabel`: a screen reader announces the value as a percentage of `max`.
+
+See [Progress](https://shadleaf.dev/current/components/progress.md).
 
 ## Application shell
 
@@ -851,6 +903,12 @@ The team switcher and the version switcher stay examples on the Sidebar page, as
 shadcn/ui has no skip link; `<sl:skip-link>` goes first in the body and skips to `<sl:sidebar-inset>`, which therefore
 renders `id="main"` and `tabindex="-1"` (shadcn's `SidebarInset` is a bare `main`). See
 [Skip Link](https://shadleaf.dev/current/components/skip-link.md).
+
+### Code block
+
+shadcn/ui has no code block component: its own docs have one, with a copy button, built into the site.
+`<sl:code-block>` is a block of monospace text with a copy button, without syntax highlighting. See
+[Code Block](https://shadleaf.dev/current/components/code-block.md).
 
 ## Contrast
 

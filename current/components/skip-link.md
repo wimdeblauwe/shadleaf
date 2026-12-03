@@ -1,8 +1,11 @@
 # Skip Link
 
-> A link past the navigation to the page's content, for keyboard users.
+> A link past the navigation to the page's content, for keyboard users; first in the body of every layout.
 
 Source: https://shadleaf.dev/current/components/skip-link/
+
+A link that stays out of sight until a keyboard user tabs to it, and then jumps past the navigation to the page's
+content.
 
 **Example: Skip link.** Hidden until it has the focus: click into the frame and press Tab. It skips to the element with id="main" (here the paragraph below), which tabindex="-1" lets take the focus.
 
@@ -10,6 +13,10 @@ Source: https://shadleaf.dev/current/components/skip-link/
 <sl:skip-link/>
 <p id="main" tabindex="-1">The page's content.</p>
 ```
+
+## When to use
+
+- First in the body of every layout with a sidebar or a header.
 
 ## Usage
 
@@ -74,3 +81,16 @@ Attributes of `<sl:skip-link>`: A link past the navigation to the page's content
 | `for` | *string* | `main` | The `id` of the element it skips to, usually the `main`. |
 
 Every prop can also be set from an expression: `th:for="${...}"`. Any other attribute passes through to the rendered element, and `class` is appended.
+
+## Styling hooks
+
+The classes and attributes your own CSS can select to restyle the component, as explained in
+[your own CSS rules](https://shadleaf.dev/current/guides/adjustability.md#5-your-own-css-rules).
+
+Styling hooks of `<sl:skip-link>`.
+
+**Parts**
+
+| Class | Element |
+| --- | --- |
+| `.skip-link` | `<a>` |

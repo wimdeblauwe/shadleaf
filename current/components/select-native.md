@@ -1,8 +1,11 @@
 # Select (Native)
 
-> The browser's own select, styled, bound to a form field with th:field.
+> The browser's own select, styled, bound to a form field with th:field; for long lists, dense forms and several values, with the phone's own picker.
 
 Source: https://shadleaf.dev/current/components/select-native/
+
+The browser's `<select>`, with the closed control in the skin's look and the list left to the operating system, which on
+a phone is its own picker.
 
 **Example: Native select.**
 
@@ -13,6 +16,17 @@ Source: https://shadleaf.dev/current/components/select-native/
   <option th:each="status : ${statuses}" th:value="${status}" th:text="#{|status.${status}|}">Todo</option>
 </sl:native-select>
 ```
+
+## When to use
+
+- Long lists, such as countries or years.
+- Dense forms and filter bars.
+- Several values at once (`multiple`).
+
+Use something else for:
+
+- A list drawn in the page's style, with icons and a check mark: a [select](https://shadleaf.dev/current/components/select.md).
+- A list the user searches: a [combobox](https://shadleaf.dev/current/components/combobox.md).
 
 ## Native select or select?
 
@@ -99,3 +113,30 @@ Attributes of `<sl:native-select>`: The browser's own `select`, styled, with its
 | `size` | `sm`, `default` | `default` | Height of the select. It replaces HTML's `size` attribute, which turns a select into a list box. |
 
 Every prop can also be set from an expression: `th:size="${...}"`. Any other attribute passes through to the rendered element, and `class` is appended.
+
+## Styling hooks
+
+The classes and attributes your own CSS can select to restyle the component, as explained in
+[your own CSS rules](https://shadleaf.dev/current/guides/adjustability.md#5-your-own-css-rules).
+
+Styling hooks of `<sl:native-select>`.
+
+**Parts**
+
+| Class | Element |
+| --- | --- |
+| `.native-select` | `<select>` |
+| `.native-select-icon` | `<svg>` |
+| `.native-select-wrapper` | `<div>` |
+
+**Props**
+
+| Prop | Selector | Values |
+| --- | --- | --- |
+| `size` | `.native-select-wrapper[data-size="…"]`, `.native-select-wrapper:not([data-size])` | `sm`; `default` (default) |
+
+**States**
+
+| Selector | Values |
+| --- | --- |
+| `.native-select[aria-invalid="…"]` | `true` |

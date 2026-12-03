@@ -1,8 +1,11 @@
 # Accordion
 
-> A stack of sections, each with a heading that shows or hides its content, on the browser's details element.
+> A stack of sections, each with a heading that shows or hides its content, on the browser's details element; for an FAQ, grouped settings or details most readers skip.
 
 Source: https://shadleaf.dev/current/components/accordion/
+
+A list of headings that each open a section of content below them, one at a time or several at once. The content is in
+the page from the start, so find in page and links still reach it.
 
 **Example: Accordion.** One section open at a time. Opening another closes it; the open one closes on a click.
 
@@ -24,6 +27,17 @@ Source: https://shadleaf.dev/current/components/accordion/
   </sl:accordion-item>
 </sl:accordion>
 ```
+
+## When to use
+
+- An FAQ page.
+- Groups of settings or filters, on a narrow screen.
+- Details most readers skip, such as shipping and returns on a product page.
+
+Use something else for:
+
+- One section that shows and hides on its own: a [collapsible](https://shadleaf.dev/current/components/collapsible.md).
+- Sections the user switches between, one visible at a time: [tabs](https://shadleaf.dev/current/components/tabs.md).
 
 ## Built from parts
 
@@ -173,8 +187,9 @@ pointer. A closed disabled item renders no content, so find-in-page cannot open 
 
 ## With htmx
 
-An accordion is plain markup, so a swap that replaces it shows it as the server rendered it, and htmx's history cache
-keeps the sections the user opened (the `open` attribute is in the markup it saves).
+An accordion is plain markup, so a swap that replaces it shows it as the server rendered it, and so does back, which
+asks the server for the page again. On htmx 2, the history cache keeps the sections the user opened (the `open`
+attribute is in the markup it saves).
 
 Leave `name` out of a single accordion that a swap replaces. htmx inserts the new markup before it removes the old,
 and the browser closes an open `details` that joins a group which already has one open: with the same name on both,
@@ -230,3 +245,61 @@ Every prop can also be set from an expression: `th:level="${...}"`. Any other at
 Attributes of `<sl:accordion-content>`: The content of a `sl:accordion-item`, shown while it is open. Find-in-page searches it while it is closed, and opens the section on a match.
 
 `sl:accordion-content` declares no props; every attribute passes through.
+
+## Styling hooks
+
+The classes and attributes your own CSS can select to restyle the component, as explained in
+[your own CSS rules](https://shadleaf.dev/current/guides/adjustability.md#5-your-own-css-rules).
+
+### sl:accordion
+
+Styling hooks of `<sl:accordion>`.
+
+**Parts**
+
+| Class | Element |
+| --- | --- |
+| `.accordion` | `<div>` |
+
+### sl:accordion-item
+
+Styling hooks of `<sl:accordion-item>`.
+
+**Parts**
+
+| Class | Element |
+| --- | --- |
+| `.accordion-item` | `<details>` |
+
+**Props**
+
+| Prop | Selector | Values |
+| --- | --- | --- |
+| `disabled` | `.accordion-item[data-disabled="…"]`, `.accordion-item:not([data-disabled])` | `true`; `false` (default) |
+
+### sl:accordion-trigger
+
+Styling hooks of `<sl:accordion-trigger>`.
+
+**Parts**
+
+| Class | Element |
+| --- | --- |
+| `.accordion-trigger` | `<summary>` |
+| `.accordion-trigger-icon` | `<svg>` |
+
+**States**
+
+| Selector | Values |
+| --- | --- |
+| `.accordion-trigger[aria-disabled="…"]` | `true` |
+
+### sl:accordion-content
+
+Styling hooks of `<sl:accordion-content>`.
+
+**Parts**
+
+| Class | Element |
+| --- | --- |
+| `.accordion-content` | `<div>` |

@@ -1,8 +1,11 @@
 # File Upload
 
-> A drop zone with a Browse button and the list of the files picked, around a file input bound with th:field.
+> A drop zone with a Browse button and the list of the files picked, around a file input bound with th:field; for uploading documents, photos or a file to import.
 
 Source: https://shadleaf.dev/current/components/file-upload/
+
+A drop zone around a file input: the user drops files on it or browses for them, and sees the files picked, with
+previews of images. It submits with the form, or uploads with htmx and shows the progress.
 
 **Example: File upload.** Drop files on it or browse. Each file shows as an attachment with a remove button; a file of another type or larger than max-size shows as an error.
 
@@ -15,6 +18,16 @@ Source: https://shadleaf.dev/current/components/file-upload/
   <sl:field-error/>
 </sl:field>
 ```
+
+## When to use
+
+- Attaching documents to a form, such as receipts to an expense.
+- Uploading a photo, such as a profile picture, with a preview.
+- A file to import, such as a CSV.
+
+Use something else for:
+
+- Files already on the server: an [attachment](https://shadleaf.dev/current/components/attachment.md).
 
 ## A file input with a drop zone
 
@@ -340,3 +353,36 @@ Attributes of `<sl:file-upload>`: A drop zone to pick files with, and the list o
 | `browse-label` | *string* | — | The text of the Browse button. Defaults to "Browse files", or "Browse" without `multiple`. |
 
 Every prop can also be set from an expression: `th:multiple="${...}"`. Any other attribute passes through to the rendered element, and `class` is appended.
+
+## Styling hooks
+
+The classes and attributes your own CSS can select to restyle the component, as explained in
+[your own CSS rules](https://shadleaf.dev/current/guides/adjustability.md#5-your-own-css-rules).
+
+Styling hooks of `<sl:file-upload>`.
+
+**Parts**
+
+| Class | Element |
+| --- | --- |
+| `.file-upload` | `<div>` |
+| `.file-upload-browse` | `<label>` |
+| `.file-upload-cancel` | `<button>` |
+| `.file-upload-dropzone` | `<div>` |
+| `.file-upload-input` | `<input>` |
+| `.file-upload-item` | `<li>` |
+| `.file-upload-list` | `<ul>` |
+
+**Props**
+
+| Prop | Selector | Values |
+| --- | --- | --- |
+| `layout` | `.file-upload[data-layout="…"]`, `.file-upload:not([data-layout])` | `grid`; `list` (default) |
+
+**States**
+
+| Selector | Values |
+| --- | --- |
+| `.file-upload[data-dragging]` | *present or absent* |
+| `.file-upload[data-uploading]` | *present or absent* |
+| `.file-upload-input[aria-invalid="…"]` | `true` |

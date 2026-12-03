@@ -1,8 +1,11 @@
 # Sidebar
 
-> The application's navigation beside the page, and a panel over it on a phone.
+> The application's navigation beside the page, and a panel over it on a phone; for admin panels, dashboards and other applications with many pages.
 
 Source: https://shadleaf.dev/current/components/sidebar/
+
+The column of navigation beside the page: menus of links with icons and badges, groups that fold, a header and a footer.
+On a desktop it collapses to icons; on a phone it opens as a panel over the page. It remembers its state.
 
 **Example: Sidebar.** Where there are 768 px or more (here: the frame's width), the sidebar sits beside the page and the trigger (or Ctrl/⌘+B) collapses it, remembered in a cookie; narrower, the trigger opens it as a panel over the page. Rendered for a request for /, so #slNav.current('/') marks Home as the current page. The skip link (the first Tab) goes to the inset, whose header holds the trigger and the breadcrumb. variant="inset" makes the page a card on the sidebar's ground (from 768 px), and collapsible="icon" collapses it to a strip of icons whose tooltips show the labels, as sample-01's layout. Documents opens a sub-menu. The footer ends in the signed-in user's menu (sl:user-menu). The large button in the header is a team switcher: it opens a dropdown menu beside the sidebar (below it in the panel) with the current team checked, and "More" beside Design Engineering opens one too.
 
@@ -174,6 +177,17 @@ Source: https://shadleaf.dev/current/components/sidebar/
   </sl:sidebar-inset>
 </sl:sidebar-provider>
 ```
+
+## When to use
+
+- The main navigation of an application with many pages, such as an admin panel or a dashboard.
+- Navigation in sections, with groups that fold and the current page marked.
+- The signed-in user's menu, in its footer.
+
+Use something else for:
+
+- A few links across the top of the page: a [site header](https://shadleaf.dev/current/components/site-header.md).
+- Choosing between the two: the [application shell](https://shadleaf.dev/current/components/application-shell.md).
 
 > **Tip: Layouts to copy**
 >
@@ -365,7 +379,7 @@ A layout usually has no model attribute saying which page it shows. `#slNav.curr
 - `/` is only the current page for `/` itself, or Home would be current on every page.
 - A query string and a trailing slash are ignored: `/people?page=2` is `/people`.
 
-On a phone the panel opens with the focus on the current page's link. With `hx-boost` on the body every page comes
+On a phone the panel opens with the focus on the current page's link. With a boosted body every page comes
 from the server with the right link marked; an application that swaps only the main area leaves the old one marked,
 unless it swaps the menu too (out of band).
 
@@ -1246,21 +1260,19 @@ as a strip of icons, where a click on a group's icon then opens a sub-menu the s
 
 ## htmx
 
-With `hx-boost` on the body, every page comes from the server with the sidebar in the cookie's state, the current
-page marked and the panel closed. Boosting only the main area works too: following a link in the panel closes it, and a trigger htmx swaps in is
-set up again. Going back through htmx's history shows the page with the panel closed (whether a popover is open is not
-part of the markup htmx saves, and the panel closes before htmx takes its snapshot), and in the state the user chose
-last: the snapshot holds the state of the moment it was taken, so the restored page reads the cookie, as the server
-would.
+With `hx-boost:inherited="true"` on the body, every page comes from the server with the sidebar in the cookie's
+state, the current page marked and the panel closed. Boosting only the main area works too: following a link in the
+panel closes it, and a trigger htmx swaps in is set up again. Back and forward ask the server for the page again, so
+it shows with the panel closed and in the state the user chose last, read from the cookie.
 
 A boosted link sends `HX-Request` too. A controller that answers htmx with a fragment (a table's rows, a dialog) must
 tell such a link apart, or the sidebar's link to that page gets the fragment alone: a link the body's boost sends has
-`HX-Boosted` and no `HX-Target` (the body has no id), and wants the whole page. The
+`HX-Boosted` and `HX-Target: body`, and wants the whole page. The
 [Application shell](https://shadleaf.dev/current/components/application-shell.md#with-htmx) page shows the check.
 
-On htmx 4, the body needs `hx-boost:inherited="true"`, the link sends `HX-Target: body`, and the check changes with it
-(see [htmx 2 and htmx 4](https://shadleaf.dev/current/guides/htmx.md#htmx-2-and-htmx-4)). Back does not show a snapshot there: htmx 4 asks the
-server for the page again, which reads the cookie as well.
+On htmx 2, the body needs only `hx-boost="true"`, and the link sends no `HX-Target`; the check handles both. htmx 2
+restores a snapshot on back: the panel closes before htmx takes it, and the restored page reads the cookie, as the
+server would. See [Still using htmx 2?](https://shadleaf.dev/current/guides/htmx.md#still-using-htmx-2).
 
 ## Left out
 
@@ -1482,6 +1494,303 @@ Attributes of `<sl:sidebar-menu-sub-button>`: A link (or button) in a `sl:sideba
 | `disabled` | *boolean* | — | Disable it. A disabled link loses its `href` and leaves the tab order. |
 
 Every prop can also be set from an expression: `th:as="${...}"`. Any other attribute passes through to the rendered element, and `class` is appended.
+
+## Styling hooks
+
+The classes and attributes your own CSS can select to restyle the component, as explained in
+[your own CSS rules](https://shadleaf.dev/current/guides/adjustability.md#5-your-own-css-rules).
+
+### sl:sidebar-provider
+
+Styling hooks of `<sl:sidebar-provider>`.
+
+**Parts**
+
+| Class | Element |
+| --- | --- |
+| `.sidebar-provider` | `<div>` |
+
+**Props**
+
+| Prop | Selector | Values |
+| --- | --- | --- |
+| `state` | `.sidebar-provider[data-state="…"]`, `.sidebar-provider:not([data-state])` | `expanded`, `collapsed`; `default` (default) |
+
+### sl:sidebar
+
+Styling hooks of `<sl:sidebar>`.
+
+**Parts**
+
+| Class | Element |
+| --- | --- |
+| `.sidebar` | `<nav>` |
+
+**Props**
+
+| Prop | Selector | Values |
+| --- | --- | --- |
+| `collapsible` | `.sidebar[data-collapsible="…"]`, `.sidebar:not([data-collapsible])` | `icon`, `none`; `offcanvas` (default) |
+| `placement` | `.sidebar[data-placement="…"]`, `.sidebar:not([data-placement])` | `header`; `sidebar` (default) |
+| `side` | `.sidebar[data-side="…"]`, `.sidebar:not([data-side])` | `right`; `left` (default) |
+| `variant` | `.sidebar[data-variant="…"]`, `.sidebar:not([data-variant])` | `floating`, `inset`; `sidebar` (default) |
+
+### sl:sidebar-trigger
+
+Styling hooks of `<sl:sidebar-trigger>`.
+
+**Parts**
+
+| Class | Element |
+| --- | --- |
+| `.sidebar-trigger` | `<button>` |
+| `.sidebar-trigger-icon` | `<svg>` |
+
+### sl:sidebar-inset
+
+Styling hooks of `<sl:sidebar-inset>`.
+
+**Parts**
+
+| Class | Element |
+| --- | --- |
+| `.sidebar-inset` | `<main>` |
+
+### sl:sidebar-header
+
+Styling hooks of `<sl:sidebar-header>`.
+
+**Parts**
+
+| Class | Element |
+| --- | --- |
+| `.sidebar-header` | `<div>` |
+
+**Props**
+
+| Prop | Selector | Values |
+| --- | --- | --- |
+| `panel-only` | `.sidebar-header[data-panel-only="…"]`, `.sidebar-header:not([data-panel-only])` | `true`; `false` (default) |
+
+### sl:sidebar-content
+
+Styling hooks of `<sl:sidebar-content>`.
+
+**Parts**
+
+| Class | Element |
+| --- | --- |
+| `.sidebar-content` | `<div>` |
+
+### sl:sidebar-footer
+
+Styling hooks of `<sl:sidebar-footer>`.
+
+**Parts**
+
+| Class | Element |
+| --- | --- |
+| `.sidebar-footer` | `<div>` |
+
+**Props**
+
+| Prop | Selector | Values |
+| --- | --- | --- |
+| `panel-only` | `.sidebar-footer[data-panel-only="…"]`, `.sidebar-footer:not([data-panel-only])` | `true`; `false` (default) |
+
+### sl:sidebar-separator
+
+Styling hooks of `<sl:sidebar-separator>`.
+
+**Parts**
+
+| Class | Element |
+| --- | --- |
+| `.sidebar-separator` | `<div>` |
+
+### sl:sidebar-group
+
+Styling hooks of `<sl:sidebar-group>`.
+
+**Parts**
+
+| Class | Element |
+| --- | --- |
+| `.sidebar-group` | `<div>` |
+| `.sidebar-group-collapsible` | `<details>` |
+
+**Props**
+
+| Prop | Selector | Values |
+| --- | --- | --- |
+| `icon-hidden` | `.sidebar-group[data-icon-hidden="…"]`, `.sidebar-group:not([data-icon-hidden])` | `true`; `false` (default) |
+| `panel-only` | `.sidebar-group[data-panel-only="…"]`, `.sidebar-group:not([data-panel-only])` | `true`; `false` (default) |
+
+### sl:sidebar-group-label
+
+Styling hooks of `<sl:sidebar-group-label>`.
+
+**Parts**
+
+| Class | Element |
+| --- | --- |
+| `.sidebar-group-label` | `<div>`, `<summary>` |
+| `.sidebar-group-label-chevron` | `<svg>` |
+
+### sl:sidebar-group-action
+
+Styling hooks of `<sl:sidebar-group-action>`.
+
+**Parts**
+
+| Class | Element |
+| --- | --- |
+| `.sidebar-group-action` | `<a>`, `<button>` |
+
+### sl:sidebar-group-content
+
+Styling hooks of `<sl:sidebar-group-content>`.
+
+**Parts**
+
+| Class | Element |
+| --- | --- |
+| `.sidebar-group-content` | `<div>` |
+
+### sl:sidebar-menu
+
+Styling hooks of `<sl:sidebar-menu>`.
+
+**Parts**
+
+| Class | Element |
+| --- | --- |
+| `.sidebar-menu` | `<ul>` |
+| `.sidebar-menu-collapsible` | `<details>` |
+| `.sidebar-menu-tooltip` | `<span>` |
+
+### sl:sidebar-menu-item
+
+Styling hooks of `<sl:sidebar-menu-item>`.
+
+**Parts**
+
+| Class | Element |
+| --- | --- |
+| `.sidebar-menu-item` | `<li>` |
+
+**Props**
+
+| Prop | Selector | Values |
+| --- | --- | --- |
+| `panel-only` | `.sidebar-menu-item[data-panel-only="…"]`, `.sidebar-menu-item:not([data-panel-only])` | `true`; `false` (default) |
+
+### sl:sidebar-menu-button
+
+Styling hooks of `<sl:sidebar-menu-button>`.
+
+**Parts**
+
+| Class | Element |
+| --- | --- |
+| `.sidebar-menu-button` | `<a>`, `<button>`, `<summary>` |
+| `.sidebar-menu-button-chevron` | `<svg>` |
+| `.sidebar-menu-button-label` | `<span>` |
+
+**Props**
+
+| Prop | Selector | Values |
+| --- | --- | --- |
+| `size` | `.sidebar-menu-button[data-size="…"]`, `.sidebar-menu-button:not([data-size])` | `sm`, `lg`; `default` (default) |
+| `variant` | `.sidebar-menu-button[data-variant="…"]`, `.sidebar-menu-button:not([data-variant])` | `outline`; `default` (default) |
+
+**States**
+
+| Selector | Values |
+| --- | --- |
+| `.sidebar-menu-button[aria-current="…"]` | `page`, `true` |
+| `.sidebar-menu-button[aria-disabled="…"]` | `true` |
+| `.sidebar-menu-button[aria-expanded="…"]` | `true` |
+| `.sidebar-menu-button[aria-haspopup="…"]` | `menu` |
+
+### sl:sidebar-menu-action
+
+Styling hooks of `<sl:sidebar-menu-action>`.
+
+**Parts**
+
+| Class | Element |
+| --- | --- |
+| `.sidebar-menu-action` | `<a>`, `<button>`, `<summary>` |
+
+**Props**
+
+| Prop | Selector | Values |
+| --- | --- | --- |
+| `show-on-hover` | `.sidebar-menu-action[data-show-on-hover="…"]`, `.sidebar-menu-action:not([data-show-on-hover])` | `true`; `false` (default) |
+
+**States**
+
+| Selector | Values |
+| --- | --- |
+| `.sidebar-menu-action[aria-expanded="…"]` | `true` |
+| `.sidebar-menu-action[aria-haspopup="…"]` | `menu` |
+
+### sl:sidebar-menu-badge
+
+Styling hooks of `<sl:sidebar-menu-badge>`.
+
+**Parts**
+
+| Class | Element |
+| --- | --- |
+| `.sidebar-menu-badge` | `<div>` |
+
+### sl:sidebar-menu-sub
+
+Styling hooks of `<sl:sidebar-menu-sub>`.
+
+**Parts**
+
+| Class | Element |
+| --- | --- |
+| `.sidebar-menu-sub` | `<ul>` |
+| `.sidebar-menu-sub-collapsible` | `<details>` |
+| `.sidebar-menu-sub-toggle-icon` | `<svg>` |
+
+### sl:sidebar-menu-sub-item
+
+Styling hooks of `<sl:sidebar-menu-sub-item>`.
+
+**Parts**
+
+| Class | Element |
+| --- | --- |
+| `.sidebar-menu-sub-item` | `<li>` |
+
+### sl:sidebar-menu-sub-button
+
+Styling hooks of `<sl:sidebar-menu-sub-button>`.
+
+**Parts**
+
+| Class | Element |
+| --- | --- |
+| `.sidebar-menu-sub-button` | `<a>`, `<button>` |
+| `.sidebar-menu-sub-button-label` | `<span>` |
+
+**Props**
+
+| Prop | Selector | Values |
+| --- | --- | --- |
+| `size` | `.sidebar-menu-sub-button[data-size="…"]`, `.sidebar-menu-sub-button:not([data-size])` | `sm`; `md` (default) |
+
+**States**
+
+| Selector | Values |
+| --- | --- |
+| `.sidebar-menu-sub-button[aria-current="…"]` | `page` |
+| `.sidebar-menu-sub-button[aria-disabled="…"]` | `true` |
 
 ## JavaScript
 

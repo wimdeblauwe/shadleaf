@@ -1,8 +1,11 @@
 # Alert Dialog
 
-> A modal dialog that interrupts the user with something important and waits for an answer.
+> A modal dialog that interrupts the user with something important and waits for an answer; for confirming a delete or another action that cannot be undone.
 
 Source: https://shadleaf.dev/current/components/alert-dialog/
+
+A modal dialog that asks the user to confirm or cancel before going on. A click outside it does not close it, so the
+user has to answer.
 
 **Example: Alert dialog.** A question the user has to answer. Cancel has the focus when it opens.
 
@@ -22,6 +25,17 @@ Source: https://shadleaf.dev/current/components/alert-dialog/
   </sl:alert-dialog-footer>
 </sl:alert-dialog>
 ```
+
+## When to use
+
+- Confirming a delete, or anything else that cannot be undone.
+- Confirming a step with consequences, such as publishing or cancelling a subscription.
+- Warning about unsaved changes before the user leaves.
+
+Use something else for:
+
+- A form or content the user can close at any time: a [dialog](https://shadleaf.dev/current/components/dialog.md).
+- A message that needs no answer: an [alert](https://shadleaf.dev/current/components/alert.md) or a [toast](https://shadleaf.dev/current/components/toast.md).
 
 ## Built from parts
 
@@ -176,13 +190,15 @@ The fragment has the question, and the destructive button sends the request:
   <sl:alert-dialog-footer>
     <sl:alert-dialog-cancel/>
     <sl:button variant="destructive" hx:delete="@{/members/{id}(id=${member.id})}"
-               th:hx-target="|#member-${member.id}|" hx-swap="outerHTML">Delete</sl:button>
+               th:hx-target="|#member-${member.id}|" hx-swap="outerHTML swapEmpty:true">Delete</sl:button>
   </sl:alert-dialog-footer>
 </sl:alert-dialog>
 ```
 
 The controller deletes, closes the dialog with the `sl-dialog-close` event (the same one that closes a dialog), says
-what happened in a [toast](https://shadleaf.dev/current/components/toast.md) and answers with nothing for the row, which removes it:
+what happened in a [toast](https://shadleaf.dev/current/components/toast.md) and answers with nothing for the row, which removes it. The answer holds
+nothing but out-of-band content, and htmx then makes no main swap unless it is asked to: `swapEmpty:true` in
+`hx-swap` asks for it.
 
 ```java
 @HxRequest
@@ -208,11 +224,10 @@ re-rendered out of band with `autofocus`, which htmx focuses after the swap. Aft
 it, and once the table is empty, the button that adds a member. The toast is announced, so a screen reader user hears
 what happened and is where they can go on.
 
-> **Note: htmx 4**
+> **Note: htmx 2**
 >
-> This example is htmx 2. The answer holds nothing but out-of-band rows, and htmx 4 then makes no main swap, so the row
-> the Delete button targets would stay. Add `swapEmpty:true` to its `hx-swap` (`hx-swap="outerHTML swapEmpty:true"`). The
-> dialog's own `hx:get` button needs nothing. See [htmx 2 and htmx 4](https://shadleaf.dev/current/guides/htmx.md#htmx-2-and-htmx-4).
+> htmx 2 empties the target for an answer with only out-of-band content, so `swapEmpty:true` is not needed there. See
+> [Still using htmx 2?](https://shadleaf.dev/current/guides/htmx.md#still-using-htmx-2).
 
 ```html
 <th:block th:fragment="member-row-focus" th:with="oob=true, focus=true">
@@ -297,6 +312,87 @@ Attributes of `<sl:alert-dialog-cancel>`: The button that closes a `sl:alert-dia
 | `size` | `xs`, `sm`, `default`, `lg` | `default` | Size of the button, as on `sl:button`. |
 
 Every prop can also be set from an expression: `th:variant="${...}"`. Any other attribute passes through to the rendered element, and `class` is appended.
+
+## Styling hooks
+
+The classes and attributes your own CSS can select to restyle the component, as explained in
+[your own CSS rules](https://shadleaf.dev/current/guides/adjustability.md#5-your-own-css-rules).
+
+### sl:alert-dialog
+
+Styling hooks of `<sl:alert-dialog>`.
+
+**Parts**
+
+| Class | Element |
+| --- | --- |
+| `.alert-dialog` | `<dialog>` |
+
+**Props**
+
+| Prop | Selector | Values |
+| --- | --- | --- |
+| `size` | `.alert-dialog[data-size="…"]`, `.alert-dialog:not([data-size])` | `sm`; `default` (default) |
+
+### sl:alert-dialog-header
+
+Styling hooks of `<sl:alert-dialog-header>`.
+
+**Parts**
+
+| Class | Element |
+| --- | --- |
+| `.alert-dialog-header` | `<div>` |
+
+### sl:alert-dialog-media
+
+Styling hooks of `<sl:alert-dialog-media>`.
+
+**Parts**
+
+| Class | Element |
+| --- | --- |
+| `.alert-dialog-media` | `<div>` |
+
+**Props**
+
+| Prop | Selector | Values |
+| --- | --- | --- |
+| `variant` | `.alert-dialog-media[data-variant="…"]`, `.alert-dialog-media:not([data-variant])` | `destructive`; `default` (default) |
+
+### sl:alert-dialog-title
+
+Styling hooks of `<sl:alert-dialog-title>`.
+
+**Parts**
+
+| Class | Element |
+| --- | --- |
+| `.alert-dialog-title` | `<div>` |
+
+### sl:alert-dialog-description
+
+Styling hooks of `<sl:alert-dialog-description>`.
+
+**Parts**
+
+| Class | Element |
+| --- | --- |
+| `.alert-dialog-description` | `<div>` |
+
+### sl:alert-dialog-footer
+
+Styling hooks of `<sl:alert-dialog-footer>`.
+
+**Parts**
+
+| Class | Element |
+| --- | --- |
+| `.alert-dialog-footer` | `<div>` |
+
+### sl:alert-dialog-cancel
+
+`sl:alert-dialog-cancel` has no styling hooks of its own: style the components it renders or holds.
 
 ## JavaScript
 

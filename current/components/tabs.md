@@ -1,8 +1,10 @@
 # Tabs
 
-> Panels of content shown one at a time, chosen from a row of tabs.
+> Panels of content shown one at a time, chosen from a row of tabs; for the views of one record, such as Overview, Activity and Settings.
 
 Source: https://shadleaf.dev/current/components/tabs/
+
+A row of tabs over panels of content, of which one shows at a time. A tab can be a link, so the address opens it.
 
 **Example: Tabs.** The arrow keys move between the tabs; Tab moves on to the panel.
 
@@ -56,6 +58,18 @@ Source: https://shadleaf.dev/current/components/tabs/
   </sl:tabs-content>
 </sl:tabs>
 ```
+
+## When to use
+
+- The views of one record, such as a project's Overview, Activity and Settings.
+- The sections of a settings page.
+- Two forms on one page, such as Account and Password.
+
+Use something else for:
+
+- Stacked sections the user opens one or more of: an [accordion](https://shadleaf.dev/current/components/accordion.md).
+- Navigation between the application's pages: a [sidebar](https://shadleaf.dev/current/components/sidebar.md) or a [site header](https://shadleaf.dev/current/components/site-header.md).
+- Choosing a value, such as list or grid: a [toggle group](https://shadleaf.dev/current/components/toggle-group.md).
 
 ## Built from parts
 
@@ -232,8 +246,10 @@ the way.
 **A swap that replaces the tabs** shows the tab the new markup has active: send the `active` the user had (for
 example with `hx-vals` or `hx-include`) if it should stay.
 
-**History.** htmx saves the page's markup as it is when it navigates away, with the tab the user chose and any panel
-content loaded since; back restores exactly that. With link triggers the address has the tab too.
+**History.** Back and forward ask the server for the page again, so it shows the tab the address asks for (with link
+triggers the address has the tab) and loads the other panels again when they are shown. htmx 2 instead saves the
+page's markup as it is when it navigates away, with the tab the user chose and any panel content loaded since, and
+back restores exactly that.
 
 ## Left out
 
@@ -286,6 +302,70 @@ Attributes of `<sl:tabs-content>`: The panel of one tab of a `sl:tabs`, labelled
 | `tab` | *string* | **required** | Which tab's panel this is: the `tab` of its `sl:tabs-trigger`. |
 
 Every prop can also be set from an expression: `th:tab="${...}"`. Any other attribute passes through to the rendered element, and `class` is appended.
+
+## Styling hooks
+
+The classes and attributes your own CSS can select to restyle the component, as explained in
+[your own CSS rules](https://shadleaf.dev/current/guides/adjustability.md#5-your-own-css-rules).
+
+### sl:tabs
+
+Styling hooks of `<sl:tabs>`.
+
+**Parts**
+
+| Class | Element |
+| --- | --- |
+| `.tabs` | `<div>` |
+
+**Props**
+
+| Prop | Selector | Values |
+| --- | --- | --- |
+| `orientation` | `.tabs[data-orientation="…"]`, `.tabs:not([data-orientation])` | `vertical`; `horizontal` (default) |
+
+### sl:tabs-list
+
+Styling hooks of `<sl:tabs-list>`.
+
+**Parts**
+
+| Class | Element |
+| --- | --- |
+| `.tabs-list` | `<div>` |
+
+**Props**
+
+| Prop | Selector | Values |
+| --- | --- | --- |
+| `variant` | `.tabs-list[data-variant="…"]`, `.tabs-list:not([data-variant])` | `line`; `default` (default) |
+
+### sl:tabs-trigger
+
+Styling hooks of `<sl:tabs-trigger>`.
+
+**Parts**
+
+| Class | Element |
+| --- | --- |
+| `.tabs-trigger` | `<a>`, `<button>` |
+
+**States**
+
+| Selector | Values |
+| --- | --- |
+| `.tabs-trigger[aria-disabled="…"]` | `true` |
+| `.tabs-trigger[aria-selected="…"]` | `false`, `true` |
+
+### sl:tabs-content
+
+Styling hooks of `<sl:tabs-content>`.
+
+**Parts**
+
+| Class | Element |
+| --- | --- |
+| `.tabs-content` | `<div>` |
 
 ## JavaScript
 

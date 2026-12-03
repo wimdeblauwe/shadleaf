@@ -1,14 +1,29 @@
 # Checkbox
 
-> The browser's own checkbox, styled, bound to a form field with th:field.
+> The browser's own checkbox, styled, bound to a form field with th:field; for accepting terms, a yes or no in a form, or picking several options.
 
 Source: https://shadleaf.dev/current/components/checkbox/
+
+A box the user ticks for yes or leaves empty for no, bound to a form field. Several bound to one collection field let
+the user pick several values.
 
 **Example: Checkbox.**
 
 ```html
 <sl:label><sl:checkbox th:field="*{terms}"/>Accept the terms and conditions</sl:label>
 ```
+
+## When to use
+
+- Accepting terms, or a yes or no that takes effect when the form is submitted.
+- Picking several options from a short list, such as the channels to be notified on.
+- Selecting rows in a table.
+
+Use something else for:
+
+- A setting that is on or off, such as email notifications: a [switch](https://shadleaf.dev/current/components/switch.md).
+- One option out of several: a [radio group](https://shadleaf.dev/current/components/radio-group.md).
+- Several values from a long list: a [combobox](https://shadleaf.dev/current/components/combobox.md) with `multiple`.
 
 ## Binding to a form field
 
@@ -100,3 +115,25 @@ Attributes of `<sl:checkbox>`: A checkbox: the browser's own, styled. Every attr
 | `indeterminate` | *boolean* | — | Start in the indeterminate state. HTML has no attribute for it, only the DOM property `indeterminate`: this renders `data-indeterminate`, from which Shadleaf's script sets the property when the page loads (or htmx swaps the checkbox in). A click clears it, as it does on every checkbox. A script can set the property on any checkbox; the minus follows it. |
 
 Every prop can also be set from an expression: `th:indeterminate="${...}"`. Any other attribute passes through to the rendered element, and `class` is appended.
+
+## Styling hooks
+
+The classes and attributes your own CSS can select to restyle the component, as explained in
+[your own CSS rules](https://shadleaf.dev/current/guides/adjustability.md#5-your-own-css-rules).
+
+Styling hooks of `<sl:checkbox>`.
+
+**Parts**
+
+| Class | Element |
+| --- | --- |
+| `.checkbox` | `<input>` |
+| `.checkbox-indeterminate-indicator` | `<svg>` |
+| `.checkbox-indicator` | `<svg>` |
+| `.checkbox-wrapper` | `<span>` |
+
+**States**
+
+| Selector | Values |
+| --- | --- |
+| `.checkbox[aria-invalid="…"]` | `true` |

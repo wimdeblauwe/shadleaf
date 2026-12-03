@@ -1,8 +1,11 @@
 # Chart
 
-> Recharts drawing bars, lines and areas from rows the controller puts in the model; labels and colours on the series, named Intl formats.
+> Bar, line and area charts drawn by Recharts from rows the controller puts in the model; for dashboards, reports and figures over time.
 
 Source: https://shadleaf.dev/current/components/chart/
+
+A bar, line or area chart, drawn in the browser by Recharts in the skin's look, from rows the controller puts in the
+model.
 
 **Example: Bar chart.** Two series side by side, in a card. The months are YearMonths: month-short writes the ticks (Jan), month the tooltip's label (January).
 
@@ -26,6 +29,18 @@ Source: https://shadleaf.dev/current/components/chart/
   </sl:card-footer>
 </sl:card>
 ```
+
+## When to use
+
+- Figures over time on a dashboard, such as visitors or revenue per month.
+- Comparing a few series, such as desktop against mobile.
+- A report with totals per category.
+
+Use something else for:
+
+- Exact values the user reads, sorts or compares: a [table](https://shadleaf.dev/current/components/table.md).
+- A single figure: a [card](https://shadleaf.dev/current/components/card.md) with the number in it.
+- Data per day of a month: a [month view](https://shadleaf.dev/current/components/month-view.md).
 
 ## Built from parts
 
@@ -267,9 +282,10 @@ keys follow what you see.
 ## With htmx
 
 - A chart that htmx swaps in draws itself; one it swaps out is cleaned up.
-- Before htmx saves a page for Back, the charts are put back to their skeletons, so the saved page holds none of the
-  inline styles Recharts sets (a strict Content-Security-Policy would report them when the page comes back). Back
-  draws them again.
+- Back asks the server for the page again, and the charts draw themselves. Where htmx saves pages for Back (htmx 2, or
+  htmx 4's `hx-history-cache` extension), the charts are put back to their skeletons first, so the saved page holds
+  none of the inline styles Recharts sets (a strict Content-Security-Policy would report them when the page comes
+  back); back draws them again.
 
 ## Left out
 
@@ -407,6 +423,60 @@ Attributes of `<sl:chart-area>`: One series of a `sl:chart`, drawn as a filled a
 | `fill-opacity` | *number* | `0.4` | The opacity of the fill, from 0 to 1. |
 
 Every prop can also be set from an expression: `th:key="${...}"`. Any other attribute passes through to the rendered element, and `class` is appended.
+
+## Styling hooks
+
+The classes and attributes your own CSS can select to restyle the component, as explained in
+[your own CSS rules](https://shadleaf.dev/current/guides/adjustability.md#5-your-own-css-rules).
+
+### sl:chart
+
+Styling hooks of `<sl:chart>`.
+
+**Parts**
+
+| Class | Element |
+| --- | --- |
+| `.chart` | `<sl-chart>` |
+| `.chart-skeleton` | `<div>` |
+
+**States**
+
+| Selector | Values |
+| --- | --- |
+| `.chart[data-ready]` | *present or absent* |
+
+### sl:chart-grid
+
+`sl:chart-grid` has no styling hooks of its own: style the components it renders or holds.
+
+### sl:chart-x-axis
+
+`sl:chart-x-axis` has no styling hooks of its own: style the components it renders or holds.
+
+### sl:chart-y-axis
+
+`sl:chart-y-axis` has no styling hooks of its own: style the components it renders or holds.
+
+### sl:chart-tooltip
+
+`sl:chart-tooltip` has no styling hooks of its own: style the components it renders or holds.
+
+### sl:chart-legend
+
+`sl:chart-legend` has no styling hooks of its own: style the components it renders or holds.
+
+### sl:chart-bar
+
+`sl:chart-bar` has no styling hooks of its own: style the components it renders or holds.
+
+### sl:chart-line
+
+`sl:chart-line` has no styling hooks of its own: style the components it renders or holds.
+
+### sl:chart-area
+
+`sl:chart-area` has no styling hooks of its own: style the components it renders or holds.
 
 ## JavaScript
 

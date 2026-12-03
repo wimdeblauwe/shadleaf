@@ -1,14 +1,25 @@
 # Spinner
 
-> A spinning icon that says something is loading.
+> A spinning icon that says something is loading; for a busy button or a part of the page that waits for the server.
 
 Source: https://shadleaf.dev/current/components/spinner/
+
+A spinning icon that tells the user something is loading, with a label for screen readers.
 
 **Example: Spinner.**
 
 ```html
 <sl:spinner/>
 ```
+
+## When to use
+
+- In a button while it saves (the button's `loading` does this for you).
+- In a part of the page that waits for an htmx response.
+
+Use something else for:
+
+- The shape of the content that is loading: a [skeleton](https://shadleaf.dev/current/components/skeleton.md).
 
 ## What it says
 
@@ -51,3 +62,22 @@ Attributes of `<sl:spinner>`: A spinning icon that says something is loading: a 
 | `size` | *number* | — | Width and height in pixels. Without it the spinner is 16 pixels, or sized by the surrounding component (as an icon in `sl:empty-media`). |
 
 Every prop can also be set from an expression: `th:size="${...}"`. Any other attribute passes through to the rendered element, and `class` is appended.
+
+## Styling hooks
+
+The classes and attributes your own CSS can select to restyle the component, as explained in
+[your own CSS rules](https://shadleaf.dev/current/guides/adjustability.md#5-your-own-css-rules).
+
+Styling hooks of `<sl:spinner>`.
+
+**Parts**
+
+| Class | Element |
+| --- | --- |
+| `.spinner` | `<svg>` |
+
+**States**
+
+| Selector | Values |
+| --- | --- |
+| `.spinner[data-icon-size="…"]` | `24`, `32` |

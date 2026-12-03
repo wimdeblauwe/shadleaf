@@ -1,8 +1,11 @@
 # Combobox
 
-> A searchable select on a real select element, bound with th:field; type to filter, choose one value or several as chips, and load the options from the server as you type.
+> A select the user types into to filter, bound with th:field; one value or several as chips, options from the server as the user types; for long lists such as customers, countries or tags.
 
 Source: https://shadleaf.dev/current/components/combobox/
+
+A select with a text input: the user types to filter the list, and picks one value, or several shown as chips. The
+options can come from the server as the user types.
 
 **Example: Combobox.** Type to filter the list; th:field marks the bound item.
 
@@ -18,6 +21,17 @@ Source: https://shadleaf.dev/current/components/combobox/
   </sl:combobox>
 </sl:field>
 ```
+
+## When to use
+
+- Picking from a long list, such as a country, a time zone or a customer.
+- Several values at once, such as tags or the members of a team.
+- A list too long to put in the page, searched on the server (`search-url`).
+
+Use something else for:
+
+- A short list people scan: a [select](https://shadleaf.dev/current/components/select.md).
+- The phone's own picker: a [native select](https://shadleaf.dev/current/components/select-native.md).
 
 ## Built from parts
 
@@ -437,7 +451,8 @@ has a key. The item under the pointer is highlighted.
 
 - A response that renders the form again with errors keeps the chosen values (`th:field` marks them).
 - A swap that replaces an open combobox leaves nothing open behind.
-- Back restores the combobox as htmx saved it; it builds its input and list again from the restored select.
+- Back renders the page again on the server, and the combobox builds its input and list again from the select (on
+  htmx 2, from the select htmx saved).
 - A combobox can trigger a request itself: `hx-get="/cities" hx-trigger="change" hx-target="#city-field"`. Options
   swapped into the select are picked up by the list.
 
@@ -500,6 +515,81 @@ Every prop can also be set from an expression: `th:label="${...}"`. Any other at
 Attributes of `<sl:combobox-separator>`: A line between items or groups of a `sl:combobox`: an `hr`. The list hides it while you type.
 
 `sl:combobox-separator` declares no props; every attribute passes through.
+
+## Styling hooks
+
+The classes and attributes your own CSS can select to restyle the component, as explained in
+[your own CSS rules](https://shadleaf.dev/current/guides/adjustability.md#5-your-own-css-rules).
+
+### sl:combobox
+
+Styling hooks of `<sl:combobox>`.
+
+**Parts**
+
+| Class | Element |
+| --- | --- |
+| `.combobox` | `<div>` |
+| `.combobox-chip` | `<span>` |
+| `.combobox-chip-remove` | `<button>` |
+| `.combobox-clear` | `<button>` |
+| `.combobox-content` | `<div>` |
+| `.combobox-control` | `<div>` |
+| `.combobox-empty` | `<div>` |
+| `.combobox-icon` | `<svg>` |
+| `.combobox-input` | `<input>` |
+| `.combobox-list` | `<div>` |
+| `.combobox-select` | `<select>` |
+| `.combobox-status` | `<div>` |
+| `.combobox-trigger` | `<button>` |
+
+**Props**
+
+| Prop | Selector | Values |
+| --- | --- | --- |
+| `multiple` | `.combobox[data-multiple="…"]`, `.combobox:not([data-multiple])` | `true`; `false` (default) |
+
+**States**
+
+| Selector | Values |
+| --- | --- |
+| `.combobox[data-enhanced]` | *present or absent* |
+| `.combobox-input[aria-expanded="…"]` | `false` |
+| `.combobox-select[aria-invalid="…"]` | `true` |
+| `.combobox-trigger[aria-expanded="…"]` | `false` |
+
+### sl:combobox-item
+
+Styling hooks of `<sl:combobox-item>`.
+
+**Parts**
+
+| Class | Element |
+| --- | --- |
+| `.combobox-item` | `<option>` |
+| `.combobox-item-indicator` | `<svg>` |
+
+**States**
+
+| Selector | Values |
+| --- | --- |
+| `.combobox-item[aria-disabled="…"]` | `true` |
+| `.combobox-item[aria-selected="…"]` | `true` |
+| `.combobox-item[data-active]` | *present or absent* |
+
+### sl:combobox-group
+
+`sl:combobox-group` has no styling hooks of its own: style the components it renders or holds.
+
+### sl:combobox-separator
+
+Styling hooks of `<sl:combobox-separator>`.
+
+**Parts**
+
+| Class | Element |
+| --- | --- |
+| `.combobox-separator` | `<hr>` |
 
 ## JavaScript
 

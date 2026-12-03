@@ -1,8 +1,11 @@
 # Month view
 
-> A month rendered on the server, with content of your own per day and a link per day; no picking.
+> A month rendered on the server, with content of your own per day and a link per day; for an agenda, a booking overview or orders per day.
 
 Source: https://shadleaf.dev/current/components/month-view/
+
+A month rendered on the server, with your own content in every day and a link to each day. It shows data; it picks no
+dates.
 
 **Example: Month view.** Each day shows its events from the model and links to the day's agenda.
 
@@ -13,6 +16,17 @@ Source: https://shadleaf.dev/current/components/month-view/
   </sl:slot>
 </sl:month-view>
 ```
+
+## When to use
+
+- An agenda, or a calendar of events.
+- An overview of bookings or availability.
+- Figures per day, such as orders or hours worked.
+
+Use something else for:
+
+- A date picked in a form: a [calendar](https://shadleaf.dev/current/components/calendar.md) or a [date picker](https://shadleaf.dev/current/components/date-picker.md).
+- Figures over time as a graph: a [chart](https://shadleaf.dev/current/components/chart.md).
 
 ## Content per day
 
@@ -131,7 +145,7 @@ day: 0 is Sunday, 1 Monday, up to 6. `show-week-number` adds a column with the w
 
 ## With htmx
 
-The month links are plain links, so `hx-boost` on the page, or `hx-get` with `hx-target` and `hx-select` on a
+The month links are plain links, so a boosted page (`hx-boost:inherited="true"` on the body), or `hx-get` with `hx-target` and `hx-select` on a
 container around the month view, swaps the next month in. The controller renders the same page; nothing in the month
 view needs JavaScript.
 
@@ -159,3 +173,44 @@ Attributes of `<sl:month-view>`: A month to look at, rendered on the server: eac
 | `week-starts-on` | *number* | — | The first day of the week: 0 is Sunday, 1 Monday, up to 6. By default the page's locale decides. |
 
 Every prop can also be set from an expression: `th:month="${...}"`. Any other attribute passes through to the rendered element, and `class` is appended.
+
+## Styling hooks
+
+The classes and attributes your own CSS can select to restyle the component, as explained in
+[your own CSS rules](https://shadleaf.dev/current/guides/adjustability.md#5-your-own-css-rules).
+
+Styling hooks of `<sl:month-view>`.
+
+**Parts**
+
+| Class | Element |
+| --- | --- |
+| `.month-view` | `<div>` |
+| `.month-view-caption` | `<caption>` |
+| `.month-view-day` | `<td>` |
+| `.month-view-day-body` | `<div>` |
+| `.month-view-day-content` | `<div>` |
+| `.month-view-day-link` | `<a>` |
+| `.month-view-day-number` | `<span>` |
+| `.month-view-grid` | `<table>` |
+| `.month-view-nav` | `<div>` |
+| `.month-view-nav-button` | `<a>` |
+| `.month-view-week-number` | `<th>` |
+| `.month-view-week-number-header` | `<th>` |
+| `.month-view-weekday` | `<th>` |
+
+**Props**
+
+| Prop | Selector | Values |
+| --- | --- | --- |
+| `nav-size` | `.month-view[data-nav-size="…"]`, `.month-view:not([data-nav-size])` | `icon-xs`, `icon-sm`, `icon`, `icon-lg`; `default` (default) |
+
+**States**
+
+| Selector | Values |
+| --- | --- |
+| `.month-view-day[data-hidden="…"]` | `true` |
+| `.month-view-day[data-outside="…"]` | `true` |
+| `.month-view-day[data-today="…"]` | `true` |
+| `.month-view-day-body[aria-current="…"]` | `date` |
+| `.month-view-day-link[aria-current="…"]` | `date` |

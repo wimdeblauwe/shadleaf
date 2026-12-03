@@ -1,14 +1,26 @@
 # Separator
 
-> A thin line between content.
+> A thin line between content; for dividing the sections of a page, a card or a toolbar.
 
 Source: https://shadleaf.dev/current/components/separator/
+
+A thin horizontal or vertical line between pieces of content.
 
 **Example: Separator.**
 
 ```html
 <sl:separator/>
 ```
+
+## When to use
+
+- Between the sections of a page, a card or a panel.
+- Between groups of buttons or links in a toolbar or a header (vertical).
+
+Use something else for:
+
+- Between the items of a list: the [item separator](https://shadleaf.dev/current/components/item.md#group).
+- Between the groups of a menu or a select: the separator part of that component.
 
 ## Vertical
 
@@ -48,3 +60,22 @@ Attributes of `<sl:separator>`: A thin line between content. A vertical one stre
 | `decorative` | *boolean* | `true` | Hide the line from assistive technology, as most separators only draw a line. With `decorative="false"` it is announced as a separator, for one that divides content into groups. |
 
 Every prop can also be set from an expression: `th:orientation="${...}"`. Any other attribute passes through to the rendered element, and `class` is appended.
+
+## Styling hooks
+
+The classes and attributes your own CSS can select to restyle the component, as explained in
+[your own CSS rules](https://shadleaf.dev/current/guides/adjustability.md#5-your-own-css-rules).
+
+Styling hooks of `<sl:separator>`.
+
+**Parts**
+
+| Class | Element |
+| --- | --- |
+| `.separator` | `<div>` |
+
+**Props**
+
+| Prop | Selector | Values |
+| --- | --- | --- |
+| `orientation` | `.separator[data-orientation="…"]`, `.separator:not([data-orientation])` | `vertical`; `horizontal` (default) |

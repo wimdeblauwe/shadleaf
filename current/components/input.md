@@ -1,8 +1,11 @@
 # Input
 
-> A text input, bound to a form field with th:field.
+> A text input, bound to a form field with th:field; for names, email addresses, numbers, passwords and other one-line values.
 
 Source: https://shadleaf.dev/current/components/input/
+
+A one-line text input in the skin's look, bound to a form field. Every HTML type works: text, email, number, password,
+search, date.
 
 **Example: Input.**
 
@@ -10,6 +13,18 @@ Source: https://shadleaf.dev/current/components/input/
 <sl:label for="email">Email</sl:label>
 <sl:input type="email" th:field="*{email}" placeholder="you@example.com"/>
 ```
+
+## When to use
+
+- Names, email addresses, numbers and other short values in a form.
+- A search field above a table.
+- A field the server validates as the user types, with htmx.
+
+Use something else for:
+
+- Several lines of text: a [textarea](https://shadleaf.dev/current/components/textarea.md).
+- Icons, text or buttons inside the field: an [input group](https://shadleaf.dev/current/components/input-group.md).
+- A date picked from a calendar: a [date picker](https://shadleaf.dev/current/components/date-picker.md).
 
 ## Binding to a form field
 
@@ -106,3 +121,22 @@ Attributes of `<sl:input>`: A text input. Every attribute that is not a prop (`t
 | `type` | `text`, `email`, `password`, `number`, `search`, `tel`, `url`, `date`, `datetime-local`, `month`, `week`, `time`, `file` | `text` | Type of the input. Checkboxes and radio buttons have components of their own. |
 
 Every prop can also be set from an expression: `th:type="${...}"`. Any other attribute passes through to the rendered element, and `class` is appended.
+
+## Styling hooks
+
+The classes and attributes your own CSS can select to restyle the component, as explained in
+[your own CSS rules](https://shadleaf.dev/current/guides/adjustability.md#5-your-own-css-rules).
+
+Styling hooks of `<sl:input>`.
+
+**Parts**
+
+| Class | Element |
+| --- | --- |
+| `.input` | `<input>` |
+
+**States**
+
+| Selector | Values |
+| --- | --- |
+| `.input[aria-invalid="…"]` | `true` |

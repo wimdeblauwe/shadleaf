@@ -1,8 +1,11 @@
 # Attachment
 
-> A file or an image attached to a message, a form or a record, with its name, its size or state, and actions.
+> A file or an image attached to a message, a form or a record, with its name, its size or state, and actions; for the documents on a record or the files of an upload.
 
 Source: https://shadleaf.dev/current/components/attachment/
+
+A small card for one file: an icon or a thumbnail, its name, its size or upload state, and actions such as download or
+remove. It shows a file; it uploads nothing.
 
 **Example: Attachment.**
 
@@ -18,6 +21,17 @@ Source: https://shadleaf.dev/current/components/attachment/
   </sl:attachment-actions>
 </sl:attachment>
 ```
+
+## When to use
+
+- The documents on a customer's or an order's page, with a Download action.
+- The files attached to a message or a comment.
+- The list of files under a file upload, with their progress or errors.
+
+Use something else for:
+
+- Picking and uploading files: a [file upload](https://shadleaf.dev/current/components/file-upload.md), which uses attachments for its list.
+- A row about something other than a file: an [item](https://shadleaf.dev/current/components/item.md).
 
 ## Built from parts
 
@@ -424,3 +438,124 @@ Attributes of `<sl:attachment-group>`: A row of `sl:attachment`s that scrolls si
 | `label` | *string* | — | Accessible name of the group. With it the group is a named group (`role="group"`). A row then takes keyboard focus, so the arrow keys scroll it: for a row of attachments that have no actions or trigger. A grid does not scroll, so it takes no focus. |
 
 Every prop can also be set from an expression: `th:layout="${...}"`. Any other attribute passes through to the rendered element, and `class` is appended.
+
+## Styling hooks
+
+The classes and attributes your own CSS can select to restyle the component, as explained in
+[your own CSS rules](https://shadleaf.dev/current/guides/adjustability.md#5-your-own-css-rules).
+
+### sl:attachment
+
+Styling hooks of `<sl:attachment>`.
+
+**Parts**
+
+| Class | Element |
+| --- | --- |
+| `.attachment` | `<div>` |
+
+**Props**
+
+| Prop | Selector | Values |
+| --- | --- | --- |
+| `orientation` | `.attachment[data-orientation="…"]`, `.attachment:not([data-orientation])` | `vertical`; `horizontal` (default) |
+| `size` | `.attachment[data-size="…"]`, `.attachment:not([data-size])` | `sm`, `xs`; `default` (default) |
+| `state` | `.attachment[data-state="…"]`, `.attachment:not([data-state])` | `idle`, `uploading`, `processing`, `error`; `done` (default) |
+
+**States**
+
+| Selector | Values |
+| --- | --- |
+| `.attachment[data-width="…"]` | `full` |
+
+### sl:attachment-media
+
+Styling hooks of `<sl:attachment-media>`.
+
+**Parts**
+
+| Class | Element |
+| --- | --- |
+| `.attachment-media` | `<div>` |
+
+**Props**
+
+| Prop | Selector | Values |
+| --- | --- | --- |
+| `variant` | `.attachment-media[data-variant="…"]`, `.attachment-media:not([data-variant])` | `image`; `icon` (default) |
+
+### sl:attachment-content
+
+Styling hooks of `<sl:attachment-content>`.
+
+**Parts**
+
+| Class | Element |
+| --- | --- |
+| `.attachment-content` | `<div>` |
+
+### sl:attachment-title
+
+Styling hooks of `<sl:attachment-title>`.
+
+**Parts**
+
+| Class | Element |
+| --- | --- |
+| `.attachment-title` | `<span>` |
+
+### sl:attachment-description
+
+Styling hooks of `<sl:attachment-description>`.
+
+**Parts**
+
+| Class | Element |
+| --- | --- |
+| `.attachment-description` | `<span>` |
+
+### sl:attachment-actions
+
+Styling hooks of `<sl:attachment-actions>`.
+
+**Parts**
+
+| Class | Element |
+| --- | --- |
+| `.attachment-actions` | `<div>` |
+
+### sl:attachment-action
+
+Styling hooks of `<sl:attachment-action>`.
+
+**Parts**
+
+| Class | Element |
+| --- | --- |
+| `.attachment-action` | `<a>`, `<button>` |
+
+### sl:attachment-trigger
+
+Styling hooks of `<sl:attachment-trigger>`.
+
+**Parts**
+
+| Class | Element |
+| --- | --- |
+| `.attachment-trigger` | `<a>`, `<button>` |
+
+### sl:attachment-group
+
+Styling hooks of `<sl:attachment-group>`.
+
+**Parts**
+
+| Class | Element |
+| --- | --- |
+| `.attachment-group` | `<div>` |
+
+**Props**
+
+| Prop | Selector | Values |
+| --- | --- | --- |
+| `layout` | `.attachment-group[data-layout="…"]`, `.attachment-group:not([data-layout])` | `grid`; `row` (default) |

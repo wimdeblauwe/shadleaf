@@ -1,8 +1,11 @@
 # Dialog
 
-> A modal window over the page, on the native dialog element.
+> A modal window over the page, on the native dialog element; for a short form, details or a step the user finishes before going back to the page.
 
 Source: https://shadleaf.dev/current/components/dialog/
+
+A window over the page that the user deals with before going back to it; the page behind it is inert. It can hold a form
+that the server renders and htmx swaps in.
 
 **Example: Dialog.** A form in a dialog. The form wraps the dialog, so the submit button in its footer submits it.
 
@@ -33,6 +36,18 @@ Source: https://shadleaf.dev/current/components/dialog/
   </sl:dialog>
 </form>
 ```
+
+## When to use
+
+- Creating or editing something with a short form, such as a new project.
+- The details of a row, loaded when the dialog opens.
+- A step that needs the user's attention, such as inviting a member.
+
+Use something else for:
+
+- A confirmation the user must answer: an [alert dialog](https://shadleaf.dev/current/components/alert-dialog.md).
+- Filters, settings or a row's details beside the page: a [sheet](https://shadleaf.dev/current/components/sheet.md).
+- Something small next to its button that leaves the page usable: a [popover](https://shadleaf.dev/current/components/popover.md).
 
 ## Built from parts
 
@@ -159,18 +174,20 @@ public String update(@PathVariable long id, @Valid @ModelAttribute("member") Edi
 }
 ```
 
-htmx fires `sl-dialog-close` on the form that made the request; the event bubbles up to the dialog, which closes, and
-focus returns to the button that fetched it. When the response then replaces that button, as the new row does here,
-give the button an id (`th:id="|edit-member-${member.id}|"`): htmx moves focus to the element with the same id after a
-swap. Without one, focus falls back to the top of the page. Use `HX-Trigger`, not `HX-Trigger-After-Swap` or `-After-Settle`: those
-fire after the swap, when the element that made the request may be gone.
+The `sl-dialog-close` event in `HX-Trigger` is for the form that made the request, inside the dialog. htmx dispatches
+it after the swap, but the dialog closes when the swap starts, and focus returns to the button that fetched it: the
+page behind a modal dialog is inert, and htmx could otherwise neither keep the focus on an element it replaces nor
+focus an `autofocus` element in the answer. When the response replaces that button, as the new row does here, give the
+button an id (`th:id="|edit-member-${member.id}|"`): htmx moves focus to the element with the same id after a swap.
+Without one, focus falls back to the top of the page.
 
 `open` needs Alpine (on by default: see [Alpine](https://shadleaf.dev/current/guides/alpine.md)); the browser has no attribute that opens a
 dialog as a modal. A dialog removed from the page while it is open, by any swap, takes its backdrop and the page's
-inertness with it. Before htmx 2 saves a page in its history cache (`hx-push-url`, `hx-boost`), open dialogs close, so
-the back button never brings one back; htmx 4 keeps no cache, and loads the page again. The examples on this page are
-htmx 2; what changes on htmx 4 (the `HX-Trigger` timing, the `null` detail, error answers) is in
-[htmx 2 and htmx 4](https://shadleaf.dev/current/guides/htmx.md#htmx-2-and-htmx-4).
+inertness with it. Back and forward never bring one back open: htmx asks the server for the page again. Use htmx 4.0.1
+or later: 4.0.0 throws on the `null` detail htmx-spring-boot sends for `sl-dialog-close` next to a toast (see
+[Loading htmx](https://shadleaf.dev/current/guides/htmx.md#loading-htmx)). On htmx 2, which dispatches `HX-Trigger` before the swap and keeps
+snapshots (open dialogs close before it saves one), the examples work as they are: see
+[Still using htmx 2?](https://shadleaf.dev/current/guides/htmx.md#still-using-htmx-2).
 
 ## Loaded into the dialog: a body
 
@@ -245,9 +262,10 @@ The message is "Something went wrong. Please try again." (`sl.dialog.error` in y
 
 Validation errors are no failure: return the form with its errors and a success status, as above.
 
-The body works with htmx 2 and htmx 4. htmx 4 swaps an error answer in by default; the body stops that for the
-requests into it, so the error shows above the content, as with htmx 2. An `hx-status` attribute on the element that
-sends the request, or an `HX-Reswap` header, still decides otherwise. See [htmx 2 and htmx 4](https://shadleaf.dev/current/guides/htmx.md#htmx-2-and-htmx-4).
+htmx swaps an error answer in by default; the body stops that for the requests into it, so the error shows above the
+content. An `hx-status` attribute on the element that sends the request, or an `HX-Reswap` header, still decides
+otherwise. The body works on htmx 2 as well, which leaves error answers alone anyway: see
+[Still using htmx 2?](https://shadleaf.dev/current/guides/htmx.md#still-using-htmx-2).
 
 ## Width
 
@@ -321,6 +339,82 @@ Attributes of `<sl:dialog-footer>`: The bottom of a `sl:dialog`, for its actions
 | `show-close-button` | *boolean* | — | An outline "Close" button after the other actions. |
 
 Every prop can also be set from an expression: `th:show-close-button="${...}"`. Any other attribute passes through to the rendered element, and `class` is appended.
+
+## Styling hooks
+
+The classes and attributes your own CSS can select to restyle the component, as explained in
+[your own CSS rules](https://shadleaf.dev/current/guides/adjustability.md#5-your-own-css-rules).
+
+### sl:dialog
+
+Styling hooks of `<sl:dialog>`.
+
+**Parts**
+
+| Class | Element |
+| --- | --- |
+| `.dialog` | `<dialog>` |
+| `.dialog-close` | `<button>` |
+
+### sl:dialog-header
+
+Styling hooks of `<sl:dialog-header>`.
+
+**Parts**
+
+| Class | Element |
+| --- | --- |
+| `.dialog-header` | `<div>` |
+
+### sl:dialog-title
+
+Styling hooks of `<sl:dialog-title>`.
+
+**Parts**
+
+| Class | Element |
+| --- | --- |
+| `.dialog-title` | `<div>` |
+
+### sl:dialog-description
+
+Styling hooks of `<sl:dialog-description>`.
+
+**Parts**
+
+| Class | Element |
+| --- | --- |
+| `.dialog-description` | `<div>` |
+
+### sl:dialog-body
+
+Styling hooks of `<sl:dialog-body>`.
+
+**Parts**
+
+| Class | Element |
+| --- | --- |
+| `.dialog-body` | `<div>` |
+| `.dialog-body-content` | `<div>` |
+| `.dialog-body-error` | `<div>` |
+| `.dialog-body-loading` | `<div>` |
+| `.dialog-body-spinner` | `<svg>` |
+
+**States**
+
+| Selector | Values |
+| --- | --- |
+| `.dialog-body[data-loading="…"]` | `true` |
+
+### sl:dialog-footer
+
+Styling hooks of `<sl:dialog-footer>`.
+
+**Parts**
+
+| Class | Element |
+| --- | --- |
+| `.dialog-footer` | `<div>` |
 
 ## JavaScript
 

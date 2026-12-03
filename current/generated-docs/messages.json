@@ -33,6 +33,14 @@
     "comment" : null,
     "text" : "Close"
   }, {
+    "key" : "sl.code-block.copy",
+    "comment" : null,
+    "text" : "Copy"
+  }, {
+    "key" : "sl.code-block.copied",
+    "comment" : null,
+    "text" : "Copied"
+  }, {
     "key" : "sl.theme-toggle.label",
     "comment" : null,
     "text" : "Theme"

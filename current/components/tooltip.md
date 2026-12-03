@@ -1,8 +1,11 @@
 # Tooltip
 
-> A short text that shows while the pointer rests on an element or the keyboard focuses it.
+> A short text that shows while the pointer rests on an element or the keyboard focuses it; for the name of an icon button or a keyboard shortcut.
 
 Source: https://shadleaf.dev/current/components/tooltip/
+
+A short text that appears while the pointer rests on an element or the keyboard focuses it, and disappears when they
+leave. It explains the element; it holds no links or buttons, and nobody on a touch screen sees it.
 
 **Example: Tooltip.** Shows while the pointer rests on the button, and at once when the keyboard focuses it.
 
@@ -12,6 +15,17 @@ Source: https://shadleaf.dev/current/components/tooltip/
   <sl:tooltip-content>Add to library</sl:tooltip-content>
 </sl:tooltip>
 ```
+
+## When to use
+
+- The name of an icon-only button in a toolbar, a table row or a collapsed sidebar.
+- The keyboard shortcut of an action, such as "Save (Ctrl S)".
+- A short explanation of a value or an abbreviation, when the page also makes it clear some other way.
+
+Use something else for:
+
+- Content with links, buttons or a form, or that must work on a touch screen: a [popover](https://shadleaf.dev/current/components/popover.md).
+- Why a button is disabled, or an error: text next to it, which everyone sees.
 
 ## Usage
 
@@ -139,6 +153,45 @@ Attributes of `<sl:tooltip-content>`: The text of a `sl:tooltip` (`role="tooltip
 | `align` | `start`, `center`, `end` | `center` | How it lines up with the trigger along that side. |
 
 Every prop can also be set from an expression: `th:side="${...}"`. Any other attribute passes through to the rendered element, and `class` is appended.
+
+## Styling hooks
+
+The classes and attributes your own CSS can select to restyle the component, as explained in
+[your own CSS rules](https://shadleaf.dev/current/guides/adjustability.md#5-your-own-css-rules).
+
+### sl:tooltip
+
+Styling hooks of `<sl:tooltip>`.
+
+**Parts**
+
+| Class | Element |
+| --- | --- |
+| `.tooltip` | `<span>` |
+| `.tooltip-arrow` | `<span>` |
+
+### sl:tooltip-content
+
+Styling hooks of `<sl:tooltip-content>`.
+
+**Parts**
+
+| Class | Element |
+| --- | --- |
+| `.tooltip-content` | `<span>` |
+
+**Props**
+
+| Prop | Selector | Values |
+| --- | --- | --- |
+| `align` | `.tooltip-content[data-align="…"]`, `.tooltip-content:not([data-align])` | `start`, `end`; `center` (default) |
+| `side` | `.tooltip-content[data-side="…"]`, `.tooltip-content:not([data-side])` | `right`, `bottom`, `left`; `top` (default) |
+
+**States**
+
+| Selector | Values |
+| --- | --- |
+| `.tooltip-content[data-placed="…"]` | `bottom`, `left`, `right`, `top` |
 
 ## JavaScript
 

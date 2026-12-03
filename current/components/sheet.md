@@ -1,8 +1,10 @@
 # Sheet
 
-> A dialog that slides in from an edge of the screen.
+> A dialog that slides in from an edge of the screen; for filters, settings or the details of a row beside the page.
 
 Source: https://shadleaf.dev/current/components/sheet/
+
+A dialog that slides in from an edge of the screen, for content that complements the page.
 
 **Example: Sheet.** A form in a sheet. The form wraps the sheet, so the submit button in its footer submits it.
 
@@ -32,6 +34,17 @@ Source: https://shadleaf.dev/current/components/sheet/
   </sl:sheet>
 </form>
 ```
+
+## When to use
+
+- Filters for a list or a table.
+- The details, or the edit form, of a table row.
+- Settings or a cart on the side of the page.
+
+Use something else for:
+
+- A form in the middle of the screen: a [dialog](https://shadleaf.dev/current/components/dialog.md).
+- Something small next to its button: a [popover](https://shadleaf.dev/current/components/popover.md).
 
 ## Built from parts
 
@@ -317,13 +330,10 @@ public String update(@PathVariable long id, @Valid @ModelAttribute("memberForm")
 }
 ```
 
-htmx fires `sl-dialog-close` on the form, inside the sheet, which closes; the focus returns to the Edit button. Give
-that button an id if the row is replaced, so htmx puts the focus back on the new one (see
+`sl-dialog-close` is for the form, inside the sheet, which closes when the swap starts; the focus returns to the Edit
+button. Give that button an id if the row is replaced, so htmx puts the focus back on the new one (see
 [Dialog](https://shadleaf.dev/current/components/dialog.md#rendered-by-the-server-htmx)). A failed save (an error status) shows the error in the sheet and
-keeps what was typed.
-
-The example is htmx 2. On htmx 4 the same markup works, with the changes in
-[htmx 2 and htmx 4](https://shadleaf.dev/current/guides/htmx.md#htmx-2-and-htmx-4).
+keeps what was typed. On htmx 2 the same markup works: see [Still using htmx 2?](https://shadleaf.dev/current/guides/htmx.md#still-using-htmx-2).
 
 ## Width
 
@@ -399,6 +409,88 @@ Attributes of `<sl:sheet-footer>`: The bottom of a `sl:sheet`, for its actions, 
 | `show-close-button` | *boolean* | — | An outline "Close" button after the other actions. |
 
 Every prop can also be set from an expression: `th:show-close-button="${...}"`. Any other attribute passes through to the rendered element, and `class` is appended.
+
+## Styling hooks
+
+The classes and attributes your own CSS can select to restyle the component, as explained in
+[your own CSS rules](https://shadleaf.dev/current/guides/adjustability.md#5-your-own-css-rules).
+
+### sl:sheet
+
+Styling hooks of `<sl:sheet>`.
+
+**Parts**
+
+| Class | Element |
+| --- | --- |
+| `.sheet` | `<dialog>` |
+| `.sheet-close` | `<button>` |
+
+**Props**
+
+| Prop | Selector | Values |
+| --- | --- | --- |
+| `side` | `.sheet[data-side="…"]`, `.sheet:not([data-side])` | `top`, `bottom`, `left`; `right` (default) |
+
+### sl:sheet-header
+
+Styling hooks of `<sl:sheet-header>`.
+
+**Parts**
+
+| Class | Element |
+| --- | --- |
+| `.sheet-header` | `<div>` |
+
+### sl:sheet-title
+
+Styling hooks of `<sl:sheet-title>`.
+
+**Parts**
+
+| Class | Element |
+| --- | --- |
+| `.sheet-title` | `<div>` |
+
+### sl:sheet-description
+
+Styling hooks of `<sl:sheet-description>`.
+
+**Parts**
+
+| Class | Element |
+| --- | --- |
+| `.sheet-description` | `<div>` |
+
+### sl:sheet-body
+
+Styling hooks of `<sl:sheet-body>`.
+
+**Parts**
+
+| Class | Element |
+| --- | --- |
+| `.sheet-body` | `<div>` |
+| `.sheet-body-content` | `<div>` |
+| `.sheet-body-error` | `<div>` |
+| `.sheet-body-loading` | `<div>` |
+| `.sheet-body-spinner` | `<svg>` |
+
+**States**
+
+| Selector | Values |
+| --- | --- |
+| `.sheet-body[data-loading="…"]` | `true` |
+
+### sl:sheet-footer
+
+Styling hooks of `<sl:sheet-footer>`.
+
+**Parts**
+
+| Class | Element |
+| --- | --- |
+| `.sheet-footer` | `<div>` |
 
 ## JavaScript
 

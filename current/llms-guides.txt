@@ -2,7 +2,7 @@
 
 > Getting started with Shadleaf, its conventions, the layouts and the guides.
 
-Shadleaf 1.1.0.
+Shadleaf 1.2.0.
 
 ## Shadleaf
 
@@ -31,16 +31,12 @@ fragments in your layout's `<head>`, and write `<sl:button>`:
   [token overrides](guides/adjustability/#3-token-overrides).
 - **Declared props.** A typo such as `variant="destructve"` fails with the legal values, and an icon-only button
   without an `aria-label` fails too, instead of shipping.
-- **Adjustable in five steps**, from a prop to owning the template yourself: see
+- **Adjustable in six steps**, from a prop to owning the template yourself: see
   [the adjustability ladder](guides/adjustability/).
 - **Works under a strict Content-Security-Policy**, with no `'unsafe-inline'`: see [CSP](guides/csp/).
 
 Every preview on this site is rendered by the library itself, from the build that produced these pages, so it shows
 exactly the markup your application gets.
-
-> **Caution: Pre-release**
->
-> Before 1.0, the rendered markup, class names and `data-*` attributes can change between versions.
 
 ---
 
@@ -61,7 +57,7 @@ Add the dependency to your `pom.xml` of your Spring Boot with Thymeleaf applicat
 <dependency>
   <groupId>io.github.wimdeblauwe</groupId>
   <artifactId>shadleaf-spring-boot-starter</artifactId>
-  <version>1.1.0</version>
+  <version>1.2.0</version>
 </dependency>
 ```
 
@@ -108,19 +104,40 @@ Add a component to your Thymeleaf template:
 ```
 
 See the [Components](https://shadleaf.dev/current/components.md) section for all available components and their attributes.
-There are also [Layouts](https://shadleaf.dev/current/layouts.md) with whole page layouts to copy.
 
-### Configuration
+### Next steps
 
-| Property                       | Default      |                                                                                                                                                                                  |
-|--------------------------------|--------------|----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| `shadleaf.skin`                | `vega`       | The visual identity; see [Skin](https://shadleaf.dev/current/guides/adjustability.md#4-skin) for the list.                                                                                                   |
-| `shadleaf.assets.variant`      | `standalone` | `embedded` leaves out Tailwind's reset, for applications that compile Tailwind themselves.                                                                                       |
-| `shadleaf.assets.alpine`       | `bundled`    | Where Alpine.js comes from: `bundled`, `csp` or `external`; see [Alpine.js](https://shadleaf.dev/current/guides/alpine.md).                                                                                  |
-| `shadleaf.csp.nonce-attribute` | `cspNonce`   | The request attribute holding a CSP nonce for the theme script.                                                                                                                  |
-| `shadleaf.security.login-url`  | `/login`     | Where the user menu's Sign in link goes; `/oauth2/authorization/<id>` with one OAuth2 login client. See [Spring Security](https://shadleaf.dev/current/guides/spring-security.md#sign-in-and-sign-out-urls). |
-| `shadleaf.security.logout-url` | `/logout`    | Where the user menu's sign-out form posts to; see [Spring Security](https://shadleaf.dev/current/guides/spring-security.md#sign-in-and-sign-out-urls).                                                       |
-| `shadleaf.dev.web-types-file`  |              | Writes IDE metadata for your components; see [IDE completion](https://shadleaf.dev/current/ide-completion.md).                                                                                               |
+Build your pages:
+
+- [Layouts](https://shadleaf.dev/current/layouts.md): whole page layouts to copy, with a sidebar or a header, as the starting point of your
+  application.
+- [Forms with htmx](https://shadleaf.dev/current/guides/forms-htmx.md): post a form and get it back with its errors, without a page load.
+- [Tables with htmx](https://shadleaf.dev/current/guides/tables-htmx.md): search, sort and page a server-side table.
+- [Error handling](https://shadleaf.dev/current/guides/error-handling.md): error pages and error toasts built from Shadleaf components.
+
+Make it your own:
+
+- [The adjustability ladder](https://shadleaf.dev/current/guides/adjustability.md): from a prop to a skin to owning a component's template.
+- [Translating](https://shadleaf.dev/current/guides/translating.md): the components' built-in texts in your users' languages.
+
+Fit it into your application:
+
+- [Spring Security](https://shadleaf.dev/current/guides/spring-security.md) and [Signing in with OAuth2](https://shadleaf.dev/current/guides/oauth2.md): the signed-in user
+  and the user menu.
+- [Content-Security-Policy](https://shadleaf.dev/current/guides/csp.md), [htmx](https://shadleaf.dev/current/guides/htmx.md), [Tailwind CSS](https://shadleaf.dev/current/guides/tailwind.md) and
+  [Alpine.js](https://shadleaf.dev/current/guides/alpine.md).
+- [Configuration](https://shadleaf.dev/current/configuration.md): every `shadleaf.*` property in one table.
+
+Work faster:
+
+- [IDE completion](https://shadleaf.dev/current/ide-completion.md) for `sl:*` tags in IntelliJ IDEA and WebStorm.
+- [Coding agents](https://shadleaf.dev/current/coding-agents.md): point Claude Code, Cursor or Copilot at these docs.
+- Know shadcn/ui already? [Coming from shadcn/ui](https://shadleaf.dev/current/coming-from-shadcn.md) lists what differs.
+
+### Is Shadleaf right for your project?
+
+Still deciding? [Compared with other libraries](https://shadleaf.dev/current/compared.md) sets Shadleaf next to daisyUI, Flowbite, Basecoat, Vaadin
+and others, and says when another one is the better choice.
 
 ---
 
@@ -141,7 +158,8 @@ for accessibility.
 - **Names.** The component and part names map one to one (`CardHeader` is `<sl:card-header>`), and so do the variant
   and size names (`variant="outline" size="sm"`). Porting an example is mostly a matter of renaming tags.
 - **Theme.** The colour tokens are shadcn's, verbatim: a theme from tweakcn or the shadcn theme generator drops in
-  unchanged.
+  unchanged. Shadleaf adds status colours, `--success`, `--info` and `--warning` next to `--destructive`, with defaults
+  for light and dark mode, so a theme without them still works (see [Toast](https://shadleaf.dev/current/components/toast.md#rich-colours)).
 - **Styles.** The skins are shadcn's styles, all eight of them: `shadleaf.skin=vega` (the default), `nova`, `maia`,
   `lyra`, `mira`, `luma`, `sera` and `rhea`; [Skin](https://shadleaf.dev/current/guides/adjustability.md#4-skin) lists them. One more is
   Shadleaf's own: `sketch`, which looks hand-drawn, for mockups.
@@ -228,6 +246,12 @@ shadcn's `Alert` always has `role="alert"`, so a screen reader interrupts the us
 the page when it loads, where that interruption helps nobody. Add `role="alert"` yourself when an alert appears later,
 for example in an htmx response. See [Alert](https://shadleaf.dev/current/components/alert.md).
 
+#### Alert status variants
+
+Next to `default` and `destructive`, `<sl:alert>` has three variants shadcn does not have: `success`, `info` and
+`warning`, coloured as the destructive alert in the status colours. See
+[Alert](https://shadleaf.dev/current/components/alert.md#status-variants).
+
 #### Rendering fails without an accessible name
 
 Rendering fails when a component that needs an accessible name has none, such as an icon-only button without an
@@ -242,7 +266,8 @@ so they swap on a right-to-left page.
 
 The rendered markup uses class names (`class="card-header"`) where shadcn uses `data-slot="card-header"`, and a
 `data-variant` or `data-size` attribute only when the value is not the default. It matters only if you port CSS written
-against shadcn's markup.
+against shadcn's markup: select `.card-header` where it selects `[data-slot=card-header]`. Every component's page
+lists the classes and attributes your CSS can rely on under its attribute table.
 
 ### Overlays
 
@@ -565,6 +590,8 @@ no JavaScript. That changes a few things:
 - No `open`/`onOpenChange` on a collapsible: `open` renders it open, and the browser's `toggle` event reports changes.
 - A collapsible's trigger in shadcn's examples turns its icon with `group-data-[state=open]:rotate-90`; without
   utility classes, write `.collapsible[open] > .collapsible-trigger svg { rotate: 90deg; }` in your CSS.
+- shadcn's basic example (a full-width ghost trigger with a chevron that turns, a muted panel while open) is
+  `<sl:collapsible variant="panel">`, a variant shadcn's collapsible does not have; the chevron comes with it.
 
 See [Accordion](https://shadleaf.dev/current/components/accordion.md) and [Collapsible](https://shadleaf.dev/current/components/collapsible.md).
 
@@ -705,6 +732,28 @@ The parts and props are shadcn's.
 
 See [Attachment](https://shadleaf.dev/current/components/attachment.md).
 
+#### Item
+
+The parts and props are shadcn's.
+
+- `<Item render={<a href="..." />}>` (`asChild` in the Radix version) is `<sl:item as="a" th:href="...">`.
+- shadcn's group has `role="list"` but leaves the items without a role, so you add `role="listitem"` yourself. In
+  `<sl:item-group>` every item is a list item: a `div` item takes the role, and a link item is wrapped in a `div` with
+  it, because `role="listitem"` on the link would take away its link role.
+- shadcn's header example builds a grid with utility classes; `<sl:item-group layout="grid">` is that grid, its
+  columns from the skin.
+- shadcn's group keeps its gap when it holds `ItemSeparator`s, which adds the separator's margins to it: three times
+  the space of a group without them. A Shadleaf group with separators drops its gap, so the separator's margins are the
+  space between the items.
+- An image in `<sl:item-header>` is cropped to a square with the media's radius, where shadcn's example styles it with
+  classes.
+- `<sl:item-title level="3">` is announced as a heading, as the card's title. Without a `level` it is plain text, as
+  in shadcn.
+- The description of a muted item, and of a link item on hover, uses the legible muted colour (see
+  [Contrast](#contrast)). Under Windows' high-contrast mode a focused link item gets an outline.
+
+See [Item](https://shadleaf.dev/current/components/item.md).
+
 #### Avatar
 
 shadcn's avatar renders the image only once it has loaded in the browser, and the fallback until then. Shadleaf
@@ -727,6 +776,9 @@ name. With one, it is announced as a single image with that name.
 shadcn's ghost badge changes colour on hover even when it is a plain label. A Shadleaf badge only reacts to hover, and
 takes keyboard focus, when it is a link (`as="a"`).
 
+Shadleaf adds three variants shadcn does not have: `success`, `info` and `warning`, tinted as the destructive badge in
+the status colours. See [Badge](https://shadleaf.dev/current/components/badge.md#status-variants).
+
 #### Skeleton
 
 The skeleton is hidden from assistive technology; put `aria-busy="true"` on the region that is loading.
@@ -746,7 +798,10 @@ same detail as Sonner's options: `{title, description, variant, duration}`. `toa
   toast has a close button (Sonner's `closeButton` is off by default), and there is no swipe to dismiss.
 - There is no action or cancel button: a toast goes away by itself, so it must not hold the only way to do something.
 - An error toast is announced at once (assertive); the others politely, as all of Sonner's are.
-- An error's icon takes the destructive colour; with Sonner every icon has the text colour unless `richColors` is on.
+- Every variant's icon has a colour of its own (green, blue, amber, red); with Sonner every icon has the text colour
+  unless `richColors` is on. `richColors` is `rich-colors` on `<sl:toaster>`, for the whole toaster only: not per
+  toast. Its colours are tokens (`--success-bg`, `--error-text`, ...) instead of Sonner's fixed ones, mixed from
+  `--success`, `--info`, `--warning` and `--destructive`, so a theme changes them too.
 - The toasts move into an open modal dialog, so one shown while a dialog is open can be used and is announced; a
   Sonner toast outside the dialog is inert there.
 
@@ -756,6 +811,20 @@ See [Toast](https://shadleaf.dev/current/components/toast.md).
 
 `<sl:spinner>` turns slower, not still, when the user asks for reduced motion; shadcn's keeps spinning at full speed.
 Its name, "Loading", is a message (`sl.spinner.label`) you can translate.
+
+#### Progress
+
+`<sl:progress>` is a native `<progress>` element instead of Radix's `div`s with `role="progressbar"`: the browser
+gives it the role, the value and the range, and no inline style moves the indicator, which a strict CSP would block.
+
+- `value` and `max` are the element's attributes and work as shadcn's props; `max` is 100 unless you set it.
+- Without a value the bar is indeterminate, as Radix's with `value={null}`. A `th:value` that is null writes an empty
+  value (0); use `th:attr="value=${...}"` for a value that may be null.
+- It needs an accessible name (`aria-label` or `aria-labelledby`), or rendering fails. shadcn's label example uses a
+  `FieldLabel` with `htmlFor`; with Shadleaf, give the label an id and point `aria-labelledby` at it.
+- No `getValueLabel`: a screen reader announces the value as a percentage of `max`.
+
+See [Progress](https://shadleaf.dev/current/components/progress.md).
 
 ### Application shell
 
@@ -978,6 +1047,12 @@ shadcn/ui has no skip link; `<sl:skip-link>` goes first in the body and skips to
 renders `id="main"` and `tabindex="-1"` (shadcn's `SidebarInset` is a bare `main`). See
 [Skip Link](https://shadleaf.dev/current/components/skip-link.md).
 
+#### Code block
+
+shadcn/ui has no code block component: its own docs have one, with a copy button, built into the site.
+`<sl:code-block>` is a block of monospace text with a copy button, without syntax highlighting. See
+[Code Block](https://shadleaf.dev/current/components/code-block.md).
+
 ### Contrast
 
 A few of shadcn's colour pairs are under the 4.5:1 contrast WCAG asks for small text:
@@ -1072,6 +1147,8 @@ your `pom.xml`, so the agent reads the docs of the version you use.
   Use only the props in the attribute table; `th:<prop>="${...}"` sets one from an expression.
 - Change a component's look with its props (`variant`, `size`, `border`, ...), not with utility classes:
   the library's stylesheet defines none. `class` is appended to the component's own class.
+- For a look no prop gives, redefine the tokens (`--primary`, `--radius`, ...) on `:root` and `.dark`, or write CSS
+  against the styling hooks listed under the component's attribute table (`.button[data-variant='outline']`).
 - A link that looks like a button is `<sl:button as="a" th:href="@{/x}">`. `<sl:button>` renders
   `type="button"`: write `type="submit"` on the one that submits a form.
 - Forms: `th:object` on the `<form>`, `th:field` on `<sl:field>` (its label, control and errors share it),
@@ -1087,8 +1164,9 @@ your `pom.xml`, so the agent reads the docs of the version you use.
   colours go on the series parts, number and date formats are names (`format="month-short"`).
 - Rendering fails with a message on a wrong prop value, a missing required prop or a missing accessible
   name: render every page you change (run the tests or load the page) and fix what it reports.
-- With `hx-boost` on `<body>`, every boosted page load sends `HX-Request`: return a fragment only when the
-  request targets one (see the "Application shell" guide, "With htmx").
+- htmx 4: with `hx-boost:inherited="true"` on `<body>`, every boosted page load sends `HX-Request` and
+  `HX-Target: body`: return a fragment only when the request targets one (see the "Application shell" guide,
+  "With htmx").
 ```
 
 Then tell the agent how your application loads Shadleaf's CSS and Alpine.js, as that changes what it may write. Add
@@ -1134,6 +1212,27 @@ The site's root also has the files of the [llms.txt](https://llmstxt.org) conven
 Every version of the docs has its own set, under `/<version>/`; `/current/` is the latest release.
 In a session without the rules above, a prompt such as "read https://shadleaf.dev/current/llms.txt,
 then add a delete confirmation to the members table" is enough to get started.
+
+---
+
+## Configuration
+
+> The shadleaf.* properties of the Spring Boot starter, with their defaults.
+
+Source: https://shadleaf.dev/current/configuration/
+
+Shadleaf works without any configuration. These properties go in your `application.properties` (or
+`application.yaml`) when you want to change a default; each one links to the page that explains it.
+
+| Property                       | Default      |                                                                                                                                                                                  |
+|--------------------------------|--------------|----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| `shadleaf.skin`                | `vega`       | The visual identity; see [Skin](https://shadleaf.dev/current/guides/adjustability.md#4-skin) for the list.                                                                                                   |
+| `shadleaf.assets.variant`      | `standalone` | `embedded` leaves out Tailwind's reset, for applications that compile Tailwind themselves.                                                                                       |
+| `shadleaf.assets.alpine`       | `bundled`    | Where Alpine.js comes from: `bundled`, `csp` or `external`; see [Alpine.js](https://shadleaf.dev/current/guides/alpine.md).                                                                                  |
+| `shadleaf.csp.nonce-attribute` | `cspNonce`   | The request attribute holding a CSP nonce for the theme script.                                                                                                                  |
+| `shadleaf.security.login-url`  | `/login`     | Where the user menu's Sign in link goes; `/oauth2/authorization/<id>` with one OAuth2 login client. See [Spring Security](https://shadleaf.dev/current/guides/spring-security.md#sign-in-and-sign-out-urls). |
+| `shadleaf.security.logout-url` | `/logout`    | Where the user menu's sign-out form posts to; see [Spring Security](https://shadleaf.dev/current/guides/spring-security.md#sign-in-and-sign-out-urls).                                                       |
+| `shadleaf.dev.web-types-file`  |              | Writes IDE metadata for your components; see [IDE completion](https://shadleaf.dev/current/ide-completion.md).                                                                                               |
 
 ---
 
@@ -2520,8 +2619,10 @@ Switch the preview to Phone to see it.
 
 The whole layout file. It has what [every layout needs](https://shadleaf.dev/current/components/application-shell.md#what-every-layout-needs).
 The first sample application (sample-01) has a shorter version of it, with its own pages and no team switcher.
-`hx-boost` on the body loads every page with htmx; see [With htmx](https://shadleaf.dev/current/components/application-shell.md#with-htmx) for
-the one check a controller then needs. Leave out the script and the attribute for a layout without htmx.
+`hx-boost:inherited="true"` on the body loads every page with htmx 4, which the head loads as
+[htmx](https://shadleaf.dev/current/guides/htmx.md#loading-htmx) does; see [With htmx](https://shadleaf.dev/current/components/application-shell.md#with-htmx)
+for the one check a controller then needs. Leave out the scripts, the config and the attribute for a layout without
+htmx.
 
 ```html
 <!DOCTYPE html>
@@ -2532,11 +2633,13 @@ the one check a controller then needs. Leave out the script and the attribute fo
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title th:text="${pageTitle}">Page</title>
   <th:block th:replace="~{sl/layout :: theme-script}"></th:block>
-  <th:block th:replace="~{sl/layout :: assets}"></th:block>
+  <meta name="htmx-config" content='{"includeIndicatorCSS": false}'>
   <script th:src="@{/webjars/htmx.org/dist/htmx.min.js}" defer></script>
+  <script th:src="@{/webjars/htmx.org/dist/ext/hx-alpine-compat.min.js}" defer></script>
+  <th:block th:replace="~{sl/layout :: assets}"></th:block>
   <link rel="stylesheet" th:href="@{/css/application.css}">
 </head>
-<body hx-boost="true">
+<body hx-boost:inherited="true">
 <sl:skip-link/>
 <sl:sidebar-provider>
   <sl:sidebar variant="inset" collapsible="icon">
@@ -3853,7 +3956,7 @@ The square behind the logo in the panel's header, and the page in the card, kept
 
 ## The adjustability ladder
 
-> Five ways to make the components your own, from a prop to owning the template.
+> Six ways to make the components your own, from a prop to owning the template.
 
 Source: https://shadleaf.dev/current/guides/adjustability/
 
@@ -3898,8 +4001,25 @@ to rebrand every component at once:
 
 The library's tokens sit in a cascade layer, so your values win whether or not you put them in a layer yourself.
 
+That has one consequence for dark mode. A rule outside a layer beats every rule inside one, whatever their
+specificity, so your `:root` values also beat the library's `.dark` values: a token you set on `:root` and not in a
+`.dark` block of your own keeps its light value in dark mode. Give every token you change a dark value too, in a
+`.dark` block after the `:root` one. The two selectors have the same specificity, so the later one wins while the
+`dark` class is on `<html>`.
+
 The variables have shadcn/ui's names, so a theme from a shadcn theme builder, such as
 [tweakcn](https://tweakcn.com) or [shadcn's own](https://ui.shadcn.com/themes), can be pasted in unchanged.
+The colours, `--radius` and the fonts (`--font-sans`, `--font-mono`) apply. The shadows do not: each skin has its own,
+so a builder's `--shadow-*` variables change nothing. Leave them out, or write [your own rules](#5-your-own-css-rules)
+for the shadows you want.
+
+Shadleaf adds a few of its own, which such a theme leaves at their defaults:
+
+| Token | What it colours |
+| --- | --- |
+| `--success`, `--info`, `--warning` | Status colours, next to shadcn's `--destructive`. Every part below mixes from them. |
+| `--success-icon`, `--info-icon`, `--warning-icon`, `--error-icon` | A toast's icon. |
+| `--{success,info,warning,error}-{bg,border,text,description,close}` | A toast's other parts, with the toaster's [`rich-colors`](https://shadleaf.dev/current/components/toast.md#rich-colours). |
 
 ### 4. Skin
 
@@ -3929,7 +4049,41 @@ come from the tokens: a theme applies, and the pencil is `--foreground`.
 
 Token overrides keep working under every skin. Use the skin switch on any preview in these docs to compare.
 
-### 5. Own the template
+### 5. Your own CSS rules
+
+When tokens and a skin are not enough (a gradient, a border on every button, a hard shadow), write CSS against the
+components' styling hooks: the class named after each component and its parts, and the `data-*` and `aria-*`
+attributes the library styles them by.
+
+```css
+.button[data-variant='outline'] {
+  border-width: 2px;
+  box-shadow: 2px 2px 0 var(--foreground);
+}
+
+.sidebar-menu-button[aria-current='page'] {
+  font-weight: 700;
+}
+```
+
+Every component's page lists its hooks in a Styling hooks section, after its attributes, in three groups:
+
+- **Parts**: the class of the component's own element and of each element inside it, such as `.button` and
+  `.button-spinner`.
+- **Props**: the attributes that reflect a prop, such as `data-variant` for `variant`. Such an attribute is absent
+  while the prop has its default value, so select the default with `:not([data-variant])`.
+- **States**: the attributes the component, or its script, sets for a state, such as `aria-current="page"` on the link
+  of the current page or `aria-expanded="true"` on a trigger whose menu is open.
+
+Point at a group to copy it as an empty stylesheet, one rule per selector, to fill in.
+
+The hooks are an API, as the props are: a minor version does not rename or remove one.
+
+As with tokens, the library's rules sit in a cascade layer (`components`), so a rule of yours outside a layer wins over
+the skin's whatever its specificity. A rule inside a layer of your own only wins if that layer comes later in the
+layer order than `components`.
+
+### 6. Own the template
 
 Copy a component's template from the jar, for example `templates/sl/components/button.html`, into your application's
 `src/main/resources/templates/sl/components/`. Your copy wins, props included, with no configuration.
@@ -4163,14 +4317,14 @@ When the session has expired, Spring Security answers an htmx request the way it
 follow that:
 
 - **A GET** (a lazily loaded tab, a table's rows, a dialog fetched into `#modal-root`) is redirected to the sign-in
-  page. The browser's XHR follows the redirect, and htmx swaps the sign-in page into the request's target.
-- **A POST** fails its CSRF check, because the token lived in the session: a 403, which htmx does not swap. Nothing
-  happens on the page.
+  page. The browser's `fetch` follows the redirect, and htmx swaps the sign-in page into the request's target.
+- **A POST** fails its CSRF check, because the token lived in the session: a 403, which htmx swaps into the target
+  like any other answer, so the error page shows where the form was.
 - **After signing in** the user is sent to the request Spring Security saved before it asked them to sign in. For an
   htmx request that is its URL, which may be a fragment endpoint that renders a few table rows as a page.
 
-[htmx-spring-boot](https://github.com/wimdeblauwe/htmx-spring-boot) (5.2.0 and later) has an entry point and an
-access denied handler that answer such a request with `HX-Redirect` to the page it was made from:
+[htmx-spring-boot](https://github.com/wimdeblauwe/htmx-spring-boot) (6.x for htmx 4, and 5.2.0 and later for htmx 2) has
+an entry point and an access denied handler that answer such a request with `HX-Redirect` to the page it was made from:
 
 ```java
 @Bean
@@ -4190,7 +4344,7 @@ SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception {
 
 - **The page** is the one the user is on (htmx's `HX-Current-URL`), or for a boosted link the page it links to. The
   browser loads it as a normal navigation, the sign-in page asks the user to sign in, and the page is what they come
-  back to, not the fragment.
+  back to, not the fragment. htmx acts on `HX-Redirect` before it swaps anything, whatever the status.
 - **A POST** gets the same answer, but only when its CSRF token went with the session. A signed-in user without the
   required role still gets a plain 403, and so does a request with a wrong token.
 - **Every request that is not an htmx request** goes to the entry point you pass, so it behaves as before. With OAuth2
@@ -4209,14 +4363,13 @@ without an `Accept` header, a MockMvc test without `accept(...)`): those then ge
 the sign-in page. The htmx-spring-boot README has the details, and how this combines with a sign-in form that is itself
 sent with htmx.
 
-On htmx 4 (with htmx-spring-boot 6, which has the same entry point and handler), the problems above are the same,
-except the 403: htmx 4 swaps a `4xx` or `5xx` answer, so a POST that failed its CSRF check, and that the handler does
-not turn into an `HX-Redirect`, shows the error page in its target instead of doing nothing. The redirect itself works
-as it does in htmx 2: htmx 4 acts on `HX-Redirect` before it swaps anything, whatever the status. `HX-Current-URL` and
-`HX-Boosted`, which the handler reads, are unchanged. See [htmx 2 and htmx 4](https://shadleaf.dev/current/guides/htmx.md#htmx-2-and-htmx-4).
+On htmx 2 (with htmx-spring-boot 5.2.0 or later, which has the same entry point and handler), the problems above are
+the same, except the 403: htmx 2 does not swap a `4xx` or `5xx` answer, so a POST that failed its CSRF check, and that
+the handler does not turn into an `HX-Redirect`, does nothing on the page. `HX-Current-URL` and `HX-Boosted`, which
+the handler reads, are the same in both. See [Still using htmx 2?](https://shadleaf.dev/current/guides/htmx.md#still-using-htmx-2).
 
-Sample-02 (`samples/shadleaf-sample-02`) has it: `hx-boost` on the body, a tab on its Data page that loads with htmx,
-and a form. Its `SessionExpiryTest` makes these requests without a session.
+Sample-02 (`samples/shadleaf-sample-02`) has it, on htmx 2: `hx-boost` on the body, a tab on its Data page that loads
+with htmx, and a form. Its `SessionExpiryTest` makes these requests without a session.
 
 ---
 
@@ -4707,7 +4860,8 @@ Tailwind's own palette (`bg-slate-100`) keeps working next to these colours, but
 stays the same in dark mode and after a token override.
 
 `inline` makes `bg-primary` compile to `var(--primary)` itself, so a token you override reaches your utilities and the
-components alike. Add `--color-chart-*` and `--color-sidebar-*` the same way when you use them. To change their values,
+components alike. Add `--color-chart-*`, `--color-sidebar-*` and the status colours (`--color-success`, `--color-info`,
+`--color-warning`) the same way when you use them. To change their values,
 see [Token overrides](https://shadleaf.dev/current/guides/adjustability.md#3-token-overrides).
 
 ##### Borders in the components' colour
@@ -4767,33 +4921,97 @@ The other ways to change a component, from a prop (`variant`, `size`) to your ow
 
 ---
 
-## Forms with htmx
+## htmx
 
-> Post a Shadleaf form with htmx, get it back with its errors without a page load, and keep it working as a plain POST.
+> Add htmx to an application that uses Shadleaf, within a strict CSP, and what differs if you are still on htmx 2.
 
 Source: https://shadleaf.dev/current/guides/htmx/
 
-Shadleaf's form components render plain HTML with every `id`, `aria-invalid` and `aria-describedby` in place, so a
-form that htmx swaps in is as accessible as one that loaded with the page. Shadleaf has no dependency on htmx and
-ships none of it; your application loads htmx, and the components pass `hx-*` attributes through like any other.
+[htmx](https://four.htmx.org/) is an essential part of a Thymeleaf developer's toolkit nowadays.
+It makes it easy to create rich, interactive UIs, without the need to write JavaScript yourself.
 
-The snippets use htmx 2. On htmx 4 (`htmx.org` 4.x with htmx-spring-boot 6.x) several of them need a change, and none
-of them fails with an error: see [htmx 2 and htmx 4](#htmx-2-and-htmx-4).
+Shadleaf has no hard dependency on htmx, so it is not included by default.
+But both do work nicely together once your application loads htmx.
 
-This guide follows the "Form with htmx" page of sample-01 (`samples/shadleaf-sample-01`, `/htmx-form`): it posts with
-htmx, comes back with its errors or a confirmation, moves focus to the right place, and still works as a normal POST
-without JavaScript. The sample's `/form` page has the same fields without htmx, for comparison.
+The components pass `hx-*` attributes through like any other attribute.
+They are built for it: dialogs, menus, popovers and toasts keep working
+when htmx swaps them in or out, and response headers such as `HX-Trigger` can close a dialog or show a toast.
+
+Using htmx 4 is recommended, but Shadleaf also works with htmx 2: see [Still using htmx 2?](#still-using-htmx-2).
 
 ### Loading htmx
 
-The sample uses [htmx-spring-boot](https://github.com/wimdeblauwe/htmx-spring-boot) for the request and response
-headers, and htmx itself from its webjar, pinned in the pom:
+Loading htmx is easiest done as a [webjar](https://www.webjars.org/):
 
-```xml
+```xml title="pom.xml"
+<dependency>
+  <groupId>org.webjars</groupId>
+  <artifactId>webjars-locator-lite</artifactId>
+</dependency>
+<dependency>
+  <groupId>org.webjars.npm</groupId>
+  <artifactId>htmx.org</artifactId>
+  <version>4.0.2</version>
+</dependency>
+```
+
+> **Tip**
+>
+> If you want to learn more about webjars, check out [Using Webjars with Thymeleaf](https://www.youtube.com/watch?v=84zmvoSg7dc).
+
+Optionally, you can use [htmx-spring-boot](https://github.com/wimdeblauwe/htmx-spring-boot) which brings some nice
+quality-of-life improvements when working with htmx and Thymeleaf:
+
+```xml title="pom.xml"
 <dependency>
   <groupId>io.github.wimdeblauwe</groupId>
   <artifactId>htmx-spring-boot-thymeleaf</artifactId>
-  <version>5.1.1</version>
+  <version>6.0.1</version>
+</dependency>
+```
+
+With the dependencies added in the `pom.xml`, you can now load htmx like this:
+
+```html
+<head>
+  ...
+  <meta name="htmx-config" content='{"includeIndicatorCSS": false}'>
+  <script th:src="@{/webjars/htmx.org/dist/htmx.min.js}" defer></script>
+  <script th:src="@{/webjars/htmx.org/dist/ext/hx-alpine-compat.min.js}" defer></script>
+  <th:block th:replace="~{sl/layout :: assets}"></th:block>
+</head>
+```
+
+Some important points:
+
+- Shadleaf's components use Alpine, so be sure to also load the `hx-alpine-compat` extension, which is included in the htmx webjar.
+Without it, an htmx swap resets attributes the components set, such as `aria-expanded` on a menu's trigger.
+- The htmx scripts must load before the `sl/layout :: assets` because that contains the AlpineJS script.
+- `webjars-locator-lite` lets the script URLs leave out the version: Spring Boot adds it (`/webjars/htmx.org/4.0.2/...`).
+Without it, write the version in the URL yourself.
+- If you need a strict [CSP](https://shadleaf.dev/current/guides/csp.md), disable the indicator CSS via `includeIndicatorCSS`.
+Setting this to `false` avoids the inline `<style>` that htmx adds by default.
+- When the application is secured (with [Spring Security](https://shadleaf.dev/current/guides/spring-security.md) for example), permit `/webjars/**` so htmx can be loaded on the login page as well.
+
+### Next
+
+- [Forms with htmx](https://shadleaf.dev/current/guides/forms-htmx.md): post a form, get it back with its errors, and where the focus goes; also
+the request headers, history, dialogs, menus, toasts and swapping.
+- [Tables with htmx](https://shadleaf.dev/current/guides/tables-htmx.md): search as you type, sort and page a server-side table, row actions, load more.
+- [Error handling](https://shadleaf.dev/current/guides/error-handling.md): an error toast instead of an error page swapped into the target when an htmx
+request fails.
+- [Application shell](https://shadleaf.dev/current/components/application-shell.md#with-htmx): `hx-boost` on the body, and the check a
+controller then needs to tell a page from a fragment.
+
+### Still using htmx 2?
+
+Shadleaf works with htmx 2 too.
+Load it from its webjar and combine it with htmx-spring-boot 5.x:
+
+```xml
+<dependency>
+  <groupId>org.webjars</groupId>
+  <artifactId>webjars-locator-lite</artifactId>
 </dependency>
 <dependency>
   <groupId>org.webjars.npm</groupId>
@@ -4801,10 +5019,13 @@ headers, and htmx itself from its webjar, pinned in the pom:
   <version>2.0.11</version>
 </dependency>
 <dependency>
-  <groupId>org.webjars</groupId>
-  <artifactId>webjars-locator-lite</artifactId>
+  <groupId>io.github.wimdeblauwe</groupId>
+  <artifactId>htmx-spring-boot-thymeleaf</artifactId>
+  <version>5.2.0</version> <!-- 5.x is for htmx 2.x -->
 </dependency>
 ```
+
+The `<head>` snippet is also slightly different compared to using htmx 4:
 
 ```html
 <head>
@@ -4814,23 +5035,85 @@ headers, and htmx itself from its webjar, pinned in the pom:
   <script th:src="@{/webjars/htmx.org/dist/htmx.min.js}" defer></script>
 </head>
 ```
+Take note:
 
-- **A webjar, served by your application.** It needs no Node build, and it comes from your own origin, so a policy
-  with `script-src 'self'` allows it (add the [nonce](https://shadleaf.dev/current/guides/csp.md) if your policy uses one). With `webjars-locator-lite`
-  the template leaves the version out, and Spring Boot writes it into the URL (`/webjars/htmx.org/2.0.11/...`), which
-  also busts caches on an upgrade. An application that bundles its JavaScript with Vite can `import 'htmx.org'`
-  instead.
-- **The config keeps htmx within a strict [CSP](https://shadleaf.dev/current/guides/csp.md).** By default htmx adds an inline `<style>` for its request
-  indicator, which `style-src 'self'` blocks, and evaluates `hx-on` handlers and `js:` values with `eval`. Turn both
-  off unless you use them.
+- **The config has other names.** htmx 2's `includeIndicatorStyles` is htmx 4's `includeIndicatorCSS` (each ignores
+the other's name), and `allowEval: false` turns off `hx-on` handlers and `js:` values, which htmx 4 has no setting
+for.
+- **No Alpine extension.** `hx-alpine-compat` is htmx 4's; leave it out, and htmx can come after the `assets`
+fragment.
+- Use htmx-spring-boot 5.x. Version 6.x is for htmx 4.x.
 
-Behind Spring Security, an htmx request made after the session expired gets the sign-in page swapped into its
-target, or, for a POST, nothing at all. See [htmx after the session expired](https://shadleaf.dev/current/guides/spring-security.md#htmx-after-the-session-expired).
+The snippets in the docs are htmx 4.
+Some of those snippets need to be tweaked if you use htmx 2.
+
+Below are the differences that matter for Shadleaf.
+Important differences of htmx itself can be seen at [What's new in htmx 4](https://four.htmx.org/docs/whats-new-in-htmx-4).
+
+#### Inheritance
+
+htmx 2 inherits `hx-boost`, `hx-target`, `hx-select` and `hx-swap` from any ancestor, without `:inherited`.
+So you write `hx-boost="true"` instead of `hx-boost:inherited="true"`.
+To drop an inherited `hx-select` on one element, htmx 2 has `hx-select="unset"`.
+
+#### Request headers
+
+|                                   | htmx 2                                   | htmx 4                                                          |
+|-----------------------------------|------------------------------------------|-----------------------------------------------------------------|
+| The element that sent the request | `HX-Trigger` (its id), `HX-Trigger-Name` | `HX-Source`, as `tag#id` (`a#sort-name`)                        |
+| The target                        | `HX-Target` (its id; none without an id) | `HX-Target`, as `tag#id`, always (`div#people-results`, `body`) |
+| Full page or part                 |                                          | `HX-Request-Type`: `full` or `partial`                          |
+
+With htmx-spring-boot 5, `getTriggerId()` and `getTriggerName()` take the place of `getSource()`
+(`@HxRequest(triggerId = ..., triggerName = ...)`), and `getTarget()` returns `people-results`, not
+`div#people-results`. A link boosted from a `<body>` without an id sends no `HX-Target`, so `getTarget() == null`
+tells it apart; the [fragment check](https://shadleaf.dev/current/guides/forms-htmx.md#fragment-or-whole-page) works with both.
+
+#### History
+
+htmx 2 keeps a snapshot of the page in `localStorage` for each address it pushes (`hx-push-url`, `hx-boost`), and puts
+it back on the back button. A failed form keeps the user's input in its `value` attributes there: for a form with
+personal data, set `"historyCacheSize": 0` in the htmx config, or `hx-history="false"` on the page, which makes htmx
+ask the server again (`HX-History-Restore-Request`). A search field shows the value of the first load in a snapshot,
+so [Tables with htmx](https://shadleaf.dev/current/guides/tables-htmx.md) puts `hx-history="false"` on its search form there. Before htmx 2 saves a
+snapshot, Shadleaf closes open dialogs and removes the toasts, so back never shows one.
+
+#### Response headers and events
+
+htmx 2 also has `HX-Trigger-After-Swap` and `HX-Trigger-After-Settle` (`addTriggerAfterSwap()` and
+`addTriggerAfterSettle()` in htmx-spring-boot 5), whose events are lost when the swap removed the element that sent
+the request: use `HX-Trigger`. htmx 2 dispatches the events of `HX-Trigger` before the swap, where htmx 4 does it
+after. `HX-Redirect`, `HX-Location`, `HX-Refresh`, `HX-Push-Url`, `HX-Replace-Url`, `HX-Retarget`, `HX-Reswap` and
+`HX-Reselect` are the same in both.
+
+#### Swapping
+
+- **htmx 2 does not swap `4xx` and `5xx` answers** unless a `responseHandling` entry says so (htmx 4 has no
+`responseHandling`).
+- **A response with only out-of-band content empties the target** in htmx 2, so `swapEmpty:true` is not needed there.
+- **`hx-delete` includes the enclosing form** in htmx 2.
+- **htmx 2's `hx-disabled-elt` is htmx 4's `hx-disable`**, and htmx 2's `hx-disable` (leave this element alone) is
+htmx 4's `hx-ignore`.
+- **Validating as you type is htmx 4 only.** [`<sl:form validate>`](https://shadleaf.dev/current/components/form.md#validating-as-you-type)
+swaps with `outerMorph` and `<hx-partial>`, which htmx 2 does not have.
+
+---
+
+## Forms with htmx
+
+> Post a Shadleaf form with htmx, get it back with its errors without a page load, and keep it working as a plain POST.
+
+Source: https://shadleaf.dev/current/guides/forms-htmx/
+
+This page explains how to use HTML forms with Shadleaf and htmx.
+Be sure to have added [htmx](https://shadleaf.dev/current/guides/htmx.md) to your application first.
 
 ### One form, two ways to post
 
-The form keeps its `th:action` and `method="post"`, and gets `hx-post` next to them. htmx posts it when JavaScript
-runs; without it, the browser does. The part htmx swaps is a fragment that holds the form, or the confirmation:
+You can keep the normal `th:action` and `method="post"` on your `<form>`.
+Just add a hx-post next to it to have htmx send the request to the server so it can swap in the response.
+
+In this example, the response is the same `contact` fragment, but with `sendTo` set to `true`, so it renders the confirmation message.
 
 ```html
 <div id="contact" th:fragment="contact">
@@ -4860,9 +5143,12 @@ runs; without it, the browser does. The part htmx swaps is a fragment that holds
 ```
 
 `hx:post` (with a colon) is htmx-spring-boot's Thymeleaf dialect: it resolves `@{/form}` like `th:action` does, and
-adds the CSRF header when Spring Security is on. `hx-target` is a plain attribute: `#` starts a message expression in
-Thymeleaf. The target is the fragment's own wrapper, so the fragment replaces itself, and a second submit works like
-the first.
+adds the CSRF header, on the element's own `hx-headers`, when Spring Security is on.
+
+`hx-target` is a plain attribute: We don't need Thymeleaf processing there.
+Moreover, using `#` would start a message expression in Thymeleaf, which we don't need here.
+The target is the fragment's own wrapper, so the fragment replaces
+itself. `hx-target` and `hx-swap` sit on the element that makes the request, so they need no `:inherited`.
 
 The controller answers an htmx request (it sends `HX-Request`) with the fragment alone, and everything else as
 before, with post/redirect/get on success:
@@ -4885,13 +5171,16 @@ public String submit(@Valid @ModelAttribute("contactForm") ContactForm contactFo
 }
 ```
 
-- **Errors come back with status 200**, as for the full page. htmx 2 does not swap 4xx responses unless you
-  configure it to, so a `422` would need a `responseHandling` entry. (htmx 4 swaps them, and has no
-  `responseHandling`: see [htmx 2 and htmx 4](#htmx-2-and-htmx-4).)
-- **A valid htmx submit gets the confirmation, not a redirect.** An htmx POST is not a navigation: a reload cannot
+- Errors come back with status 200, as for the full page. htmx 4 swaps a `4xx` or `5xx` answer like any other, so
+  a `422 Unprocessable Content` would work too.
+- A valid htmx submit gets the confirmation, not a redirect. An htmx POST is not a navigation: a reload cannot
   send it again, which is what post/redirect/get protects against. An `HX-Redirect` (`redirect:htmx:/form` with
   htmx-spring-boot, flash attributes included) works too, but loads the whole page again, and focus with it.
-- **Two handler methods** with `@HxRequest` on one of them work as well, if you prefer that to the `if`.
+- The controller uses a single method with the `HtmxRequest htmxRequest` injected to know if it was a htmx requrest or a full page request.
+You can also have two handler methods with `@HxRequest` on one of them, if you prefer that to the `if` statement.
+- If you use a boosted body (`hx-boost:inherited="true"`), then every link and form sends `HX-Request`.
+  So, `isHtmxRequest()` alone no longer tells a request for the fragment from one for a page: see
+  [Fragment or whole page](#fragment-or-whole-page).
 
 ### Where focus goes
 
@@ -4919,25 +5208,52 @@ user leaves it: see [Field](https://shadleaf.dev/current/components/field.md#err
 
 ### Validating as you type
 
-On htmx 4, `<sl:form th:validate="@{/contact/validate}">` validates each field on the server while the user edits it,
-and swaps only that field: no rules in JavaScript, no focus moved, nothing announced. See
+`<sl:form th:validate="@{/contact/validate}">` validates each field on the server while the user edits it, and swaps
+only that field: no rules in JavaScript, no focus moved, nothing announced. See
 [Validating as you type](https://shadleaf.dev/current/components/form.md#validating-as-you-type).
+
+### Fragment or whole page
+
+Not every htmx request wants a fragment: a link boosted from the body, or the back button, wants the whole page.
+Use this method to know which one to return:
+
+```java
+static boolean wantsFragment(HtmxRequest request) {
+  String target = request.getTarget();
+  return request.isHtmxRequest()
+      && !request.isHistoryRestoreRequest()
+      && !(request.isBoosted() && (target == null || target.equals("body") || target.startsWith("body#")));
+}
+```
+
+Return the fragment when it is `true`, and the whole page otherwise.
 
 ### Back button and history
 
-`hx-post` pushes no history entry. The URL stays `/form`, and htmx's history cache, which snapshots the page into
-`localStorage` when htmx pushes a URL, is not involved: back from another page shows `/form` as the browser kept it
-or as the server renders it again. If you boost navigation (`hx-boost`) or push URLs, htmx does snapshot pages, and a
-failed form keeps the user's input in its `value` attributes. For a form with personal data, set
-`"historyCacheSize": 0` in the htmx config, or `hx-history="false"` on the page. This is htmx 2: htmx 4 keeps no
-snapshots and asks the server again ([htmx 2 and htmx 4](#history)).
+htmx keeps no snapshots of the pages it pushed. On back and forward it asks the server for the page again, with
+`HX-History-Restore-Request`, and swaps it into the body (or the `[hx-history-elt]`). So the page is always rendered
+again: a form shows what the server renders for it, a search field the value of the address, and no personal data is
+kept in `localStorage`. The controller has to answer the restore request with the whole page, as the check above does.
+`hx-post` pushes no history entry: the URL stays `/form`.
+
+The optional `hx-history-cache` extension brings the snapshots back, with `hx-history="false"` to keep a page out.
+Do not combine it with `hx-alpine-compat` for now, which Shadleaf needs. Before the extension saves a page,
+`hx-alpine-compat` stops every Alpine component on it (htmx 4.0.2). So Shadleaf cannot close an open dialog or remove
+the toasts before the snapshot, and after a request that pushes a URL, the components outside its target no longer
+work ([htmx#4221](https://github.com/bigskysoftware/htmx/issues/4221)).
 
 ### Dialogs
 
 A dialog can come from the server too: a button fetches `<sl:dialog open>` into an empty element, the form in it
 swaps only itself while it has errors, and an `HX-Trigger: sl-dialog-close` response header closes it after a valid
-save. Open dialogs close before htmx snapshots a page for its history, so back never restores one. See
-[Dialog](https://shadleaf.dev/current/components/dialog.md#rendered-by-the-server-htmx); sample-01's `/dialog` page does all of it.
+save. See [Dialog](https://shadleaf.dev/current/components/dialog.md#rendered-by-the-server-htmx); sample-01's `/dialog` page does all of it.
+
+htmx dispatches the events of `HX-Trigger` after the swap, on the element that sent the request, or on the document
+when the swap removed it. A dialog, alert dialog or sheet whose request answers with `sl-dialog-close` closes when the
+swap starts instead: the page behind a modal dialog is inert, so otherwise htmx could not put the focus back on a
+replaced opener (by its id) or on an `autofocus` element in the answer. A
+[dialog or sheet body](https://shadleaf.dev/current/components/dialog.md#loaded-into-the-dialog-a-body) keeps an error answer out of its
+content, so a failed save still keeps what was typed.
 
 The same works for an [alert dialog](https://shadleaf.dev/current/components/alert-dialog.md#confirming-with-htmx) that confirms a delete: its
 destructive button sends `hx-delete`, and the response closes it with the same event, shows a toast saying what
@@ -4950,144 +5266,23 @@ A [dropdown menu](https://shadleaf.dev/current/components/dropdown-menu.md) item
 closes, with the focus back on the trigger. A menu of row actions whose response replaces the row keeps the focus in
 place when the trigger has an id, which it gets from the menu's (`th:id="|order-${order.id}-actions|"` gives
 `order-42-actions-trigger`). A form in a [popover](https://shadleaf.dev/current/components/popover.md#a-form-in-a-popover-with-htmx) closes
-it with `HX-Trigger: sl-popover-close`. A swap that replaces an open menu or popover leaves nothing open behind it,
-and back never restores one open: whether a popover is open is not part of the markup htmx saves.
+it with `HX-Trigger: sl-popover-close`; send it from a request whose element stays (`HtmxReswap.none()`, or a target
+elsewhere), as the event comes after the swap. A swap that replaces an open menu or popover leaves nothing open
+behind it, and back never restores one open: the server renders the page again.
 
 ### Toasts
 
 An `HX-Trigger: sl-toast` response header shows a [toast](https://shadleaf.dev/current/components/toast.md), whatever the response swaps:
 `htmxResponse.addTrigger("sl-toast", Toast.success("Member deleted"))`. A response can also swap `<sl:toast>`s into
-the toaster out of band. Use `HX-Trigger` rather than `HX-Trigger-After-Swap`/`-After-Settle`, whose events are lost
-when the swap removed the element that sent the request, and a flash attribute rather than a toast when the response
-redirects. Toasts are removed before htmx saves a page in its history cache, so back never shows one again. A toast
-never takes the focus: it goes away.
+the toaster out of band. Use a flash attribute rather than a toast when the response redirects. A toast never takes
+the focus: it goes away.
 
-### htmx 2 and htmx 4
+### Swapping
 
-The examples in this guide, in [Tables with htmx](https://shadleaf.dev/current/guides/tables-htmx.md), and on the component pages use **htmx 2**
-(`htmx.org` 2.0.11 with htmx-spring-boot 5.1.1): that is what samples 02 and 03 load, and what the docs' browser
-tests run against. Sample-01 runs on htmx 4 (`htmx.org` 4.0.1 with htmx-spring-boot 6.0.1), so its pages show the
-changes below in place. A few of the browser tests also run on htmx 4.0.1 (popovers, toasts, file upload, the
-dialog body and validating as you type), and the components work with it. The guides' own snippets are not tested on htmx 4. This section lists what a Shadleaf user
-changes to use them there (`htmx.org` 4.0.1 with htmx-spring-boot 6.0.1), and each htmx page has a note pointing here.
-htmx's own list is [What's new in htmx 4](https://four.htmx.org/docs/whats-new-in-htmx-4).
-
-#### Versions
-
-```xml
-<dependency>
-  <groupId>io.github.wimdeblauwe</groupId>
-  <artifactId>htmx-spring-boot-thymeleaf</artifactId>
-  <version>6.0.1</version> <!-- was 5.1.1 -->
-</dependency>
-<dependency>
-  <groupId>org.webjars.npm</groupId>
-  <artifactId>htmx.org</artifactId>
-  <version>4.0.1</version> <!-- was 2.0.11 -->
-</dependency>
-```
-
-htmx-spring-boot 6 is for htmx 4 only: an `HtmxRequest` argument works with both, but `isPartialRequest()` throws
-under htmx 2, and `hx:post` and the other `hx:` attributes work as before, with the CSRF header on the element's own
-`hx-headers`.
-
-#### The config
-
-```html
-<!-- htmx 2 -->
-<meta name="htmx-config" content='{"includeIndicatorStyles": false, "allowEval": false}'>
-<!-- htmx 4 -->
-<meta name="htmx-config" content='{"includeIndicatorCSS": false}'>
-```
-
-`includeIndicatorStyles` is now `includeIndicatorCSS`; htmx 4 ignores the old name and keeps adding its indicator
-rules. There is no `allowEval` in htmx 4. `hx-on:` handlers and `js:` values are still evaluated with
-`Function`, so a policy without `'unsafe-eval'` blocks them: none of Shadleaf's snippets use them. htmx's `hx-csp`
-extension (`safeEval`) covers them, with a nonce on every htmx element.
-
-#### Inheritance is explicit
-
-In htmx 2 an element inherits `hx-boost`, `hx-target`, `hx-select` and `hx-swap` from its ancestors. In htmx 4 it
-inherits an attribute only when the ancestor has it with the `:inherited` modifier. Without it, `hx-boost` on the
-body boosts nothing: it is not on the links.
-
-```html
-<!-- htmx 2 -->
-<body hx-boost="true">
-<div id="people-results"
-     hx-boost="true" hx-target="#people-results" hx-select="#people-results" hx-swap="outerHTML show:none">
-<!-- htmx 4 -->
-<body hx-boost:inherited="true">
-<div id="people-results"
-     hx-boost:inherited="true" hx-target:inherited="#people-results" hx-select:inherited="#people-results"
-     hx-swap:inherited="outerHTML show:none">
-```
-
-An attribute on the element that makes the request needs no modifier (`hx-post` with `hx-target` on a form), and
-`hx-boost="false"` on a link still opts it out. To keep htmx 2's behavior while you migrate, set
-`"implicitInheritance": true` in the config.
-
-`hx-select="unset"`, which a menu item inside the table's results uses to drop the `hx-select` it would inherit, is
-gone: an empty `hx-select=""` on the element does it, as the element's own attribute wins and an empty selector
-selects nothing.
-
-#### Request headers and the fragment check
-
-| | htmx 2 | htmx 4 |
-| --- | --- | --- |
-| The element that sent the request | `HX-Trigger` (its id), `HX-Trigger-Name` | `HX-Source`, as `tag#id` (`a#sort-name`) |
-| The target | `HX-Target` (its id; none without an id) | `HX-Target`, as `tag#id`, always (`div#people-results`, `body`) |
-| Full page or part | | `HX-Request-Type`: `full` or `partial` |
-
-htmx-spring-boot 6 reads them: `getSource()` replaces `getTriggerId()` and `getTriggerName()` (and `@HxRequest(source =
-...)` replaces `triggerId` and `triggerName`), and `getTarget()` returns `div#people-results`, not `people-results`.
-
-This changes the check that tells a boosted link in the navigation from a request for a fragment (see the
-[application shell](https://shadleaf.dev/current/components/application-shell.md#with-htmx)). A link boosted from a `<body>` without an id sends
-`HX-Target: body` in htmx 4, where htmx 2 sends no `HX-Target`, so `getTarget() == null` is never true and the sidebar's
-links get a fragment. This works with both:
-
-```java
-static boolean wantsFragment(HtmxRequest request) {
-  String target = request.getTarget();
-  return request.isHtmxRequest()
-      && !request.isHistoryRestoreRequest()
-      && !(request.isBoosted() && (target == null || target.equals("body") || target.startsWith("body#")));
-}
-```
-
-Do not use `HX-Request-Type` for this: htmx 4 sends `full` for a request with an `hx-select` too, so the table's own
-requests, which select `#people-results` from the page, are `full` as well. A history restore sends `HX-Request`,
-`HX-History-Restore-Request`, `HX-Target: body` and `full`, and not `HX-Boosted`.
-
-#### History
-
-htmx 4 has no history cache. On back and forward it asks the server for the page again, with
-`HX-History-Restore-Request`, and swaps it into the body (or the `[hx-history-elt]`). What the Back button sections of
-these guides say about snapshots, `hx-history="false"` and `historyCacheSize` is htmx 2 only: both are gone, and the
-page is always rendered again, so a search field shows the value of the address. A controller still has to answer the
-restore request with the whole page, as the check above does.
-
-The optional `hx-history-cache` extension brings the snapshots back, with `hx-history="false"`. Do not combine it with
-`hx-alpine-compat` for now, which Shadleaf needs on htmx 4 (see below). Before the extension saves a page,
-`hx-alpine-compat` stops every Alpine component on it (htmx 4.0.1). So Shadleaf cannot close an open dialog or remove
-the toasts before the snapshot, and after a request that pushes a URL, the components outside its target no longer
-work ([htmx#4221](https://github.com/bigskysoftware/htmx/issues/4221)).
-
-#### Response headers and events
-
-`HX-Trigger` works as in htmx 2: a JSON object of event names and details, which Shadleaf's `sl-toast`,
-`sl-dialog-close` and `sl-popover-close` are. `HX-Trigger-After-Swap` and `HX-Trigger-After-Settle` are gone, and so
-are `HtmxResponse.addTriggerAfterSwap()` and `addTriggerAfterSettle()` in htmx-spring-boot 6; the guides use
-`HX-Trigger`. `HX-Redirect`, `HX-Location`, `HX-Refresh`, `HX-Push-Url`, `HX-Replace-Url`, `HX-Retarget`, `HX-Reswap`
-and `HX-Reselect` remain.
-
-#### Swapping
-
-- **A response that holds only out-of-band content swaps nothing into the target.** htmx 2 emptied the target then;
-  htmx 4 skips the main swap when only `hx-swap-oob` elements are left, so the delete in the [alert dialog](https://shadleaf.dev/current/components/alert-dialog.md#confirming-with-htmx),
-  whose answer is the next row out of band, would keep its row. Ask for the empty swap with `swapEmpty:true`
-  (`"allowEmptySwapAfterOOB": true` in the config does it everywhere):
+- **A response that holds only out-of-band content swaps nothing into the target.** So the delete in the
+  [alert dialog](https://shadleaf.dev/current/components/alert-dialog.md#confirming-with-htmx), whose answer is the next row out of band, would
+  keep its row. Ask for the empty swap with `swapEmpty:true` (`"allowEmptySwapAfterOOB": true` in the config does it
+  everywhere):
 
   ```html
   <sl:button variant="destructive" hx:delete="@{/members/{id}(id=${member.id})}"
@@ -5095,16 +5290,13 @@ and `HX-Reselect` remain.
   ```
 
   A toast sent out of band into `#toaster` needs nothing.
+- **Error answers are swapped in.** A `4xx` or `5xx` response replaces the target like any other. Use
+  `hx-status:5xx="swap:none"`, or `"noSwap": [204, 304, "4xx", "5xx"]` in the config, where you would rather leave the
+  page alone, or answer a failed htmx request with an error toast: see [Error handling](https://shadleaf.dev/current/guides/error-handling.md#htmx-requests).
 - **`hx-delete` leaves the enclosing form out**, like `hx-get`: add `hx-include="closest form"` where it needs the
   form's fields.
-- **`hx-disabled-elt` is `hx-disable`**, and htmx 2's `hx-disable` (leave this element alone) is `hx-ignore`. The
-  indicator class is still `htmx-request`, and `hx-indicator`, `hx-sync="this:replace"`, `hx-swap-oob` and `show:none`
-  work as before. A boosted link still scrolls to the top of the page unless `show:none` is there.
-
-#### What else changed for Shadleaf
-
-- **Validating as you type is htmx 4 only.** [`<sl:form validate>`](https://shadleaf.dev/current/components/form.md#validating-as-you-type)
-  swaps with `outerMorph` and `<hx-partial>`, which htmx 2 does not have.
+- **`hx-disable` disables elements during a request** (`hx-ignore` leaves an element alone). The indicator class is
+  `htmx-request`.
 - **Do not morph a combobox, select, calendar or date picker yourself.** Their scripts build part of their markup in
   the browser (the combobox's input and list, the calendar's months, the date picker's button text and name). A
   morph (`outerMorph`, `innerMorph`) makes the page match the server's markup and removes those parts, and the
@@ -5112,36 +5304,6 @@ and `HX-Reselect` remain.
   or put `hx-morph-skip` on the component to leave it out of the morph (it then keeps its value and ignores what the
   server sent for it). Validating as you type morphs fields too, but Shadleaf keeps these components through its own
   swaps.
-
-- **Load htmx's Alpine extension.** htmx 4's settle step puts every attribute of the server's markup back on a swapped
-  element whose `id` stayed the same, removing the ones the components set when they start (`aria-expanded` on a
-  menu's trigger, for one). Load `ext/hx-alpine-compat.js` after htmx: it holds Alpine back until the settle is done.
-  The htmx 4 webjar has it. Alpine must start after the extension, so both scripts go before the `assets` fragment, which starts Alpine (its module script runs in document order with
-  the `defer` scripts):
-
-  ```html
-  <script th:src="@{/webjars/htmx.org/dist/htmx.min.js}" defer></script>
-  <script th:src="@{/webjars/htmx.org/dist/ext/hx-alpine-compat.min.js}" defer></script>
-  <th:block th:replace="~{sl/layout :: assets}"></th:block>
-  ```
-
-  With `shadleaf.assets.alpine=external`, they go before the script that loads the application's Alpine.
-
-  Without it, turn the settle off, `<meta name="htmx-config" content='{"defaultSettleDelay":0}'>` (or `settle:0` in
-  one `hx-swap`), which also turns off htmx's settle transitions.
-- **Error answers are swapped in.** htmx 4 swaps a `4xx` or `5xx` response like any other, where htmx 2 leaves the
-  page alone. A [dialog or sheet body](https://shadleaf.dev/current/components/dialog.md#loaded-into-the-dialog-a-body) stops that for the
-  requests into it, so a failed save still keeps what was typed; elsewhere, use `hx-status:5xx="swap:none"` or
-  `"noSwap": [204, 304, "4xx", "5xx"]` in the config where you want htmx 2's behavior.
-- **`HX-Trigger` runs after the swap**, on the element that sent the request, or on the document when the swap
-  removed it. A dialog, alert dialog or sheet whose request answers with `sl-dialog-close` closes when the swap
-  starts instead, as on htmx 2: the page behind a modal dialog is inert, so otherwise htmx could not put the focus
-  back on a replaced opener (by its id) or on an `autofocus` element in the answer. Send `sl-popover-close` from a
-  request whose element stays (`HtmxReswap.none()`, or a target elsewhere); `sl-toast` works either way.
-- **Use htmx 4.0.1 or later. A `null` detail in `HX-Trigger` throws in htmx 4.0.0** (`detail.cancelled` in its `trigger()`; 4.0.1 reads
-  `detail?.cancelled`, see [htmx#4135](https://github.com/bigskysoftware/htmx/issues/4135)). htmx-spring-boot sends one
-  for an event without a detail when another event of the same response has one, such as `sl-dialog-close` next to a
-  toast: on 4.0.0, give it an empty detail there, `htmxResponse.addTrigger("sl-dialog-close", Map.of())`.
 
 ---
 
@@ -5160,21 +5322,7 @@ user types and replaces only the table, and the links and the address bar stay w
 
 This guide follows sample-01's `/people` page (`samples/shadleaf-sample-01`): 270 people in an H2 database, sorted,
 paged and searched by Spring Data JPA, with a menu of actions per row; and its `/people-load-more` page, which reads
-them a `Slice` at a time. Loading htmx is in [Forms with htmx](https://shadleaf.dev/current/guides/htmx.md#loading-htmx).
-
-> **Caution: htmx 4**
->
-> The snippets on this page are htmx 2, and on htmx 4 they break without an error. Sample-01 runs on htmx 4, with
-> these four changes, all in [htmx 2 and htmx 4](https://shadleaf.dev/current/guides/htmx.md#htmx-2-and-htmx-4):
->
-> - `#people-results` needs `hx-boost:inherited`, `hx-target:inherited`, `hx-select:inherited` and `hx-swap:inherited`
->   (and `hx-boost:inherited` on the body): without them, the sort, page and size links are plain links and the menu
->   items have no target. `hx-select="unset"` on the Delete item becomes `hx-select=""`.
-> - `getTarget()` is `"body"` for a link the body boosts, not null: use the check from the
->   [application shell](https://shadleaf.dev/current/components/application-shell.md#with-htmx).
-> - Back and forward ask the server again whatever the form says: `hx-history="false"` does nothing, and the
->   [Back and forward](#back-and-forward) section does not apply.
-> - An `HX-Trigger` event is dispatched after the swap, not before it.
+them a `Slice` at a time. Loading htmx is in [htmx](https://shadleaf.dev/current/guides/htmx.md#loading-htmx).
 
 ### The page
 
@@ -5184,14 +5332,15 @@ Two parts: the search form, which htmx never replaces, and the results (the tabl
 <form id="people-search" role="search" method="get" th:action="@{/people}"
       hx:get="@{/people}" hx-trigger="input changed delay:300ms, search, submit" hx-sync="this:replace"
       hx-target="#people-results" hx-select="#people-results" hx-swap="outerHTML show:none"
-      hx-push-url="true" hx-history="false">
+      hx-push-url="true">
   <sl:input type="search" id="people-q" name="q" th:value="${search}" aria-label="Search people"
             placeholder="Filter by name or email…" autocomplete="off"/>
   <p id="people-status" class="visually-hidden" role="status" th:text="${found}"></p>
 </form>
 
 <div id="people-results" th:fragment="results"
-     hx-boost="true" hx-target="#people-results" hx-select="#people-results" hx-swap="outerHTML show:none">
+     hx-boost:inherited="true" hx-target:inherited="#people-results" hx-select:inherited="#people-results"
+     hx-swap:inherited="outerHTML show:none">
   <sl:query-params except="q" form="people-search"/>
   <p th:if="${fragment}" id="people-status" hx-swap-oob="innerHTML" th:text="${found}"></p>
   <sl:table th:page="${people}">
@@ -5221,7 +5370,7 @@ same without a context path.)
 
 ### The controller
 
-The controller answers an htmx request with the results alone, as the [htmx form](https://shadleaf.dev/current/guides/htmx.md) does, and every other
+The controller answers an htmx request with the results alone, as the [htmx form](https://shadleaf.dev/current/guides/forms-htmx.md) does, and every other
 request with the page:
 
 ```java
@@ -5236,20 +5385,22 @@ public String people(@RequestParam(required = false) String q,
   model.addAttribute("search", search);
   model.addAttribute("found", search.isEmpty() ? ""
       : people.getTotalElements() == 1 ? "1 person found" : people.getTotalElements() + " people found");
-  boolean fragment = htmxRequest.isHtmxRequest() && !htmxRequest.isHistoryRestoreRequest()
-      && !(htmxRequest.isBoosted() && htmxRequest.getTarget() == null);
+  boolean fragment = HtmxRequests.wantsFragment(htmxRequest);
   model.addAttribute("fragment", fragment);
   return fragment ? "people :: results" : "people";
 }
 ```
 
-A history restore (see [below](#back-and-forward)) also sends `HX-Request`, but wants the whole page. So does a link
-that `hx-boost` on the body sends, such as the [sidebar's](https://shadleaf.dev/current/components/sidebar.md#htmx): it has `HX-Boosted` and no
-`HX-Target` (the body has no id; on htmx 4 it is `body`, and the check changes), where the table's own boosted links
-target the results. htmx-spring-boot
-adds `Vary: HX-Request` to the answer of an htmx request, so the browser never shows the fragment where it cached the
-page. Limit the sortable properties and add a unique last sort key as the [table](https://shadleaf.dev/current/components/table.md#limit-what-can-be-sorted)
-explains; the sample does both.
+Not every htmx request wants the results alone.
+The back button ([history restore](#back-and-forward)) and the links in the [sidebar](https://shadleaf.dev/current/components/sidebar.md#htmx)
+also send `HX-Request`, but they want the whole page.
+`HtmxRequests.wantsFragment` tells them apart: see [Fragment or whole page](https://shadleaf.dev/current/guides/forms-htmx.md#fragment-or-whole-page).
+
+htmx-spring-boot adds `Vary: HX-Request` to every htmx response.
+This way, the browser never shows a cached fragment where it expects the whole page.
+
+The [table](https://shadleaf.dev/current/components/table.md#limit-what-can-be-sorted) page explains why you should limit the sortable
+properties and add a unique last sort key. The sample does both.
 
 ### Ask for the page's own URL
 
@@ -5288,19 +5439,18 @@ whole page has the id once. Keep the region out of the swapped part: a live regi
 
 ### Sort, page and size links
 
-`hx-boost="true"` on `#people-results` turns every link inside it into an htmx request for that link's URL: the sort
-links in the headers, the page links and the rows-per-page menu's items. They inherit `hx-target`, `hx-select` and
-`hx-swap` from the same element, so each replaces the results and pushes its address, as following the link would.
+`hx-boost:inherited="true"` on `#people-results` turns every link inside it into an htmx request for that link's URL:
+the sort links in the headers, the page links and the rows-per-page menu's items. They inherit `hx-target`,
+`hx-select` and `hx-swap` from the same element (each with `:inherited`, as htmx 4 inherits nothing otherwise), so
+each replaces the results and pushes its address, as following the link would.
 
 - **Focus.** htmx gives the focus back to the element with the id of the one that had it, if the swap replaced that
   element. Every link Shadleaf builds has a stable id (`sort-name`, `page-next`, `page-3`, and the size menu's button
   `page-size-trigger`, which the menu focuses before it follows the chosen size), so after a click on Next the focus is
   on the new Next, and the keyboard user can press Enter again. Ids get the [qualifier](https://shadleaf.dev/current/components/table.md#two-tables-on-one-page)
   as a prefix, so two tables on a page keep theirs apart.
-- **Scrolling.** A boosted link scrolls to the top of the target by default (`scrollIntoViewOnBoost`). `show:none` in
-  `hx-swap` keeps the page where it is, which suits a pagination at the bottom of a long table; the focused link stays
-  in view. (htmx 4 has no `scrollIntoViewOnBoost` setting, and still scrolls a boosted swap to the top unless
-  `show:none` says otherwise.)
+- **Scrolling.** A boosted link scrolls to the top by default. `show:none` in `hx-swap` keeps the page where it is,
+  which suits a pagination at the bottom of a long table; the focused link stays in view.
 - **The search.** The links are built from the request, so they keep `q`: sorting the search results sorts the search
   results.
 
@@ -5333,7 +5483,7 @@ role, the current one checked) and Delete.
         <sl:dropdown-menu-separator/>
         <sl:dropdown-menu-item as="a" variant="destructive" th:href="@{|/people/${person.id}/delete${query}|}"
                                hx:get="@{|/people/${person.id}/delete${query}|}" hx-target="#modal-root"
-                               hx-select="unset" hx-swap="innerHTML">
+                               hx-select="" hx-swap="innerHTML">
           <sl:icon name="trash-2"/>Delete
         </sl:dropdown-menu-item>
       </sl:dropdown-menu-content>
@@ -5357,8 +5507,8 @@ role, the current one checked) and Delete.
   `#people-results`; `hx-boost="false"` makes it a normal link.
 - **Delete asks first.** Without JavaScript the link opens a page asking the same question, with a form that posts
   `delete=<id>` to the people page's address (the delete link carries its query string) and a Cancel link back. With
-  htmx the same URL answers `HX-Request` with an alert dialog for `#modal-root`; `hx-select="unset"` drops the
-  `#people-results` the item would inherit. The dialog's Delete button has `hx:post` to the people page's address
+  htmx the same URL answers `HX-Request` with an alert dialog for `#modal-root`; an empty `hx-select=""` drops the
+  `#people-results` the item would inherit (the item's own attribute wins, and an empty selector selects nothing). The dialog's Delete button has `hx:post` to the people page's address
   and `hx-target`/`hx-select` `#people-results`; the answer closes the dialog with `sl-dialog-close`, then shows the
   toast, as in the [confirm with htmx](https://shadleaf.dev/current/components/alert-dialog.md) example.
 
@@ -5391,20 +5541,21 @@ A menu per row is the menu's markup in every row: the trigger, the items and the
 (`TablePerformanceTest` in the starter, `mvn test -Pperformance`, Java 25 on an arm64 Mac), against the
 200 buttons with an icon that serve as the baseline:
 
-| A table of 50 rows | Render | HTML | Gzipped |
-| --- | --- | --- | --- |
-| text cells only | 0.17 ms | 6.7 KB | 0.9 KB |
-| with a badge per row | 0.41 ms | 10.0 KB | 1.0 KB |
-| with a badge and the menu's trigger only | 2.2 ms | 53.4 KB | 2.4 KB |
-| with a badge and the menu above | 8.9 ms | 222 KB | 5.3 KB |
-| (baseline: 200 buttons with an icon) | 3.7 ms | 116 KB | 1.4 KB |
+| A table of 50 rows                       | Render  | HTML    | Gzipped |
+|------------------------------------------|---------|---------|---------|
+| text cells only                          | 0.17 ms | 6.7 KB  | 0.9 KB  |
+| with a badge per row                     | 0.41 ms | 10.0 KB | 1.0 KB  |
+| with a badge and the menu's trigger only | 2.2 ms  | 53.4 KB | 2.4 KB  |
+| with a badge and the menu above          | 8.9 ms  | 222 KB  | 5.3 KB  |
+| (baseline: 200 buttons with an icon)     | 3.7 ms  | 116 KB  | 1.4 KB  |
 
 So a menu costs about 0.17 ms and 4 KB of HTML per row on the server, and next to nothing on the wire, as its markup
 repeats. That is less than the query behind the page, so sample-01 renders a menu per row, which also works without
-JavaScript. A page of hundreds of rows with long menus could render only the trigger and fetch the items when the menu
-opens (`hx-get` on the content with `hx-trigger="toggle once"`), at the price of a menu that is empty without
-JavaScript and for a moment after it opens; Shadleaf does not test that pattern, and a smaller page size is usually
-the better answer.
+JavaScript.
+
+A page of hundreds of rows with long menus could render only the trigger and fetch the items when the menu
+opens (`hx-get` on the content with `hx-trigger="toggle once"`).
+The drawback would be that the menu is empty without JavaScript and for a moment after it opens and the request is ongoing.
 
 ### Selection and a bulk action
 
@@ -5434,9 +5585,9 @@ in the header, the selection count in the footer, and a Delete selected button t
   made the request. The answer sends `sl-dialog-close` and `sl-toast`; the dialog only closes on an event from inside
   it, so the button inside the dialog makes the request (a non-`GET` request from inside a form sends the form's
   values). Without JavaScript the same button submits the form.
-- **Focus.** `HX-Trigger`'s events run before the swap: the dialog closes and gives the focus back to Delete selected,
-  and htmx then finds the new Delete selected by its id. (htmx 4 dispatches them after the swap, so the dialog closes
-  when the new table is already there. The page's tests do not cover this order: check where the focus lands.) The toast says how many people were deleted.
+- **Focus.** htmx dispatches `HX-Trigger`'s events after the swap, but an alert dialog whose request answers with
+  `sl-dialog-close` closes when the swap starts: it gives the focus back to Delete selected, and htmx then finds the
+  new Delete selected by its id. The toast says how many people were deleted.
 - **The selection resets.** The swap brings new checkboxes, unchecked; select-all and the count follow them. So does
   every sort, page and search: the selection is per page.
 
@@ -5491,8 +5642,7 @@ The controller answers `HX-Request` with the fragment of one slice, and every ot
 @GetMapping("/people-load-more")
 public String loadMore(@PageableDefault(size = 20, sort = "name") Pageable pageable, HtmxRequest htmxRequest,
     Model model) {
-  boolean fragment = htmxRequest.isHtmxRequest() && !htmxRequest.isHistoryRestoreRequest()
-      && !(htmxRequest.isBoosted() && htmxRequest.getTarget() == null);
+  boolean fragment = HtmxRequests.wantsFragment(htmxRequest);
   Slice<Person> people;
   if (fragment) {
     people = repository.findAllBy(pageable);
@@ -5531,19 +5681,16 @@ The Load more link has none of these problems.
 
 ### Back and forward
 
-htmx keeps a snapshot of the page for each address it pushed, and puts it back on the back button. The snapshot is the
-markup, and a field's typed value is not in the markup: going back from "grace" to "ada" would show the results for
-"ada" under a field reading whatever the first load put there. So the form has `hx-history="false"`: htmx keeps no
-snapshot of this page and, on back and forward, asks the server for the page at that address instead
-(`HX-History-Restore-Request`), which renders the field and the table for it. That is one request per step back.
+htmx keeps no snapshots of the pages it pushed: on back and forward it asks the server for the page at that address,
+with `HX-History-Restore-Request`, and the controller's check sends the whole page for that header. So going back
+from "grace" to "ada" renders the field and the table for "ada" again. That is one request per step back. See
+[Back button and history](https://shadleaf.dev/current/guides/forms-htmx.md#back-button-and-history).
 
-An application that would rather keep the snapshots can update the field's `value` attribute as the user types, in a
-script of its own; Shadleaf ships none for it.
-
-htmx 4 keeps no snapshots at all: on back and forward it asks the server for the page, with
-`HX-History-Restore-Request`, whether the form has `hx-history="false"` or not. The attribute and the stale field
-problem are gone, and the controller's check, which sends the whole page for that header, is all it needs. See
-[htmx 2 and htmx 4](https://shadleaf.dev/current/guides/htmx.md#history).
+htmx 2 does keep a snapshot of the page for each address it pushed, and puts it back on the back button. The snapshot
+is the markup, and a field's typed value is not in the markup: going back from "grace" to "ada" would show the
+results for "ada" under a field reading whatever the first load put there. On htmx 2, give the form
+`hx-history="false"`: htmx then keeps no snapshot of this page and asks the server instead, as htmx 4 does. See
+[Still using htmx 2?](https://shadleaf.dev/current/guides/htmx.md#history).
 
 ### Without JavaScript
 
@@ -5551,18 +5698,959 @@ The form is a `GET` form with one field, so Enter sends it without a button, and
 `/people?q=ada&sort=email,asc&size=50` (the hidden inputs are part of the form through `form="people-search"`). The
 links are links. Every step is a page load, and every address is one the controller answers with the whole page.
 
-### Tests
+---
 
-Sample-01's `PeoplePageTest` checks the server side over HTTP: the search on name and email, the links and hidden
-inputs keeping `q`, sort and size and dropping the page, the empty result, the fragment for `HX-Request` and the whole
-page for a history restore, and the row menus (their markup, a role change and a delete with and without htmx, the
-confirm page and dialog, where the focus goes); `PeopleMultiselectPageTest` the bulk delete with and without htmx;
-`PeopleLoadMorePageTest` the slices, the links and every person loaded once. The docs' `table-htmx.spec.ts` runs the
-same markup in Chromium and Firefox under a strict Content-Security-Policy: the debounce, one request for a burst of
-typing, what is typed while a request is out, Enter, the pushed address, the focus after a sort or page link, back
-and forward, the form without htmx, a row menu posting with htmx and keeping the focus, Load more (rows appended, one
-Load more row, the focus on the first new row, the address replaced, select-all and the count, the link without
-htmx) and endless scrolling; `table-selection.spec.ts` the selection through htmx swaps and history.
+## Error handling
+
+> Show errors to the user for full page requests, htmx requests and REST APIs; error pages built from Shadleaf components, and an error toast for a failed htmx request.
+
+Source: https://shadleaf.dev/current/guides/error-handling/
+
+An application built with Shadleaf typically receives three kinds of requests, and each one needs a different way of
+reporting errors:
+
+| Request                      | What the user should see                   | Handled by                                                           |
+|------------------------------|--------------------------------------------|----------------------------------------------------------------------|
+| Full page (`@Controller`)    | An error page inside the application shell | Spring Boot's `error/<status>.html` templates                        |
+| htmx (`@Controller` + htmx)  | An error toast, the page stays untouched   | A `HandlerExceptionResolver` that sends the `sl-toast` event         |
+| REST API (`@RestController`) | A JSON error response                      | [Error Handling Spring Boot Starter](#rest-controllers)              |
+
+The three approaches complement each other and can be used together in one application.
+
+> **Tip: Looking for form validation?**
+>
+> A form the user filled in wrongly is no error in the sense of this page: the controller renders the form again, with
+> its errors next to the fields. See [Form errors](https://shadleaf.dev/current/components/form-errors.md) and
+> [Forms with htmx](https://shadleaf.dev/current/guides/forms-htmx.md), and [Validating as you type](https://shadleaf.dev/current/components/form.md#validating-as-you-type) to
+> check each field on the server while the user edits it.
+
+### Error pages
+
+Spring Boot renders a template from the `error` directory when a full page request fails. It looks for the exact
+status code first, and falls back to the series:
+
+```
+src/main/resources/templates/error/
+├── 403.html   # access denied
+├── 404.html   # unknown URL
+├── 4xx.html   # any other client error
+└── 5xx.html   # any server error
+```
+
+Best practices:
+
+- **Render error pages inside the application shell**, using the same layout as your other pages, so the user keeps
+  the navigation and can easily continue.
+- **Provide at least `4xx.html` and `5xx.html`**, so the user never sees Spring Boot's "Whitelabel Error Page". Add
+  dedicated pages for the status codes that need a specific message, typically `403` and `404`.
+- **Tell the user what to do next**: go back home, sign in with another account, contact the administrator, …
+- **Show the technical details only when Spring Boot is configured to include them**, so you can enable them locally
+  and keep them hidden in production (see [Technical details](#technical-details)).
+
+The examples below assume a `layout/main :: layout(pageTitle, content)` template that renders the page title as the
+`h1`, as in the [application shell](https://shadleaf.dev/current/components/application-shell.md) and sample-02. Each page puts an
+[empty state](https://shadleaf.dev/current/components/empty.md) where the content would be, with an icon, what went wrong and a way out. Copy
+them into a new project and adapt the layout call and the texts.
+
+This is what the `404` page shows below its title:
+
+**Example: On an error page.** The content of a 404 page, from the Error handling guide.
+
+```html
+<sl:empty border>
+  <sl:empty-header>
+    <sl:empty-media variant="icon"><sl:icon name="file-question-mark"/></sl:empty-media>
+    <sl:empty-title level="2">This page does not exist</sl:empty-title>
+    <sl:empty-description>
+      The address may be mistyped, or the page has moved. Check the address, or start again from the home page.
+    </sl:empty-description>
+  </sl:empty-header>
+  <sl:empty-content>
+    <sl:button as="a" th:href="@{/}">
+      <sl:slot name="icon-start"><sl:icon name="house"/></sl:slot>
+      Go to the home page
+    </sl:button>
+  </sl:empty-content>
+</sl:empty>
+```
+
+```html title="src/main/resources/templates/error/404.html"
+<!DOCTYPE html>
+<html lang="en"
+      xmlns:th="http://www.thymeleaf.org"
+      xmlns:sl="https://shadleaf.dev/sl"
+      th:replace="~{layout/main :: layout('Page not found', ~{::#page-content})}">
+<body>
+<div id="page-content">
+  <sl:empty border>
+    <sl:empty-header>
+      <sl:empty-media variant="icon"><sl:icon name="file-question-mark"/></sl:empty-media>
+      <sl:empty-title level="2">This page does not exist</sl:empty-title>
+      <sl:empty-description>
+        The address may be mistyped, or the page has moved. Check the address, or start again from the home page.
+      </sl:empty-description>
+    </sl:empty-header>
+    <sl:empty-content>
+      <sl:button as="a" th:href="@{/}">
+        <sl:slot name="icon-start"><sl:icon name="house"/></sl:slot>
+        Go to the home page
+      </sl:button>
+    </sl:empty-content>
+  </sl:empty>
+</div>
+</body>
+</html>
+```
+
+The `403` page offers to sign out, so the user can sign in with another account. It posts to Spring Security's default
+logout endpoint; `th:action` adds the CSRF token.
+
+```html title="src/main/resources/templates/error/403.html"
+<!DOCTYPE html>
+<html lang="en"
+      xmlns:th="http://www.thymeleaf.org"
+      xmlns:sl="https://shadleaf.dev/sl"
+      th:replace="~{layout/main :: layout('Access denied', ~{::#page-content})}">
+<body>
+<div id="page-content">
+  <sl:empty border>
+    <sl:empty-header>
+      <sl:empty-media variant="icon"><sl:icon name="shield-x"/></sl:empty-media>
+      <sl:empty-title level="2">You do not have access to this page</sl:empty-title>
+      <sl:empty-description>
+        Sign out and sign in again with another account, or ask the administrator to give your account the roles it needs.
+      </sl:empty-description>
+    </sl:empty-header>
+    <sl:empty-content>
+      <form method="post" th:action="@{/logout}">
+        <sl:button type="submit" variant="outline">
+          <sl:slot name="icon-start"><sl:icon name="log-out"/></sl:slot>
+          Sign out
+        </sl:button>
+      </form>
+      <sl:button as="a" variant="link" th:href="@{/}">Go to the home page</sl:button>
+    </sl:empty-content>
+  </sl:empty>
+</div>
+</body>
+</html>
+```
+
+The pages for a whole series show the status and its reason phrase (`status` and `error`, which Spring Boot always
+puts in the model), and the technical details:
+
+```html title="src/main/resources/templates/error/4xx.html"
+<!DOCTYPE html>
+<html lang="en"
+      xmlns:th="http://www.thymeleaf.org"
+      xmlns:sl="https://shadleaf.dev/sl"
+      th:replace="~{layout/main :: layout('Error', ~{::#page-content})}">
+<body>
+<div id="page-content">
+  <sl:empty border>
+    <sl:empty-header>
+      <sl:empty-media variant="icon"><sl:icon name="circle-alert"/></sl:empty-media>
+      <sl:empty-title level="2">[[${status}]] [[${error}]]</sl:empty-title>
+      <sl:empty-description>
+        The request could not be handled. Go back and try again, or contact the administrator if it keeps happening.
+      </sl:empty-description>
+    </sl:empty-header>
+    <sl:empty-content>
+      <sl:button as="a" th:href="@{/}">
+        <sl:slot name="icon-start"><sl:icon name="house"/></sl:slot>
+        Go to the home page
+      </sl:button>
+    </sl:empty-content>
+  </sl:empty>
+  <th:block th:replace="~{error/error-details :: error-details}"></th:block>
+</div>
+</body>
+</html>
+```
+
+```html title="src/main/resources/templates/error/5xx.html"
+<!DOCTYPE html>
+<html lang="en"
+      xmlns:th="http://www.thymeleaf.org"
+      xmlns:sl="https://shadleaf.dev/sl"
+      th:replace="~{layout/main :: layout('Error', ~{::#page-content})}">
+<body>
+<div id="page-content">
+  <sl:empty border>
+    <sl:empty-header>
+      <sl:empty-media variant="icon"><sl:icon name="server-crash"/></sl:empty-media>
+      <sl:empty-title level="2">Something went wrong on our side</sl:empty-title>
+      <sl:empty-description>
+        It is not your fault, and the error has been logged. Try again in a moment, or contact the administrator if it
+        keeps happening.
+      </sl:empty-description>
+    </sl:empty-header>
+    <sl:empty-content>
+      <sl:button as="a" th:href="@{/}">
+        <sl:slot name="icon-start"><sl:icon name="house"/></sl:slot>
+        Go to the home page
+      </sl:button>
+    </sl:empty-content>
+  </sl:empty>
+  <th:block th:replace="~{error/error-details :: error-details}"></th:block>
+</div>
+</body>
+</html>
+```
+
+When Spring Security protects the application, a visitor who is not signed in must be able to see the error pages too.
+Spring Security also checks the error dispatch, so without this an unknown URL sends them to the sign-in page instead:
+
+```java
+http.authorizeHttpRequests(requests -> requests
+    .dispatcherTypeMatchers(DispatcherType.ERROR).permitAll()
+    // ... your other rules
+);
+```
+
+#### Technical details
+
+Spring Boot adds the exception's class, its message and its stack trace to the model of the error page (`exception`,
+`message` and `trace`) only when it is configured to. Never expose them in production. Keep them hidden by default
+and enable them only in a local profile:
+
+```yaml title="application.yml"
+spring:
+  web:
+    error:
+      include-message: never
+      include-stacktrace: never
+```
+
+```yaml title="application-local.yml"
+spring:
+  web:
+    error:
+      include-message: always
+      include-exception: true
+      include-stacktrace: always
+```
+
+A [collapsible](https://shadleaf.dev/current/components/collapsible.md) in its [panel](https://shadleaf.dev/current/components/collapsible.md#panel) variant shows them
+below the empty state when they are there, and renders nothing in production. The stack trace goes in a
+[code block](https://shadleaf.dev/current/components/code-block.md), which keeps its line breaks, scrolls its long lines and lets the user copy
+it into a bug report. Keep it in a template of its own, so `4xx.html` and `5xx.html` share it. Spring Boot only looks
+up `error/<status>` and `error/<series>`, so the file can sit next to them:
+
+```html title="src/main/resources/templates/error/error-details.html"
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org" xmlns:sl="https://shadleaf.dev/sl">
+<body>
+<th:block th:fragment="error-details">
+  <sl:collapsible th:if="${exception != null or message != null or trace != null}"
+                  variant="panel"
+                  class="error-details">
+    <sl:collapsible-trigger>Technical details</sl:collapsible-trigger>
+    <sl:collapsible-content>
+      <!--/* The trace starts with the exception and its message; without it, show those. */-->
+      <sl:code-block th:if="${trace}">[[${trace}]]</sl:code-block>
+      <th:block th:unless="${trace}">
+        <p th:if="${exception}"><code th:text="${exception}"></code></p>
+        <p th:if="${message}" th:text="${message}"></p>
+      </th:block>
+    </sl:collapsible-content>
+  </sl:collapsible>
+</th:block>
+</body>
+</html>
+```
+
+The panel draws the full-width trigger, the chevron and the muted background while it is open. Your own stylesheet
+adds some space above it, sets the code block apart from the muted panel, and limits the height of the stack trace,
+which is long, so it scrolls:
+
+```css
+.error-details {
+  margin-block-start: 1.5rem;
+}
+
+.error-details .code-block {
+  background: var(--background);
+}
+
+.error-details .code-block-content {
+  max-block-size: 30rem;
+  font-size: 0.75rem;
+}
+```
+
+With the details enabled, the `5xx` page looks like this (the details are open here, on the page they start closed):
+
+**Example: On an error page, with the technical details.** The content of a 5xx page with Spring Boot's error details enabled, from the Error handling guide. The details are open here; on the page they start closed.
+
+```html
+<sl:empty border>
+  <sl:empty-header>
+    <sl:empty-media variant="icon"><sl:icon name="server-crash"/></sl:empty-media>
+    <sl:empty-title level="2">Something went wrong on our side</sl:empty-title>
+    <sl:empty-description>
+      It is not your fault, and the error has been logged. Try again in a moment, or contact the administrator if
+      it keeps happening.
+    </sl:empty-description>
+  </sl:empty-header>
+  <sl:empty-content>
+    <sl:button as="a" th:href="@{/}">
+      <sl:slot name="icon-start"><sl:icon name="house"/></sl:slot>
+      Go to the home page
+    </sl:button>
+  </sl:empty-content>
+</sl:empty>
+<sl:collapsible th:if="${exception != null or message != null or trace != null}"
+                variant="panel"
+                class="error-details">
+  <sl:collapsible-trigger>Technical details</sl:collapsible-trigger>
+  <sl:collapsible-content>
+    <sl:code-block th:if="${trace}">[[${trace}]]</sl:code-block>
+    <th:block th:unless="${trace}">
+      <p th:if="${exception}"><code th:text="${exception}"></code></p>
+      <p th:if="${message}" th:text="${message}"></p>
+    </th:block>
+  </sl:collapsible-content>
+</sl:collapsible>
+```
+
+### htmx requests
+
+htmx 4 swaps error responses (4xx/5xx) into the target, so a failing htmx request would put a whole error page in
+the middle of your page (see [Forms with htmx](https://shadleaf.dev/current/guides/forms-htmx.md#swapping)). Instead of handling this in every controller, register one
+`HandlerExceptionResolver` that turns the exception of any htmx request into an error
+[toast](https://shadleaf.dev/current/components/toast.md), and prevents the swap with `HX-Reswap: none`. htmx processes the `HX-Trigger` header
+of error responses too, and the `<sl:toaster>` in your layout shows the toast.
+
+The resolver has to decide which status to use and which message is safe to show. Exception messages often contain
+internal details (SQL, constraint names, class names, …), so by default the user only sees a generic message. There
+are two ways to tell the resolver otherwise, each in a variant for an application in one language (a) and in several
+(b):
+
+| Option                                                                                              | Use when                                | A user-facing error is…                                                                        |
+|-----------------------------------------------------------------------------------------------------|-----------------------------------------|------------------------------------------------------------------------------------------------|
+| [1a: Marker interface](#option-1a-marker-interface)                                                 | Only Thymeleaf pages, one language      | An exception that implements `UserFacingException`                                             |
+| [1b: Marker interface with translations](#option-1b-marker-interface-with-translations)             | Only Thymeleaf pages, several languages | The same, with a message key instead of a text                                                 |
+| [2a: Error Handling Starter](#option-2a-error-handling-starter)                                     | Also a REST API, one language           | An exception mapped to a status via `@ResponseStatus`, `ResponseStatusException` or properties |
+| [2b: Error Handling Starter with translations](#option-2b-error-handling-starter-with-translations) | Also a REST API, several languages      | The same, with a message key named after the starter's error code                              |
+
+In every option, any other exception shows the toast "An unexpected error occurred." and, as a `5xx`, is logged as an
+error.
+
+#### Option 1a: marker interface
+
+Without extra dependencies, mark the exceptions that should be reported to the user with an interface that provides
+the HTTP status and a message for the user. The user message is kept separate from the exception message, so the
+latter can stay technical for the logs.
+
+  1. Add the marker interface:
+
+     ```java title="UserFacingException.java"
+     /**
+      * Marks an exception that is reported to the user. Exceptions without this marker are shown
+      * with a generic message.
+      */
+     public interface UserFacingException {
+
+       /** The HTTP status of the response. */
+       HttpStatusCode getStatusCode();
+
+       /**
+        * The message shown to the user. Unlike {@link Throwable#getMessage()}, which ends up in the
+        * logs, it must not contain technical details.
+        */
+       String getUserMessage();
+     }
+     ```
+  2. Add the resolver:
+
+     ```java title="HtmxErrorToastResolver.java"
+     /**
+      * Shows exceptions of htmx requests as an error toast instead of swapping the error
+      * responses. Only the message of a {@link UserFacingException} is shown; any other exception
+      * gets a generic message.
+      */
+     class HtmxErrorToastResolver implements HandlerExceptionResolver {
+
+       private static final Logger LOGGER = LoggerFactory.getLogger(HtmxErrorToastResolver.class);
+       private static final String GENERIC_MESSAGE = "An unexpected error occurred.";
+
+       @Override
+       public ModelAndView resolveException(
+           HttpServletRequest request, HttpServletResponse response, Object handler, Exception ex) {
+         boolean htmx = "true".equals(request.getHeader("HX-Request"));
+         if (response.isCommitted() || (!htmx && !(ex instanceof UserFacingException))) {
+           return null;
+         }
+
+         HttpStatusCode status = HttpStatus.INTERNAL_SERVER_ERROR;
+         String message = GENERIC_MESSAGE;
+         if (ex instanceof UserFacingException userFacing) {
+           status = userFacing.getStatusCode();
+           message = userFacing.getUserMessage();
+         } else if (ex instanceof ErrorResponse errorResponse) {
+           // Spring's own exceptions (an unknown URL, a ResponseStatusException) keep their status
+           status = errorResponse.getStatusCode();
+         }
+         if (status.is5xxServerError()) {
+           LOGGER.error("Request {} {} failed", request.getMethod(), request.getRequestURI(), ex);
+         }
+
+         if (!htmx) {
+           // Full page request: let Spring Boot render the matching error/<status>.html page
+           try {
+             response.sendError(status.value(), message);
+           } catch (IOException e) {
+             throw new UncheckedIOException(e);
+           }
+           return new ModelAndView();
+         }
+
+         // Shown by <sl:toaster>, which listens for the sl-toast event
+         response.setStatus(status.value());
+         response.setHeader("HX-Trigger", "{\"sl-toast\":" + Toast.error(message).toJson() + "}");
+         response.setHeader("HX-Reswap", "none");
+         // An empty ModelAndView marks the exception as handled without rendering a view
+         return new ModelAndView();
+       }
+     }
+     ```
+  3. Register it right after Spring's `ExceptionHandlerExceptionResolver`. That way your own `@ExceptionHandler`
+     methods and `@ControllerAdvice` classes still take precedence, but the resolver runs before
+     `ResponseStatusExceptionResolver` and `DefaultHandlerExceptionResolver` turn the exception into an error page:
+
+     ```java title="HtmxErrorToastConfiguration.java"
+     @Configuration(proxyBeanMethods = false)
+     class HtmxErrorToastConfiguration implements WebMvcConfigurer {
+
+       @Override
+       public void extendHandlerExceptionResolvers(List<HandlerExceptionResolver> resolvers) {
+         int index = 0;
+         for (int i = 0; i < resolvers.size(); i++) {
+           if (resolvers.get(i) instanceof ExceptionHandlerExceptionResolver) {
+             index = i + 1;
+           }
+         }
+         resolvers.add(index, new HtmxErrorToastResolver());
+       }
+     }
+     ```
+  4. Implement the marker on your own exceptions:
+
+     ```java title="TeamNotEmptyException.java"
+     public class TeamNotEmptyException extends RuntimeException implements UserFacingException {
+
+       public TeamNotEmptyException(long teamId) {
+         super("Team " + teamId + " is still referenced by members");
+       }
+
+       @Override
+       public HttpStatusCode getStatusCode() {
+         return HttpStatus.CONFLICT;
+       }
+
+       @Override
+       public String getUserMessage() {
+         return "The team still has members and cannot be deleted";
+       }
+     }
+     ```
+
+Things to know about this option:
+
+- Only `getUserMessage()` is shown to the user. `getMessage()` stays technical and is what you see in the logs and
+  stack traces.
+- Only the marker decides what the user reads. A `ResponseStatusException`, or any of Spring's own exceptions, keeps
+  its status but shows the generic message. An exception annotated with `@ResponseStatus` gets a `500`.
+- The resolver also sets the status of a `UserFacingException` for full page requests, so Spring Boot renders the
+  matching [error page](#error-pages) (`4xx.html` for a `409`) instead of `5xx.html`.
+
+#### Option 1b: marker interface with translations
+
+For an application in several languages, the exception names a message key instead of returning the text. Spring
+already has an interface for that, `MessageSourceResolvable`: message codes, arguments and a default message, which
+the `MessageSource` turns into text in the user's language. Start from option 1a, and change it like this:
+
+  1. Make the marker extend `MessageSourceResolvable` instead of declaring `getUserMessage()`:
+
+     ```java title="UserFacingException.java"
+     /**
+      * Marks an exception that is reported to the user, with the message key of what the user
+      * reads. Exceptions without this marker are shown with a generic message.
+      */
+     public interface UserFacingException extends MessageSourceResolvable {
+
+       /** The HTTP status of the response. */
+       HttpStatusCode getStatusCode();
+     }
+     ```
+  2. Give the resolver the `MessageSource`, and resolve both messages in the locale of the request:
+
+     ```java title="HtmxErrorToastResolver.java"
+     class HtmxErrorToastResolver implements HandlerExceptionResolver {
+
+       // LOGGER and GENERIC_MESSAGE as in option 1a
+
+       private final MessageSource messageSource;
+
+       HtmxErrorToastResolver(MessageSource messageSource) {
+         this.messageSource = messageSource;
+       }
+
+       @Override
+       public ModelAndView resolveException(
+           HttpServletRequest request, HttpServletResponse response, Object handler, Exception ex) {
+         // the htmx check as in option 1a
+
+         Locale locale = RequestContextUtils.getLocale(request);
+         HttpStatusCode status = HttpStatus.INTERNAL_SERVER_ERROR;
+         String message = messageSource.getMessage("error.unexpected", null, GENERIC_MESSAGE, locale);
+         if (ex instanceof UserFacingException userFacing) {
+           status = userFacing.getStatusCode();
+           message = messageSource.getMessage(userFacing, locale);
+         } else if (ex instanceof ErrorResponse errorResponse) {
+           status = errorResponse.getStatusCode();
+         }
+
+         // logging, the error page and the toast as in option 1a
+       }
+     }
+     ```
+  3. Pass it in from the configuration class, which can inject it:
+
+     ```java title="HtmxErrorToastConfiguration.java"
+     @Configuration(proxyBeanMethods = false)
+     class HtmxErrorToastConfiguration implements WebMvcConfigurer {
+
+       private final MessageSource messageSource;
+
+       HtmxErrorToastConfiguration(MessageSource messageSource) {
+         this.messageSource = messageSource;
+       }
+
+       @Override
+       public void extendHandlerExceptionResolvers(List<HandlerExceptionResolver> resolvers) {
+         // find the index as in option 1a
+         resolvers.add(index, new HtmxErrorToastResolver(messageSource));
+       }
+     }
+     ```
+  4. Let your exceptions give the key, its arguments, and the text to show when no language has the key:
+
+     ```java title="TeamNotEmptyException.java"
+     public class TeamNotEmptyException extends RuntimeException implements UserFacingException {
+
+       private final String teamName;
+
+       public TeamNotEmptyException(long teamId, String teamName) {
+         super("Team " + teamId + " is still referenced by members");
+         this.teamName = teamName;
+       }
+
+       @Override
+       public HttpStatusCode getStatusCode() {
+         return HttpStatus.CONFLICT;
+       }
+
+       @Override
+       public String[] getCodes() {
+         return new String[] {"error.team-not-empty"};
+       }
+
+       @Override
+       public Object[] getArguments() {
+         return new Object[] {teamName};
+       }
+
+       @Override
+       public String getDefaultMessage() {
+         return "The team still has members and cannot be deleted";
+       }
+     }
+     ```
+  5. Add the messages, in every language:
+
+     ```properties title="messages.properties"
+     error.unexpected=An unexpected error occurred.
+     # {0}: the name of the team
+     error.team-not-empty=Team {0} still has members and cannot be deleted
+     ```
+
+     ```properties title="messages_nl.properties"
+     error.unexpected=Er is een onverwachte fout opgetreden.
+     # {0}: the name of the team
+     error.team-not-empty=Team {0} heeft nog leden en kan niet verwijderd worden
+     ```
+
+Things to know about this option:
+
+- `RequestContextUtils.getLocale(request)` asks the application's `LocaleResolver`, so the toast follows the same
+  language as the page: the browser's `Accept-Language` by default, or the language the user picked.
+- The message is a `MessageFormat` pattern as soon as it has arguments: write an apostrophe twice (`''`) there.
+- The texts of the error pages themselves go in message keys too, as on any other page: `#{error.not-found.title}`.
+  The [Translating](https://shadleaf.dev/current/guides/translating.md) guide covers Shadleaf's own texts, which the toaster's close button uses.
+
+#### Option 2a: Error Handling Starter
+
+If the application already uses the [Error Handling Spring Boot Starter](#rest-controllers) for its REST API, reuse its
+`HttpStatusMapper` and `ErrorMessageMapper` beans. htmx requests then follow the same rules and the same
+`error.handling` configuration as the REST controllers, and you can throw any exception:
+
+| The exception…                                              | Status                | Message shown                    |
+|-------------------------------------------------------------|-----------------------|----------------------------------|
+| is configured in `error.handling.messages`                  | as resolved below     | the configured message           |
+| is a `ResponseStatusException` (or another `ErrorResponse`) | its status            | its detail (4xx only)            |
+| is configured in `error.handling.http-statuses`             | the configured status | the exception message (4xx only) |
+| is annotated with `@ResponseStatus`                         | the annotated status  | the exception message (4xx only) |
+| anything else                                               | `500`                 | the generic message              |
+
+  1. Add the resolver:
+
+     ```java title="HtmxErrorToastResolver.java"
+     /**
+      * Shows exceptions of htmx requests as an error toast instead of swapping the error
+      * responses. The status and message are resolved like the Error Handling Spring Boot Starter
+      * does for REST controllers. Non-htmx requests are left to the regular error handling.
+      */
+     class HtmxErrorToastResolver implements HandlerExceptionResolver {
+
+       private static final Logger LOGGER = LoggerFactory.getLogger(HtmxErrorToastResolver.class);
+       private static final String GENERIC_MESSAGE = "An unexpected error occurred.";
+
+       private final HttpStatusMapper httpStatusMapper;
+       private final ErrorMessageMapper errorMessageMapper;
+
+       HtmxErrorToastResolver(HttpStatusMapper httpStatusMapper, ErrorMessageMapper errorMessageMapper) {
+         this.httpStatusMapper = httpStatusMapper;
+         this.errorMessageMapper = errorMessageMapper;
+       }
+
+       @Override
+       public ModelAndView resolveException(
+           HttpServletRequest request, HttpServletResponse response, Object handler, Exception ex) {
+         if (!"true".equals(request.getHeader("HX-Request")) || response.isCommitted()) {
+           return null;
+         }
+
+         // error.handling.http-statuses, @ResponseStatus or the status of a ResponseStatusException
+         HttpStatusCode status =
+             ex instanceof ErrorResponse errorResponse
+                 ? errorResponse.getStatusCode()
+                 : httpStatusMapper.getHttpStatus(ex);
+         // error.handling.messages, otherwise the exception message for client errors only
+         String message =
+             errorMessageMapper
+                 .getErrorMessageIfConfiguredInProperties(ex)
+                 .orElseGet(
+                     () -> status.is4xxClientError() ? clientErrorMessage(ex) : GENERIC_MESSAGE);
+         if (status.is5xxServerError()) {
+           LOGGER.error(
+               "htmx request {} {} failed", request.getMethod(), request.getRequestURI(), ex);
+         }
+
+         // Shown by <sl:toaster>, which listens for the sl-toast event
+         response.setStatus(status.value());
+         response.setHeader("HX-Trigger", "{\"sl-toast\":" + Toast.error(message).toJson() + "}");
+         response.setHeader("HX-Reswap", "none");
+         // An empty ModelAndView marks the exception as handled without rendering a view
+         return new ModelAndView();
+       }
+
+       private static String clientErrorMessage(Exception ex) {
+         if (ex instanceof ErrorResponse errorResponse
+             && errorResponse.getBody().getDetail() != null) {
+           return errorResponse.getBody().getDetail();
+         }
+         return ex.getMessage() != null ? ex.getMessage() : GENERIC_MESSAGE;
+       }
+     }
+     ```
+  2. Register it right after Spring's `ExceptionHandlerExceptionResolver`, as in option 1a. The starter's
+     `@ControllerAdvice` only handles `@RestController` classes, so it never sees the exceptions of your Thymeleaf
+     controllers:
+
+     ```java title="HtmxErrorToastConfiguration.java"
+     @Configuration(proxyBeanMethods = false)
+     class HtmxErrorToastConfiguration implements WebMvcConfigurer {
+
+       private final HttpStatusMapper httpStatusMapper;
+       private final ErrorMessageMapper errorMessageMapper;
+
+       HtmxErrorToastConfiguration(
+           HttpStatusMapper httpStatusMapper, ErrorMessageMapper errorMessageMapper) {
+         this.httpStatusMapper = httpStatusMapper;
+         this.errorMessageMapper = errorMessageMapper;
+       }
+
+       @Override
+       public void extendHandlerExceptionResolvers(List<HandlerExceptionResolver> resolvers) {
+         int index = 0;
+         for (int i = 0; i < resolvers.size(); i++) {
+           if (resolvers.get(i) instanceof ExceptionHandlerExceptionResolver) {
+             index = i + 1;
+           }
+         }
+         resolvers.add(index, new HtmxErrorToastResolver(httpStatusMapper, errorMessageMapper));
+       }
+     }
+     ```
+  3. Map your exceptions to a status, either with an annotation:
+
+     ```java title="TeamNotEmptyException.java"
+     @ResponseStatus(HttpStatus.CONFLICT)
+     public class TeamNotEmptyException extends RuntimeException {
+
+       public TeamNotEmptyException() {
+         super("The team still has members and cannot be deleted");
+       }
+     }
+     ```
+
+     or, for exceptions you do not own, in the configuration of the starter (see [REST controllers](#rest-controllers)).
+
+Things to know about this option:
+
+- The exception message of a 4xx error is shown to the user, so keep it free of sensitive information. Use
+  `error.handling.messages` to replace the message of library exceptions.
+- 5xx errors only show a message that is explicitly configured in `error.handling.messages`.
+- Non-htmx requests are left untouched. Spring renders the error page for `@ResponseStatus` and
+  `ResponseStatusException`, but does not know the `error.handling.http-statuses` mapping, so other exceptions render
+  `5xx.html`.
+
+#### Option 2b: Error Handling Starter with translations
+
+The starter's `error.handling.messages` are texts in one language. It does give every exception an error code, the
+`code` its JSON responses carry: `TEAM_NOT_EMPTY` for a `TeamNotEmptyException` by default, or what
+`@ResponseErrorCode` or `error.handling.codes` sets. Use that code as the message key, `error.<code>`, so the htmx toast
+and a client of the REST API know an error by the same name. Start from option 2a, and change it like this:
+
+  1. Give the resolver the starter's `ErrorCodeMapper` and the `MessageSource` as well, and look the message up in
+     the locale of the request:
+
+     ```java title="HtmxErrorToastResolver.java"
+     /**
+      * Shows exceptions of htmx requests as an error toast instead of swapping the error
+      * responses. The status is resolved like the Error Handling Spring Boot Starter does for REST
+      * controllers; the message is the translation of its error code, if there is one.
+      */
+     class HtmxErrorToastResolver implements HandlerExceptionResolver {
+
+       private static final Logger LOGGER = LoggerFactory.getLogger(HtmxErrorToastResolver.class);
+       private static final String GENERIC_MESSAGE = "An unexpected error occurred.";
+
+       private final HttpStatusMapper httpStatusMapper;
+       private final ErrorCodeMapper errorCodeMapper;
+       private final ErrorMessageMapper errorMessageMapper;
+       private final MessageSource messageSource;
+
+       HtmxErrorToastResolver(
+           HttpStatusMapper httpStatusMapper,
+           ErrorCodeMapper errorCodeMapper,
+           ErrorMessageMapper errorMessageMapper,
+           MessageSource messageSource) {
+         this.httpStatusMapper = httpStatusMapper;
+         this.errorCodeMapper = errorCodeMapper;
+         this.errorMessageMapper = errorMessageMapper;
+         this.messageSource = messageSource;
+       }
+
+       @Override
+       public ModelAndView resolveException(
+           HttpServletRequest request, HttpServletResponse response, Object handler, Exception ex) {
+         if (!"true".equals(request.getHeader("HX-Request")) || response.isCommitted()) {
+           return null;
+         }
+
+         HttpStatusCode status =
+             ex instanceof ErrorResponse errorResponse
+                 ? errorResponse.getStatusCode()
+                 : httpStatusMapper.getHttpStatus(ex);
+         String message = message(ex, status, RequestContextUtils.getLocale(request));
+         if (status.is5xxServerError()) {
+           LOGGER.error(
+               "htmx request {} {} failed", request.getMethod(), request.getRequestURI(), ex);
+         }
+
+         response.setStatus(status.value());
+         response.setHeader("HX-Trigger", "{\"sl-toast\":" + Toast.error(message).toJson() + "}");
+         response.setHeader("HX-Reswap", "none");
+         return new ModelAndView();
+       }
+
+       private String message(Exception ex, HttpStatusCode status, Locale locale) {
+         // An exception with a message key and arguments of its own, as in option 1b
+         if (ex instanceof MessageSourceResolvable resolvable) {
+           return messageSource.getMessage(resolvable, locale);
+         }
+         // error.<code>, with the code the REST API returns for this exception
+         String translated =
+             messageSource.getMessage(
+                 "error." + errorCodeMapper.getErrorCode(ex), null, null, locale);
+         if (translated != null) {
+           return translated;
+         }
+         // Otherwise as in option 2a, with the generic message translated
+         return errorMessageMapper
+             .getErrorMessageIfConfiguredInProperties(ex)
+             .or(() -> status.is4xxClientError() ? clientErrorMessage(ex) : Optional.empty())
+             .orElseGet(
+                 () -> messageSource.getMessage("error.unexpected", null, GENERIC_MESSAGE, locale));
+       }
+
+       private static Optional<String> clientErrorMessage(Exception ex) {
+         if (ex instanceof ErrorResponse errorResponse
+             && errorResponse.getBody().getDetail() != null) {
+           return Optional.of(errorResponse.getBody().getDetail());
+         }
+         return Optional.ofNullable(ex.getMessage());
+       }
+     }
+     ```
+  2. Pass them in from the configuration class:
+
+     ```java title="HtmxErrorToastConfiguration.java"
+     @Configuration(proxyBeanMethods = false)
+     class HtmxErrorToastConfiguration implements WebMvcConfigurer {
+
+       private final HttpStatusMapper httpStatusMapper;
+       private final ErrorCodeMapper errorCodeMapper;
+       private final ErrorMessageMapper errorMessageMapper;
+       private final MessageSource messageSource;
+
+       HtmxErrorToastConfiguration(
+           HttpStatusMapper httpStatusMapper,
+           ErrorCodeMapper errorCodeMapper,
+           ErrorMessageMapper errorMessageMapper,
+           MessageSource messageSource) {
+         this.httpStatusMapper = httpStatusMapper;
+         this.errorCodeMapper = errorCodeMapper;
+         this.errorMessageMapper = errorMessageMapper;
+         this.messageSource = messageSource;
+       }
+
+       @Override
+       public void extendHandlerExceptionResolvers(List<HandlerExceptionResolver> resolvers) {
+         // find the index as in option 1a
+         resolvers.add(
+             index,
+             new HtmxErrorToastResolver(
+                 httpStatusMapper, errorCodeMapper, errorMessageMapper, messageSource));
+       }
+     }
+     ```
+  3. Add a message per error code, in every language:
+
+     ```properties title="messages.properties"
+     error.unexpected=An unexpected error occurred.
+     error.TEAM_NOT_EMPTY=The team still has members and cannot be deleted
+     ```
+
+     ```properties title="messages_nl.properties"
+     error.unexpected=Er is een onverwachte fout opgetreden.
+     error.TEAM_NOT_EMPTY=Het team heeft nog leden en kan niet verwijderd worden
+     ```
+
+Things to know about this option:
+
+- A translation wins over `error.handling.messages` and over the exception message, for any status: a key you added is
+  a text meant for the user, so it is shown for a `5xx` too.
+- The key has no arguments. For a message that needs them ("Team {0} still has members"), let that exception
+  implement `MessageSourceResolvable`, as in option 1b; the resolver checks for it first.
+- The key follows the starter's error code: with `error.handling.default-error-code-strategy=FULL_QUALIFIED_NAME` it
+  is `error.com.example.teams.TeamNotEmptyException`.
+- The REST API itself keeps answering with the untranslated `message`; its clients can translate by the `code`.
+- See option 1b for the locale and for the error pages' own texts.
+
+#### Things to know for all options
+
+- `HX-Reswap: none` leaves the current page untouched, the form and what the user typed included.
+- `Toast.toJson()` escapes quotes in the message, and every character outside ASCII, which an HTTP header cannot
+  carry. Never build the `HX-Trigger` JSON by concatenating the message yourself.
+- A toast with the `error` variant is announced by a screen reader at once. See [Toast](https://shadleaf.dev/current/components/toast.md#variants).
+- Make sure every page that issues htmx requests renders the `<sl:toaster>`. With the toaster in the layout, as the
+  [application shell](https://shadleaf.dev/current/components/application-shell.md) has it, this is automatic.
+- With method security (`@PreAuthorize` on a controller), an `AccessDeniedException` passes through the resolver
+  before Spring Security sees it. Let Spring Security handle it, so a user who is not signed in is still asked to
+  sign in, by returning `null` for it at the start of `resolveException`:
+
+  ```java
+  if (ex instanceof AccessDeniedException || ex instanceof AuthenticationException) {
+    return null;
+  }
+  ```
+
+  [htmx after the session expired](https://shadleaf.dev/current/guides/spring-security.md#htmx-after-the-session-expired) explains how Spring Security
+  then answers an htmx request.
+- On htmx 2, which does not swap error responses, the resolver works too: it still shows the toast, and
+  `HX-Reswap: none` does no harm.
+
+#### Testing
+
+Test it with MockMvc by sending the `HX-Request` header. This example uses the `TeamNotEmptyException` of option 1a:
+
+```java
+@Test
+void failedHtmxDeleteShowsErrorToast() throws Exception {
+  doThrow(new TeamNotEmptyException(7L)).when(teams).delete(7L);
+
+  mvc.perform(delete("/teams/7").header("HX-Request", "true"))
+      .andExpect(status().isConflict())
+      .andExpect(header().string("HX-Reswap", "none"))
+      .andExpect(
+          header()
+              .string(
+                  "HX-Trigger",
+                  allOf(
+                      containsString("\"sl-toast\""),
+                      containsString("\"variant\":\"error\""),
+                      containsString(
+                          "\"title\":\"The team still has members and cannot be deleted\""))))
+      .andExpect(content().string(""));
+}
+
+@Test
+void unexpectedErrorShowsGenericMessage() throws Exception {
+  doThrow(new IllegalStateException("could not execute statement; constraint [fk_member_team]"))
+      .when(teams)
+      .delete(7L);
+
+  mvc.perform(delete("/teams/7").header("HX-Request", "true"))
+      .andExpect(status().isInternalServerError())
+      .andExpect(header().string("HX-Trigger", containsString("An unexpected error occurred.")))
+      .andExpect(header().string("HX-Trigger", not(containsString("fk_member_team"))));
+}
+```
+
+### REST controllers
+
+If the application also exposes a REST API, use the
+[Error Handling Spring Boot Starter](https://github.com/wimdeblauwe/error-handling-spring-boot-starter) to return
+consistent JSON error responses (see its
+[documentation](https://wimdeblauwe.github.io/error-handling-spring-boot-starter/current/)).
+
+```xml title="pom.xml"
+<dependency>
+  <groupId>io.github.wimdeblauwe</groupId>
+  <artifactId>error-handling-spring-boot-starter</artifactId>
+  <version>${error-handling-spring-boot-starter.version}</version>
+</dependency>
+```
+
+The starter only applies to `@RestController` classes, so it does not interfere with the error pages or the htmx
+toasts of your Thymeleaf `@Controller` classes. Its `@ControllerAdvice` is handled by the
+`ExceptionHandlerExceptionResolver`, which runs before the htmx resolver above.
+
+Use its configuration to map common exceptions to a proper status and a user-friendly message, for example:
+
+```yaml title="application.yml"
+error:
+  handling:
+    exception-logging: with_stacktrace
+    http-statuses:
+      org.springframework.dao.DataIntegrityViolationException: conflict
+    messages:
+      org.springframework.dao.DataIntegrityViolationException: 'The operation conflicts with existing data.'
+```
 
 ---
 
@@ -5703,6 +6791,13 @@ The texts are shown as written in the file.
 | --- | --- |
 | `sl.toaster.label` | `Notifications (Alt+T)` |
 | `sl.toast.close` | `Close` |
+
+#### [Code Block](https://shadleaf.dev/current/components/code-block.md)
+
+| Key | English |
+| --- | --- |
+| `sl.code-block.copy` | `Copy` |
+| `sl.code-block.copied` | `Copied` |
 
 #### [Theme Toggle](https://shadleaf.dev/current/components/theme-toggle.md)
 

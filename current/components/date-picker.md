@@ -1,8 +1,11 @@
 # Date Picker
 
-> A button showing the chosen date that opens a calendar in a popover; a date or a range, bound with th:field.
+> A button showing the chosen date that opens a calendar in a popover; a date or a range, bound with th:field; for the date fields of forms and filters.
 
 Source: https://shadleaf.dev/current/components/date-picker/
+
+A button that shows the chosen date and opens a calendar in a popover to change it. It takes the space of one form
+control, and binds as a date input does.
 
 **Example: Date picker.** A date in a field. The button shows "Pick a date" until a date is chosen; a pick closes the popover.
 
@@ -12,6 +15,17 @@ Source: https://shadleaf.dev/current/components/date-picker/
   <sl:date-picker/>
 </sl:field>
 ```
+
+## When to use
+
+- A date in a form, such as a due date.
+- A range in a filter bar, such as the period of a report.
+- A date of birth, far in the past.
+
+Use something else for:
+
+- A calendar that is always visible: a [calendar](https://shadleaf.dev/current/components/calendar.md).
+- Data per day, without picking: a [month view](https://shadleaf.dev/current/components/month-view.md).
 
 ## A popover with a calendar
 
@@ -154,7 +168,8 @@ The popover is a non-modal dialog, as [sl:popover](https://shadleaf.dev/current/
 
 ## With htmx
 
-- Back restores the date picker as htmx saved it, and `slDatePicker` formats the date again.
+- Back renders the page again on the server, and `slDatePicker` formats the date again (on htmx 2, in the markup htmx
+  saved).
 - `hx-trigger="change"` on the date picker's input (`<sl:date-picker hx-post="..." hx-trigger="change">`) or on the
   form sends the picked date.
 
@@ -175,6 +190,28 @@ Attributes of `<sl:date-picker>`: A button showing the chosen date that opens a 
 | `popover-id` | *string* | — | The popover's id, which the button points at with `popovertarget`. By default a generated one (`sl-date-picker-` and eight random characters). |
 
 Every prop can also be set from an expression: `th:placeholder="${...}"`. Any other attribute passes through to the rendered element, and `class` is appended.
+
+## Styling hooks
+
+The classes and attributes your own CSS can select to restyle the component, as explained in
+[your own CSS rules](https://shadleaf.dev/current/guides/adjustability.md#5-your-own-css-rules).
+
+Styling hooks of `<sl:date-picker>`.
+
+**Parts**
+
+| Class | Element |
+| --- | --- |
+| `.date-picker` | `<div>` |
+| `.date-picker-content` | `<div>` |
+| `.date-picker-trigger` | `<button>` |
+| `.date-picker-value` | `<span>` |
+
+**States**
+
+| Selector | Values |
+| --- | --- |
+| `.date-picker[data-placeholder]` | *present or absent* |
 
 ## JavaScript
 

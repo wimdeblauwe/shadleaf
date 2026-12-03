@@ -28,6 +28,8 @@ your `pom.xml`, so the agent reads the docs of the version you use.
   Use only the props in the attribute table; `th:<prop>="${...}"` sets one from an expression.
 - Change a component's look with its props (`variant`, `size`, `border`, ...), not with utility classes:
   the library's stylesheet defines none. `class` is appended to the component's own class.
+- For a look no prop gives, redefine the tokens (`--primary`, `--radius`, ...) on `:root` and `.dark`, or write CSS
+  against the styling hooks listed under the component's attribute table (`.button[data-variant='outline']`).
 - A link that looks like a button is `<sl:button as="a" th:href="@{/x}">`. `<sl:button>` renders
   `type="button"`: write `type="submit"` on the one that submits a form.
 - Forms: `th:object` on the `<form>`, `th:field` on `<sl:field>` (its label, control and errors share it),
@@ -43,8 +45,9 @@ your `pom.xml`, so the agent reads the docs of the version you use.
   colours go on the series parts, number and date formats are names (`format="month-short"`).
 - Rendering fails with a message on a wrong prop value, a missing required prop or a missing accessible
   name: render every page you change (run the tests or load the page) and fix what it reports.
-- With `hx-boost` on `<body>`, every boosted page load sends `HX-Request`: return a fragment only when the
-  request targets one (see the "Application shell" guide, "With htmx").
+- htmx 4: with `hx-boost:inherited="true"` on `<body>`, every boosted page load sends `HX-Request` and
+  `HX-Target: body`: return a fragment only when the request targets one (see the "Application shell" guide,
+  "With htmx").
 ```
 
 Then tell the agent how your application loads Shadleaf's CSS and Alpine.js, as that changes what it may write. Add

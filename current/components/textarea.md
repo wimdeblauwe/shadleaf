@@ -1,8 +1,10 @@
 # Textarea
 
-> A multi-line text input, bound to a form field with th:field.
+> A multi-line text input, bound to a form field with th:field; for comments, messages, descriptions and notes.
 
 Source: https://shadleaf.dev/current/components/textarea/
+
+A text input of several lines, bound to a form field.
 
 **Example: Textarea.**
 
@@ -10,6 +12,15 @@ Source: https://shadleaf.dev/current/components/textarea/
 <sl:label for="message">Message</sl:label>
 <sl:textarea th:field="*{message}" placeholder="Type your message here."/>
 ```
+
+## When to use
+
+- Comments, messages, descriptions and notes.
+
+Use something else for:
+
+- One line of text: an [input](https://shadleaf.dev/current/components/input.md).
+- A Send button inside its border: an [input group](https://shadleaf.dev/current/components/input-group.md).
 
 The textarea grows with its content in browsers that support `field-sizing`; elsewhere it keeps its height and
 scrolls. `rows` sets a starting height.
@@ -63,3 +74,22 @@ As the [input](https://shadleaf.dev/current/components/input.md#read-only): a mu
 Attributes of `<sl:textarea>`: A multi-line text input that grows with its content where the browser supports it. The content is the initial text, unless `th:field` sets it. Every attribute that is not a prop passes through; `class` is appended to `textarea`. With `th:field`, the textarea is marked `aria-invalid` when its field has errors. In a `sl:field`, it takes the field's `th:field`, id and `aria-describedby`.
 
 `sl:textarea` declares no props; every attribute passes through.
+
+## Styling hooks
+
+The classes and attributes your own CSS can select to restyle the component, as explained in
+[your own CSS rules](https://shadleaf.dev/current/guides/adjustability.md#5-your-own-css-rules).
+
+Styling hooks of `<sl:textarea>`.
+
+**Parts**
+
+| Class | Element |
+| --- | --- |
+| `.textarea` | `<textarea>` |
+
+**States**
+
+| Selector | Values |
+| --- | --- |
+| `.textarea[aria-invalid="…"]` | `true` |

@@ -1,8 +1,11 @@
 # Form errors
 
-> The errors that belong to the whole form rather than one field, or all of the form's errors, read from the binding and shown above the fields.
+> The errors that belong to the whole form rather than one field, or all of the form's errors, shown above the fields; for passwords that do not match or a request the server refused.
 
 Source: https://shadleaf.dev/current/components/form-errors/
+
+A destructive alert above a form's fields, with the errors that belong to no single field, read from Spring's binding
+result. It renders nothing while there are none.
 
 **Example: Form errors.** The binding has a global error, from a class-level constraint or reject(...) in the controller. It shows above the fields (here first in the field group, which spaces it like a field); the field errors stay with their fields.
 
@@ -19,6 +22,17 @@ Source: https://shadleaf.dev/current/components/form-errors/
   </sl:field>
 </sl:field-group>
 ```
+
+## When to use
+
+- Two fields that do not match, such as a password and its repeat.
+- A service that refused the request, such as a payment that failed.
+- A summary of every error at the top of a long form.
+
+Use something else for:
+
+- The error of one field: the [field](https://shadleaf.dev/current/components/field.md)'s error, under its control.
+- Any other message in the page: an [alert](https://shadleaf.dev/current/components/alert.md).
 
 ## Errors that belong to the form
 
@@ -147,7 +161,7 @@ For a form that reloads the page, also put the outcome in the page title, such a
 thing a screen reader reads after a page load.
 
 htmx honours `autofocus` in the content it swaps in, after its own attempt to keep focus on the element that had it.
-The [htmx guide](https://shadleaf.dev/current/guides/htmx.md) shows a form that posts with htmx and falls back to a plain POST.
+The [Forms with htmx](https://shadleaf.dev/current/guides/forms-htmx.md) guide shows a form that posts with htmx and falls back to a plain POST.
 
 ## Id
 
@@ -224,3 +238,22 @@ Attributes of `<sl:form-errors>`: The errors of the form object the enclosing `t
 | `autofocus` | *boolean* | — | Move focus to the problem when the form comes back with errors: to the summary when it shows, otherwise to the first control with errors below it (in a field or with a `th:field` of its own). Nothing takes focus while the form has no errors. htmx honours it in swapped content too. |
 
 Every prop can also be set from an expression: `th:show="${...}"`. Any other attribute passes through to the rendered element, and `class` is appended.
+
+## Styling hooks
+
+The classes and attributes your own CSS can select to restyle the component, as explained in
+[your own CSS rules](https://shadleaf.dev/current/guides/adjustability.md#5-your-own-css-rules).
+
+Styling hooks of `<sl:form-errors>`.
+
+**Parts**
+
+| Class | Element |
+| --- | --- |
+| `.form-errors` | `<div>` |
+
+**States**
+
+| Selector | Values |
+| --- | --- |
+| `.form-errors[data-variant="…"]` | `destructive` |
