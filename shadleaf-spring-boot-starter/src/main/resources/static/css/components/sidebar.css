@@ -35,11 +35,21 @@
   }
 
   /*
-    The inset takes the focus only from a skip link (tabindex="-1"). It is no control, so no ring around the whole
+    The inset takes the focus from a skip link (tabindex="-1"). It is no control, so no ring around the whole
     content: the page scrolls to it and the next Tab goes on from there.
   */
   .sidebar-inset:focus-visible {
     @apply outline-none;
+  }
+
+  /*
+    tabindex="-1" also lets a click on the inset's empty space focus it. Chrome then draws the collapsed selection the
+    click leaves at the nearest text as a caret, also when that text is a field's placeholder: a click right of an
+    empty input shows a caret after its placeholder, although the field has no focus and typing does nothing. While
+    the inset itself has the focus, none of its fields has it, so no caret in them is real.
+  */
+  .sidebar-inset:focus :is(input, textarea, [contenteditable]) {
+    caret-color: transparent;
   }
 
   /*

@@ -616,6 +616,26 @@ test.describe('skip link', () => {
     expect(await focused(page)).toBe('sidebar: Section');
   });
 
+  // Chrome draws the collapsed selection such a click leaves at the end of the placeholder as a caret in the field.
+  test('a click beside a field focuses main, and draws no caret in the field', async ({page}) => {
+    await page.setViewportSize(DESKTOP);
+    await openShell(page);
+    await page.locator('#in-main').evaluate(button => button.insertAdjacentHTML('afterend',
+        '<div><input id="beside" aria-label="Search" placeholder="Search"></div>'));
+    const field = page.locator('#beside');
+    const caret = () => field.evaluate(element => getComputedStyle(element).caretColor);
+    const box = (await field.boundingBox())!;
+
+    await page.mouse.click(box.x + box.width + 80, box.y + box.height / 2);
+    await expect.poll(() => focused(page)).toMatch(/^#main /);
+    expect(await caret()).toBe('rgba(0, 0, 0, 0)');
+
+    // In the field the caret is drawn as always.
+    await field.click();
+    await expect(field).toBeFocused();
+    expect(await caret()).not.toBe('rgba(0, 0, 0, 0)');
+  });
+
   test('with hx-boost on the body it moves the focus without a request', async ({page}) => {
     await page.setViewportSize(DESKTOP);
     const messages = await openShell(page, {boost: 'body'});
