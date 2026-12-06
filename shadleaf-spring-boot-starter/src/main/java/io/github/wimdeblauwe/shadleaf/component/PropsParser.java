@@ -26,6 +26,7 @@ import org.jspecify.annotations.Nullable;
  *   <sl:prop name="variant" default="default" values="default outline">Visual style.</sl:prop>
  *   <sl:prop name="disabled" type="boolean">Disable the button.</sl:prop>
  *   <sl:accessible-name required-when="size=icon"/>
+ *   <sl:renders elements="button a"/>
  * </sl:props>
  * }</pre>
  * <p>
@@ -41,6 +42,7 @@ public final class PropsParser {
   private static final String PROPS_ELEMENT = "sl:props";
   private static final String PROP_ELEMENT = "sl:prop";
   private static final String ACCESSIBLE_NAME_ELEMENT = "sl:accessible-name";
+  private static final String RENDERS_ELEMENT = "sl:renders";
   private static final String DESCRIPTION_ELEMENT = "sl:description";
   private static final String CODE_ELEMENT = "code";
   private static final Set<String> PROP_ATTRIBUTES = Set.of("name", "type", "default", "values", "required");
@@ -105,6 +107,7 @@ public final class PropsParser {
     private final StringBuilder currentDescription = new StringBuilder();
     private final List<PropDefinition> props = new ArrayList<>();
     private @Nullable Map<String, String> accessibleName;
+    private @Nullable List<String> renders;
 
     private Handler(String componentName, String source) {
       this.componentName = componentName;
@@ -117,7 +120,7 @@ public final class PropsParser {
       }
       AccessibleNameRule rule = accessibleName == null ? null : accessibleNameRule(accessibleName);
       return ComponentDefinition.declared(componentName, componentDescription == null ? "" : componentDescription,
-          props, rule, source);
+          props, rule, source, renders == null ? List.of() : renders);
     }
 
     @Override
@@ -202,8 +205,14 @@ public final class PropsParser {
           }
           accessibleName = attrs;
         }
+        case RENDERS_ELEMENT -> {
+          if (renders != null) {
+            throw error("more than one <sl:renders>");
+          }
+          renders = renders(attrs);
+        }
         default -> throw error("unexpected <" + elementName
-            + ">; only <sl:description>, <sl:prop> and <sl:accessible-name> are allowed");
+            + ">; only <sl:description>, <sl:prop>, <sl:accessible-name> and <sl:renders> are allowed");
       }
     }
 
@@ -356,6 +365,30 @@ public final class PropsParser {
         }
       }
       return new AccessibleNameRule(propName, Set.copyOf(values));
+    }
+
+    private List<String> renders(Map<String, String> attrs) {
+      for (String attribute : attrs.keySet()) {
+        if (!attribute.equals("elements")) {
+          throw error("unknown attribute '" + attribute + "' on <sl:renders>; allowed is elements");
+        }
+      }
+      String elementsAttribute = attrs.get("elements");
+      List<String> elements = elementsAttribute == null ? List.of()
+          : Arrays.stream(WHITESPACE.split(elementsAttribute.trim())).filter(element -> !element.isEmpty()).toList();
+      if (elements.isEmpty()) {
+        throw error("<sl:renders> lists no elements; write e.g. <sl:renders elements=\"button a\"/>");
+      }
+      if (new LinkedHashSet<>(elements).size() != elements.size()) {
+        throw error("<sl:renders> lists an element twice in '" + elementsAttribute + "'");
+      }
+      for (String element : elements) {
+        if (!HtmlElements.isKnown(element)) {
+          throw error("<sl:renders> names unknown element '" + element + "'; known are "
+              + String.join(", ", HtmlElements.names().stream().sorted().toList()));
+        }
+      }
+      return elements;
     }
 
     private ShadleafComponentException error(String message) {

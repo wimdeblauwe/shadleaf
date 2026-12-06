@@ -252,6 +252,39 @@ class PropsParserTest {
         .hasMessageContaining("refers to value 'icn', which is not a legal value of prop 'size' (default, icon)");
   }
 
+  @Test
+  void readsTheElementsTheComponentRenders() {
+    ComponentDefinition definition = parse("<sl:props><sl:renders elements=\" button  a \"/></sl:props>");
+
+    assertThat(definition.renders()).containsExactly("button", "a");
+  }
+
+  @Test
+  void rendersNothingByDefault() {
+    assertThat(parse("<sl:props></sl:props>").renders()).isEmpty();
+  }
+
+  @Test
+  void rejectsAnUnknownRenderedElement() {
+    assertThatThrownBy(() -> parse("<sl:props><sl:renders elements=\"button anchor\"/></sl:props>"))
+        .isInstanceOf(ShadleafComponentException.class)
+        .hasMessageContaining("<sl:renders> names unknown element 'anchor'; known are a, article,");
+  }
+
+  @Test
+  void rejectsRendersWithoutElements() {
+    assertThatThrownBy(() -> parse("<sl:props><sl:renders/></sl:props>"))
+        .hasMessageContaining("<sl:renders> lists no elements");
+    assertThatThrownBy(() -> parse("<sl:props><sl:renders element=\"a\"/></sl:props>"))
+        .hasMessageContaining("unknown attribute 'element' on <sl:renders>; allowed is elements");
+  }
+
+  @Test
+  void rejectsASecondRenders() {
+    assertThatThrownBy(() -> parse("<sl:props><sl:renders elements=\"a\"/><sl:renders elements=\"a\"/></sl:props>"))
+        .hasMessageContaining("more than one <sl:renders>");
+  }
+
   private static ComponentDefinition parse(String propsBlock) {
     String template = """
         <!doctype html>

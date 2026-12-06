@@ -54,7 +54,7 @@ public class ComponentElementProcessor implements IElementModelProcessor {
   static final String SLOTS_VARIABLE = "slots";
 
   /** {@code sl:*} elements that are part of the component machinery rather than components. */
-  private static final Set<String> RESERVED_ELEMENTS = Set.of("slot", "props", "prop", "accessible-name");
+  private static final Set<String> RESERVED_ELEMENTS = Set.of("slot", "props", "prop", "accessible-name", "renders");
   private static final String EXPRESSION_PREFIX = "th:";
   private static final List<String> ACCESSIBLE_NAME_ATTRIBUTES = List.of(
       "aria-label", "aria-labelledby", "th:aria-label", "th:aria-labelledby");

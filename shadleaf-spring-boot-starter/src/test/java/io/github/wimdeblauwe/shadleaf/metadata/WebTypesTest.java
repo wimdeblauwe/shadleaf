@@ -98,6 +98,41 @@ class WebTypesTest {
   }
 
   @Test
+  void addsTheAttributesOfTheRenderedElementsThatAreNoProp() {
+    JsonNode element = element("""
+        <sl:props>
+          <sl:prop name="type" default="button" values="button submit reset"/>
+          <sl:prop name="disabled" type="boolean"/>
+          <sl:renders elements="button a"/>
+        </sl:props>
+        """);
+
+    List<String> names = element.get("attributes").findValuesAsString("name");
+    assertThat(names).containsSubsequence("type", "disabled", "th:type", "th:disabled", "form", "formtarget",
+        "href", "target");
+    assertThat(names).containsOnlyOnce("type", "disabled");
+    JsonNode target = attribute(element, "target");
+    assertThat(target.get("description").asString())
+        .isEqualTo("Attribute of `<a>`, passed through when the component renders one.");
+    assertThat(target.get("value").get("kind").asString()).isEqualTo("plain");
+    assertThat(attribute(element, "formnovalidate").get("value").get("kind").asString()).isEqualTo("no-value");
+  }
+
+  @Test
+  void anAttributeOfEveryRenderedElementSaysSo() {
+    JsonNode element = element("""
+        <sl:props>
+          <sl:renders elements="input textarea"/>
+        </sl:props>
+        """);
+
+    assertThat(attribute(element, "placeholder").get("description").asString())
+        .isEqualTo("Attribute of `<input>` and `<textarea>`, passed through.");
+    assertThat(attribute(element, "rows").get("description").asString())
+        .isEqualTo("Attribute of `<textarea>`, passed through when the component renders one.");
+  }
+
+  @Test
   void undeclaredComponentHasNoAttributes() {
     ComponentMetadata metadata = ComponentMetadata.of(registry(ComponentDefinition.undeclared("raw", "raw.html")),
         "test");
