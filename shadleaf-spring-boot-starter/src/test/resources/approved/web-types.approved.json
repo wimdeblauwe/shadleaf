@@ -90,6 +90,13 @@
             "kind" : "expression",
             "required" : false
           }
+        }, {
+          "name" : "name",
+          "description" : "Attribute of `<details>`, passed through.",
+          "value" : {
+            "kind" : "plain",
+            "required" : false
+          }
         } ]
       }, {
         "name" : "sl:accordion-trigger",
@@ -209,6 +216,13 @@
           "description" : "`open` from a Thymeleaf expression, e.g. `th:open=\"${...}\"`.",
           "value" : {
             "kind" : "expression",
+            "required" : false
+          }
+        }, {
+          "name" : "closedby",
+          "description" : "Attribute of `<dialog>`, passed through.",
+          "value" : {
+            "kind" : "plain",
             "required" : false
           }
         } ]
@@ -652,6 +666,153 @@
             "kind" : "expression",
             "required" : false
           }
+        }, {
+          "name" : "disabled",
+          "description" : "Attribute of `<button>`, passed through when the component renders one.",
+          "value" : {
+            "kind" : "no-value",
+            "required" : false
+          }
+        }, {
+          "name" : "form",
+          "description" : "Attribute of `<button>`, passed through when the component renders one.",
+          "value" : {
+            "kind" : "plain",
+            "required" : false
+          }
+        }, {
+          "name" : "formaction",
+          "description" : "Attribute of `<button>`, passed through when the component renders one.",
+          "value" : {
+            "kind" : "plain",
+            "required" : false
+          }
+        }, {
+          "name" : "formenctype",
+          "description" : "Attribute of `<button>`, passed through when the component renders one.",
+          "value" : {
+            "kind" : "plain",
+            "required" : false
+          }
+        }, {
+          "name" : "formmethod",
+          "description" : "Attribute of `<button>`, passed through when the component renders one.",
+          "value" : {
+            "kind" : "plain",
+            "required" : false
+          }
+        }, {
+          "name" : "formnovalidate",
+          "description" : "Attribute of `<button>`, passed through when the component renders one.",
+          "value" : {
+            "kind" : "no-value",
+            "required" : false
+          }
+        }, {
+          "name" : "formtarget",
+          "description" : "Attribute of `<button>`, passed through when the component renders one.",
+          "value" : {
+            "kind" : "plain",
+            "required" : false
+          }
+        }, {
+          "name" : "name",
+          "description" : "Attribute of `<button>`, passed through when the component renders one.",
+          "value" : {
+            "kind" : "plain",
+            "required" : false
+          }
+        }, {
+          "name" : "command",
+          "description" : "Attribute of `<button>`, passed through when the component renders one.",
+          "value" : {
+            "kind" : "plain",
+            "required" : false
+          }
+        }, {
+          "name" : "commandfor",
+          "description" : "Attribute of `<button>`, passed through when the component renders one.",
+          "value" : {
+            "kind" : "plain",
+            "required" : false
+          }
+        }, {
+          "name" : "popovertarget",
+          "description" : "Attribute of `<button>`, passed through when the component renders one.",
+          "value" : {
+            "kind" : "plain",
+            "required" : false
+          }
+        }, {
+          "name" : "popovertargetaction",
+          "description" : "Attribute of `<button>`, passed through when the component renders one.",
+          "value" : {
+            "kind" : "plain",
+            "required" : false
+          }
+        }, {
+          "name" : "type",
+          "description" : "Attribute of `<button>` and `<a>`, passed through.",
+          "value" : {
+            "kind" : "plain",
+            "required" : false
+          }
+        }, {
+          "name" : "value",
+          "description" : "Attribute of `<button>`, passed through when the component renders one.",
+          "value" : {
+            "kind" : "plain",
+            "required" : false
+          }
+        }, {
+          "name" : "href",
+          "description" : "Attribute of `<a>`, passed through when the component renders one.",
+          "value" : {
+            "kind" : "plain",
+            "required" : false
+          }
+        }, {
+          "name" : "target",
+          "description" : "Attribute of `<a>`, passed through when the component renders one.",
+          "value" : {
+            "kind" : "plain",
+            "required" : false
+          }
+        }, {
+          "name" : "download",
+          "description" : "Attribute of `<a>`, passed through when the component renders one.",
+          "value" : {
+            "kind" : "plain",
+            "required" : false
+          }
+        }, {
+          "name" : "ping",
+          "description" : "Attribute of `<a>`, passed through when the component renders one.",
+          "value" : {
+            "kind" : "plain",
+            "required" : false
+          }
+        }, {
+          "name" : "rel",
+          "description" : "Attribute of `<a>`, passed through when the component renders one.",
+          "value" : {
+            "kind" : "plain",
+            "required" : false
+          }
+        }, {
+          "name" : "hreflang",
+          "description" : "Attribute of `<a>`, passed through when the component renders one.",
+          "value" : {
+            "kind" : "plain",
+            "required" : false
+          }
+        }, {
+          "name" : "referrerpolicy",
+          "description" : "Attribute of `<a>`, passed through when the component renders one.",
+          "value" : {
+            "kind" : "plain",
+            "required" : false
+          }
         } ]
       }, {
         "name" : "sl:avatar",
@@ -701,7 +862,98 @@
       }, {
         "name" : "sl:avatar-image",
         "description" : "The picture inside `sl:avatar`. Pass `src` or `th:src`; when it is empty or null, while the picture loads, and when it fails to load (marked by Shadleaf's script), the image is hidden and the `sl:avatar-fallback` shows instead. The avatar's `label` names it, so the image itself has an empty `alt`.",
-        "attributes" : [ ]
+        "attributes" : [ {
+          "name" : "alt",
+          "description" : "Attribute of `<img>`, passed through.",
+          "value" : {
+            "kind" : "plain",
+            "required" : false
+          }
+        }, {
+          "name" : "src",
+          "description" : "Attribute of `<img>`, passed through.",
+          "value" : {
+            "kind" : "plain",
+            "required" : false
+          }
+        }, {
+          "name" : "srcset",
+          "description" : "Attribute of `<img>`, passed through.",
+          "value" : {
+            "kind" : "plain",
+            "required" : false
+          }
+        }, {
+          "name" : "sizes",
+          "description" : "Attribute of `<img>`, passed through.",
+          "value" : {
+            "kind" : "plain",
+            "required" : false
+          }
+        }, {
+          "name" : "crossorigin",
+          "description" : "Attribute of `<img>`, passed through.",
+          "value" : {
+            "kind" : "plain",
+            "required" : false
+          }
+        }, {
+          "name" : "usemap",
+          "description" : "Attribute of `<img>`, passed through.",
+          "value" : {
+            "kind" : "plain",
+            "required" : false
+          }
+        }, {
+          "name" : "ismap",
+          "description" : "Attribute of `<img>`, passed through.",
+          "value" : {
+            "kind" : "no-value",
+            "required" : false
+          }
+        }, {
+          "name" : "width",
+          "description" : "Attribute of `<img>`, passed through.",
+          "value" : {
+            "kind" : "plain",
+            "required" : false
+          }
+        }, {
+          "name" : "height",
+          "description" : "Attribute of `<img>`, passed through.",
+          "value" : {
+            "kind" : "plain",
+            "required" : false
+          }
+        }, {
+          "name" : "referrerpolicy",
+          "description" : "Attribute of `<img>`, passed through.",
+          "value" : {
+            "kind" : "plain",
+            "required" : false
+          }
+        }, {
+          "name" : "decoding",
+          "description" : "Attribute of `<img>`, passed through.",
+          "value" : {
+            "kind" : "plain",
+            "required" : false
+          }
+        }, {
+          "name" : "loading",
+          "description" : "Attribute of `<img>`, passed through.",
+          "value" : {
+            "kind" : "plain",
+            "required" : false
+          }
+        }, {
+          "name" : "fetchpriority",
+          "description" : "Attribute of `<img>`, passed through.",
+          "value" : {
+            "kind" : "plain",
+            "required" : false
+          }
+        } ]
       }, {
         "name" : "sl:badge",
         "description" : "A small label for a status, a count or a category; with `as=\"a\"`, a link that looks the same. Every attribute that is not a prop passes through; `class` is appended to `badge`.",
@@ -761,6 +1013,62 @@
             "kind" : "expression",
             "required" : false
           }
+        }, {
+          "name" : "href",
+          "description" : "Attribute of `<a>`, passed through when the component renders one.",
+          "value" : {
+            "kind" : "plain",
+            "required" : false
+          }
+        }, {
+          "name" : "target",
+          "description" : "Attribute of `<a>`, passed through when the component renders one.",
+          "value" : {
+            "kind" : "plain",
+            "required" : false
+          }
+        }, {
+          "name" : "download",
+          "description" : "Attribute of `<a>`, passed through when the component renders one.",
+          "value" : {
+            "kind" : "plain",
+            "required" : false
+          }
+        }, {
+          "name" : "ping",
+          "description" : "Attribute of `<a>`, passed through when the component renders one.",
+          "value" : {
+            "kind" : "plain",
+            "required" : false
+          }
+        }, {
+          "name" : "rel",
+          "description" : "Attribute of `<a>`, passed through when the component renders one.",
+          "value" : {
+            "kind" : "plain",
+            "required" : false
+          }
+        }, {
+          "name" : "hreflang",
+          "description" : "Attribute of `<a>`, passed through when the component renders one.",
+          "value" : {
+            "kind" : "plain",
+            "required" : false
+          }
+        }, {
+          "name" : "type",
+          "description" : "Attribute of `<a>`, passed through when the component renders one.",
+          "value" : {
+            "kind" : "plain",
+            "required" : false
+          }
+        }, {
+          "name" : "referrerpolicy",
+          "description" : "Attribute of `<a>`, passed through when the component renders one.",
+          "value" : {
+            "kind" : "plain",
+            "required" : false
+          }
         } ]
       }, {
         "name" : "sl:breadcrumb",
@@ -791,7 +1099,63 @@
       }, {
         "name" : "sl:breadcrumb-link",
         "description" : "A link to a level above the page shown now. Give it an `href` or `th:href`. A level without a page of its own is plain text in its `sl:breadcrumb-item` instead.",
-        "attributes" : [ ]
+        "attributes" : [ {
+          "name" : "href",
+          "description" : "Attribute of `<a>`, passed through.",
+          "value" : {
+            "kind" : "plain",
+            "required" : false
+          }
+        }, {
+          "name" : "target",
+          "description" : "Attribute of `<a>`, passed through.",
+          "value" : {
+            "kind" : "plain",
+            "required" : false
+          }
+        }, {
+          "name" : "download",
+          "description" : "Attribute of `<a>`, passed through.",
+          "value" : {
+            "kind" : "plain",
+            "required" : false
+          }
+        }, {
+          "name" : "ping",
+          "description" : "Attribute of `<a>`, passed through.",
+          "value" : {
+            "kind" : "plain",
+            "required" : false
+          }
+        }, {
+          "name" : "rel",
+          "description" : "Attribute of `<a>`, passed through.",
+          "value" : {
+            "kind" : "plain",
+            "required" : false
+          }
+        }, {
+          "name" : "hreflang",
+          "description" : "Attribute of `<a>`, passed through.",
+          "value" : {
+            "kind" : "plain",
+            "required" : false
+          }
+        }, {
+          "name" : "type",
+          "description" : "Attribute of `<a>`, passed through.",
+          "value" : {
+            "kind" : "plain",
+            "required" : false
+          }
+        }, {
+          "name" : "referrerpolicy",
+          "description" : "Attribute of `<a>`, passed through.",
+          "value" : {
+            "kind" : "plain",
+            "required" : false
+          }
+        } ]
       }, {
         "name" : "sl:breadcrumb-list",
         "description" : "The ordered list of a `sl:breadcrumb`: its items and the separators between them, on one line that wraps when there is no room.",
@@ -941,6 +1305,146 @@
           "description" : "`loading` from a Thymeleaf expression, e.g. `th:loading=\"${...}\"`.",
           "value" : {
             "kind" : "expression",
+            "required" : false
+          }
+        }, {
+          "name" : "form",
+          "description" : "Attribute of `<button>`, passed through when the component renders one.",
+          "value" : {
+            "kind" : "plain",
+            "required" : false
+          }
+        }, {
+          "name" : "formaction",
+          "description" : "Attribute of `<button>`, passed through when the component renders one.",
+          "value" : {
+            "kind" : "plain",
+            "required" : false
+          }
+        }, {
+          "name" : "formenctype",
+          "description" : "Attribute of `<button>`, passed through when the component renders one.",
+          "value" : {
+            "kind" : "plain",
+            "required" : false
+          }
+        }, {
+          "name" : "formmethod",
+          "description" : "Attribute of `<button>`, passed through when the component renders one.",
+          "value" : {
+            "kind" : "plain",
+            "required" : false
+          }
+        }, {
+          "name" : "formnovalidate",
+          "description" : "Attribute of `<button>`, passed through when the component renders one.",
+          "value" : {
+            "kind" : "no-value",
+            "required" : false
+          }
+        }, {
+          "name" : "formtarget",
+          "description" : "Attribute of `<button>`, passed through when the component renders one.",
+          "value" : {
+            "kind" : "plain",
+            "required" : false
+          }
+        }, {
+          "name" : "name",
+          "description" : "Attribute of `<button>`, passed through when the component renders one.",
+          "value" : {
+            "kind" : "plain",
+            "required" : false
+          }
+        }, {
+          "name" : "command",
+          "description" : "Attribute of `<button>`, passed through when the component renders one.",
+          "value" : {
+            "kind" : "plain",
+            "required" : false
+          }
+        }, {
+          "name" : "commandfor",
+          "description" : "Attribute of `<button>`, passed through when the component renders one.",
+          "value" : {
+            "kind" : "plain",
+            "required" : false
+          }
+        }, {
+          "name" : "popovertarget",
+          "description" : "Attribute of `<button>`, passed through when the component renders one.",
+          "value" : {
+            "kind" : "plain",
+            "required" : false
+          }
+        }, {
+          "name" : "popovertargetaction",
+          "description" : "Attribute of `<button>`, passed through when the component renders one.",
+          "value" : {
+            "kind" : "plain",
+            "required" : false
+          }
+        }, {
+          "name" : "value",
+          "description" : "Attribute of `<button>`, passed through when the component renders one.",
+          "value" : {
+            "kind" : "plain",
+            "required" : false
+          }
+        }, {
+          "name" : "href",
+          "description" : "Attribute of `<a>`, passed through when the component renders one.",
+          "value" : {
+            "kind" : "plain",
+            "required" : false
+          }
+        }, {
+          "name" : "target",
+          "description" : "Attribute of `<a>`, passed through when the component renders one.",
+          "value" : {
+            "kind" : "plain",
+            "required" : false
+          }
+        }, {
+          "name" : "download",
+          "description" : "Attribute of `<a>`, passed through when the component renders one.",
+          "value" : {
+            "kind" : "plain",
+            "required" : false
+          }
+        }, {
+          "name" : "ping",
+          "description" : "Attribute of `<a>`, passed through when the component renders one.",
+          "value" : {
+            "kind" : "plain",
+            "required" : false
+          }
+        }, {
+          "name" : "rel",
+          "description" : "Attribute of `<a>`, passed through when the component renders one.",
+          "value" : {
+            "kind" : "plain",
+            "required" : false
+          }
+        }, {
+          "name" : "hreflang",
+          "description" : "Attribute of `<a>`, passed through when the component renders one.",
+          "value" : {
+            "kind" : "plain",
+            "required" : false
+          }
+        }, {
+          "name" : "referrerpolicy",
+          "description" : "Attribute of `<a>`, passed through when the component renders one.",
+          "value" : {
+            "kind" : "plain",
+            "required" : false
+          }
+        }, {
+          "name" : "for",
+          "description" : "Attribute of `<label>`, passed through when the component renders one.",
+          "value" : {
+            "kind" : "plain",
             "required" : false
           }
         } ]
@@ -2088,6 +2592,230 @@
             "kind" : "expression",
             "required" : false
           }
+        }, {
+          "name" : "accept",
+          "description" : "Attribute of `<input>`, passed through.",
+          "value" : {
+            "kind" : "plain",
+            "required" : false
+          }
+        }, {
+          "name" : "alt",
+          "description" : "Attribute of `<input>`, passed through.",
+          "value" : {
+            "kind" : "plain",
+            "required" : false
+          }
+        }, {
+          "name" : "autocomplete",
+          "description" : "Attribute of `<input>`, passed through.",
+          "value" : {
+            "kind" : "plain",
+            "required" : false
+          }
+        }, {
+          "name" : "checked",
+          "description" : "Attribute of `<input>`, passed through.",
+          "value" : {
+            "kind" : "no-value",
+            "required" : false
+          }
+        }, {
+          "name" : "dirname",
+          "description" : "Attribute of `<input>`, passed through.",
+          "value" : {
+            "kind" : "plain",
+            "required" : false
+          }
+        }, {
+          "name" : "disabled",
+          "description" : "Attribute of `<input>`, passed through.",
+          "value" : {
+            "kind" : "no-value",
+            "required" : false
+          }
+        }, {
+          "name" : "form",
+          "description" : "Attribute of `<input>`, passed through.",
+          "value" : {
+            "kind" : "plain",
+            "required" : false
+          }
+        }, {
+          "name" : "formaction",
+          "description" : "Attribute of `<input>`, passed through.",
+          "value" : {
+            "kind" : "plain",
+            "required" : false
+          }
+        }, {
+          "name" : "formenctype",
+          "description" : "Attribute of `<input>`, passed through.",
+          "value" : {
+            "kind" : "plain",
+            "required" : false
+          }
+        }, {
+          "name" : "formmethod",
+          "description" : "Attribute of `<input>`, passed through.",
+          "value" : {
+            "kind" : "plain",
+            "required" : false
+          }
+        }, {
+          "name" : "formnovalidate",
+          "description" : "Attribute of `<input>`, passed through.",
+          "value" : {
+            "kind" : "no-value",
+            "required" : false
+          }
+        }, {
+          "name" : "formtarget",
+          "description" : "Attribute of `<input>`, passed through.",
+          "value" : {
+            "kind" : "plain",
+            "required" : false
+          }
+        }, {
+          "name" : "height",
+          "description" : "Attribute of `<input>`, passed through.",
+          "value" : {
+            "kind" : "plain",
+            "required" : false
+          }
+        }, {
+          "name" : "list",
+          "description" : "Attribute of `<input>`, passed through.",
+          "value" : {
+            "kind" : "plain",
+            "required" : false
+          }
+        }, {
+          "name" : "max",
+          "description" : "Attribute of `<input>`, passed through.",
+          "value" : {
+            "kind" : "plain",
+            "required" : false
+          }
+        }, {
+          "name" : "maxlength",
+          "description" : "Attribute of `<input>`, passed through.",
+          "value" : {
+            "kind" : "plain",
+            "required" : false
+          }
+        }, {
+          "name" : "min",
+          "description" : "Attribute of `<input>`, passed through.",
+          "value" : {
+            "kind" : "plain",
+            "required" : false
+          }
+        }, {
+          "name" : "minlength",
+          "description" : "Attribute of `<input>`, passed through.",
+          "value" : {
+            "kind" : "plain",
+            "required" : false
+          }
+        }, {
+          "name" : "multiple",
+          "description" : "Attribute of `<input>`, passed through.",
+          "value" : {
+            "kind" : "no-value",
+            "required" : false
+          }
+        }, {
+          "name" : "name",
+          "description" : "Attribute of `<input>`, passed through.",
+          "value" : {
+            "kind" : "plain",
+            "required" : false
+          }
+        }, {
+          "name" : "pattern",
+          "description" : "Attribute of `<input>`, passed through.",
+          "value" : {
+            "kind" : "plain",
+            "required" : false
+          }
+        }, {
+          "name" : "placeholder",
+          "description" : "Attribute of `<input>`, passed through.",
+          "value" : {
+            "kind" : "plain",
+            "required" : false
+          }
+        }, {
+          "name" : "popovertarget",
+          "description" : "Attribute of `<input>`, passed through.",
+          "value" : {
+            "kind" : "plain",
+            "required" : false
+          }
+        }, {
+          "name" : "popovertargetaction",
+          "description" : "Attribute of `<input>`, passed through.",
+          "value" : {
+            "kind" : "plain",
+            "required" : false
+          }
+        }, {
+          "name" : "readonly",
+          "description" : "Attribute of `<input>`, passed through.",
+          "value" : {
+            "kind" : "no-value",
+            "required" : false
+          }
+        }, {
+          "name" : "required",
+          "description" : "Attribute of `<input>`, passed through.",
+          "value" : {
+            "kind" : "no-value",
+            "required" : false
+          }
+        }, {
+          "name" : "size",
+          "description" : "Attribute of `<input>`, passed through.",
+          "value" : {
+            "kind" : "plain",
+            "required" : false
+          }
+        }, {
+          "name" : "src",
+          "description" : "Attribute of `<input>`, passed through.",
+          "value" : {
+            "kind" : "plain",
+            "required" : false
+          }
+        }, {
+          "name" : "step",
+          "description" : "Attribute of `<input>`, passed through.",
+          "value" : {
+            "kind" : "plain",
+            "required" : false
+          }
+        }, {
+          "name" : "type",
+          "description" : "Attribute of `<input>`, passed through.",
+          "value" : {
+            "kind" : "plain",
+            "required" : false
+          }
+        }, {
+          "name" : "value",
+          "description" : "Attribute of `<input>`, passed through.",
+          "value" : {
+            "kind" : "plain",
+            "required" : false
+          }
+        }, {
+          "name" : "width",
+          "description" : "Attribute of `<input>`, passed through.",
+          "value" : {
+            "kind" : "plain",
+            "required" : false
+          }
         } ]
       }, {
         "name" : "sl:code-block",
@@ -2178,6 +2906,13 @@
           "description" : "`disabled` from a Thymeleaf expression, e.g. `th:disabled=\"${...}\"`.",
           "value" : {
             "kind" : "expression",
+            "required" : false
+          }
+        }, {
+          "name" : "name",
+          "description" : "Attribute of `<details>`, passed through.",
+          "value" : {
+            "kind" : "plain",
             "required" : false
           }
         } ]
@@ -2357,6 +3092,48 @@
             "kind" : "expression",
             "required" : false
           }
+        }, {
+          "name" : "autocomplete",
+          "description" : "Attribute of `<select>`, passed through.",
+          "value" : {
+            "kind" : "plain",
+            "required" : false
+          }
+        }, {
+          "name" : "disabled",
+          "description" : "Attribute of `<select>`, passed through.",
+          "value" : {
+            "kind" : "no-value",
+            "required" : false
+          }
+        }, {
+          "name" : "form",
+          "description" : "Attribute of `<select>`, passed through.",
+          "value" : {
+            "kind" : "plain",
+            "required" : false
+          }
+        }, {
+          "name" : "name",
+          "description" : "Attribute of `<select>`, passed through.",
+          "value" : {
+            "kind" : "plain",
+            "required" : false
+          }
+        }, {
+          "name" : "required",
+          "description" : "Attribute of `<select>`, passed through.",
+          "value" : {
+            "kind" : "no-value",
+            "required" : false
+          }
+        }, {
+          "name" : "size",
+          "description" : "Attribute of `<select>`, passed through.",
+          "value" : {
+            "kind" : "plain",
+            "required" : false
+          }
         } ]
       }, {
         "name" : "sl:combobox-group",
@@ -2375,11 +3152,46 @@
             "kind" : "expression",
             "required" : false
           }
+        }, {
+          "name" : "disabled",
+          "description" : "Attribute of `<optgroup>`, passed through.",
+          "value" : {
+            "kind" : "no-value",
+            "required" : false
+          }
         } ]
       }, {
         "name" : "sl:combobox-item",
         "description" : "An option in a `sl:combobox`: an `option`. `value` (or `th:value`) and `disabled` pass through; `th:field` on the combobox marks the bound one. The list shows its content, which may start with an icon, with a check mark while it is chosen; the input, the chips and the filter use its text, which is all an older browser keeps of it.",
-        "attributes" : [ ]
+        "attributes" : [ {
+          "name" : "disabled",
+          "description" : "Attribute of `<option>`, passed through.",
+          "value" : {
+            "kind" : "no-value",
+            "required" : false
+          }
+        }, {
+          "name" : "label",
+          "description" : "Attribute of `<option>`, passed through.",
+          "value" : {
+            "kind" : "plain",
+            "required" : false
+          }
+        }, {
+          "name" : "selected",
+          "description" : "Attribute of `<option>`, passed through.",
+          "value" : {
+            "kind" : "no-value",
+            "required" : false
+          }
+        }, {
+          "name" : "value",
+          "description" : "Attribute of `<option>`, passed through.",
+          "value" : {
+            "kind" : "plain",
+            "required" : false
+          }
+        } ]
       }, {
         "name" : "sl:combobox-separator",
         "description" : "A line between items or groups of a `sl:combobox`: an `hr`. The list hides it while you type.",
@@ -2491,6 +3303,13 @@
           "description" : "`show-close-button` from a Thymeleaf expression, e.g. `th:show-close-button=\"${...}\"`.",
           "value" : {
             "kind" : "expression",
+            "required" : false
+          }
+        }, {
+          "name" : "closedby",
+          "description" : "Attribute of `<dialog>`, passed through.",
+          "value" : {
+            "kind" : "plain",
             "required" : false
           }
         } ]
@@ -2836,6 +3655,139 @@
           "description" : "`disabled` from a Thymeleaf expression, e.g. `th:disabled=\"${...}\"`.",
           "value" : {
             "kind" : "expression",
+            "required" : false
+          }
+        }, {
+          "name" : "form",
+          "description" : "Attribute of `<button>`, passed through when the component renders one.",
+          "value" : {
+            "kind" : "plain",
+            "required" : false
+          }
+        }, {
+          "name" : "formaction",
+          "description" : "Attribute of `<button>`, passed through when the component renders one.",
+          "value" : {
+            "kind" : "plain",
+            "required" : false
+          }
+        }, {
+          "name" : "formenctype",
+          "description" : "Attribute of `<button>`, passed through when the component renders one.",
+          "value" : {
+            "kind" : "plain",
+            "required" : false
+          }
+        }, {
+          "name" : "formmethod",
+          "description" : "Attribute of `<button>`, passed through when the component renders one.",
+          "value" : {
+            "kind" : "plain",
+            "required" : false
+          }
+        }, {
+          "name" : "formnovalidate",
+          "description" : "Attribute of `<button>`, passed through when the component renders one.",
+          "value" : {
+            "kind" : "no-value",
+            "required" : false
+          }
+        }, {
+          "name" : "formtarget",
+          "description" : "Attribute of `<button>`, passed through when the component renders one.",
+          "value" : {
+            "kind" : "plain",
+            "required" : false
+          }
+        }, {
+          "name" : "name",
+          "description" : "Attribute of `<button>`, passed through when the component renders one.",
+          "value" : {
+            "kind" : "plain",
+            "required" : false
+          }
+        }, {
+          "name" : "command",
+          "description" : "Attribute of `<button>`, passed through when the component renders one.",
+          "value" : {
+            "kind" : "plain",
+            "required" : false
+          }
+        }, {
+          "name" : "commandfor",
+          "description" : "Attribute of `<button>`, passed through when the component renders one.",
+          "value" : {
+            "kind" : "plain",
+            "required" : false
+          }
+        }, {
+          "name" : "popovertarget",
+          "description" : "Attribute of `<button>`, passed through when the component renders one.",
+          "value" : {
+            "kind" : "plain",
+            "required" : false
+          }
+        }, {
+          "name" : "popovertargetaction",
+          "description" : "Attribute of `<button>`, passed through when the component renders one.",
+          "value" : {
+            "kind" : "plain",
+            "required" : false
+          }
+        }, {
+          "name" : "value",
+          "description" : "Attribute of `<button>`, passed through when the component renders one.",
+          "value" : {
+            "kind" : "plain",
+            "required" : false
+          }
+        }, {
+          "name" : "href",
+          "description" : "Attribute of `<a>`, passed through when the component renders one.",
+          "value" : {
+            "kind" : "plain",
+            "required" : false
+          }
+        }, {
+          "name" : "target",
+          "description" : "Attribute of `<a>`, passed through when the component renders one.",
+          "value" : {
+            "kind" : "plain",
+            "required" : false
+          }
+        }, {
+          "name" : "download",
+          "description" : "Attribute of `<a>`, passed through when the component renders one.",
+          "value" : {
+            "kind" : "plain",
+            "required" : false
+          }
+        }, {
+          "name" : "ping",
+          "description" : "Attribute of `<a>`, passed through when the component renders one.",
+          "value" : {
+            "kind" : "plain",
+            "required" : false
+          }
+        }, {
+          "name" : "rel",
+          "description" : "Attribute of `<a>`, passed through when the component renders one.",
+          "value" : {
+            "kind" : "plain",
+            "required" : false
+          }
+        }, {
+          "name" : "hreflang",
+          "description" : "Attribute of `<a>`, passed through when the component renders one.",
+          "value" : {
+            "kind" : "plain",
+            "required" : false
+          }
+        }, {
+          "name" : "referrerpolicy",
+          "description" : "Attribute of `<a>`, passed through when the component renders one.",
+          "value" : {
+            "kind" : "plain",
             "required" : false
           }
         } ]
@@ -3237,7 +4189,14 @@
       }, {
         "name" : "sl:field-label",
         "description" : "The label of a `sl:field`. Its `for` points at the field's control; a `for` of your own wins.",
-        "attributes" : [ ]
+        "attributes" : [ {
+          "name" : "for",
+          "description" : "Attribute of `<label>`, passed through.",
+          "value" : {
+            "kind" : "plain",
+            "required" : false
+          }
+        } ]
       }, {
         "name" : "sl:field-legend",
         "description" : "The caption of a `sl:field-set`, as its `legend`. Put it first in the fieldset.",
@@ -3278,6 +4237,27 @@
           "description" : "`depends-on` from a Thymeleaf expression, e.g. `th:depends-on=\"${...}\"`.",
           "value" : {
             "kind" : "expression",
+            "required" : false
+          }
+        }, {
+          "name" : "disabled",
+          "description" : "Attribute of `<fieldset>`, passed through.",
+          "value" : {
+            "kind" : "no-value",
+            "required" : false
+          }
+        }, {
+          "name" : "form",
+          "description" : "Attribute of `<fieldset>`, passed through.",
+          "value" : {
+            "kind" : "plain",
+            "required" : false
+          }
+        }, {
+          "name" : "name",
+          "description" : "Attribute of `<fieldset>`, passed through.",
+          "value" : {
+            "kind" : "plain",
             "required" : false
           }
         } ]
@@ -3390,6 +4370,216 @@
             "kind" : "expression",
             "required" : false
           }
+        }, {
+          "name" : "alt",
+          "description" : "Attribute of `<input>`, passed through.",
+          "value" : {
+            "kind" : "plain",
+            "required" : false
+          }
+        }, {
+          "name" : "autocomplete",
+          "description" : "Attribute of `<input>`, passed through.",
+          "value" : {
+            "kind" : "plain",
+            "required" : false
+          }
+        }, {
+          "name" : "checked",
+          "description" : "Attribute of `<input>`, passed through.",
+          "value" : {
+            "kind" : "no-value",
+            "required" : false
+          }
+        }, {
+          "name" : "dirname",
+          "description" : "Attribute of `<input>`, passed through.",
+          "value" : {
+            "kind" : "plain",
+            "required" : false
+          }
+        }, {
+          "name" : "disabled",
+          "description" : "Attribute of `<input>`, passed through.",
+          "value" : {
+            "kind" : "no-value",
+            "required" : false
+          }
+        }, {
+          "name" : "form",
+          "description" : "Attribute of `<input>`, passed through.",
+          "value" : {
+            "kind" : "plain",
+            "required" : false
+          }
+        }, {
+          "name" : "formaction",
+          "description" : "Attribute of `<input>`, passed through.",
+          "value" : {
+            "kind" : "plain",
+            "required" : false
+          }
+        }, {
+          "name" : "formenctype",
+          "description" : "Attribute of `<input>`, passed through.",
+          "value" : {
+            "kind" : "plain",
+            "required" : false
+          }
+        }, {
+          "name" : "formmethod",
+          "description" : "Attribute of `<input>`, passed through.",
+          "value" : {
+            "kind" : "plain",
+            "required" : false
+          }
+        }, {
+          "name" : "formnovalidate",
+          "description" : "Attribute of `<input>`, passed through.",
+          "value" : {
+            "kind" : "no-value",
+            "required" : false
+          }
+        }, {
+          "name" : "formtarget",
+          "description" : "Attribute of `<input>`, passed through.",
+          "value" : {
+            "kind" : "plain",
+            "required" : false
+          }
+        }, {
+          "name" : "height",
+          "description" : "Attribute of `<input>`, passed through.",
+          "value" : {
+            "kind" : "plain",
+            "required" : false
+          }
+        }, {
+          "name" : "list",
+          "description" : "Attribute of `<input>`, passed through.",
+          "value" : {
+            "kind" : "plain",
+            "required" : false
+          }
+        }, {
+          "name" : "max",
+          "description" : "Attribute of `<input>`, passed through.",
+          "value" : {
+            "kind" : "plain",
+            "required" : false
+          }
+        }, {
+          "name" : "maxlength",
+          "description" : "Attribute of `<input>`, passed through.",
+          "value" : {
+            "kind" : "plain",
+            "required" : false
+          }
+        }, {
+          "name" : "min",
+          "description" : "Attribute of `<input>`, passed through.",
+          "value" : {
+            "kind" : "plain",
+            "required" : false
+          }
+        }, {
+          "name" : "minlength",
+          "description" : "Attribute of `<input>`, passed through.",
+          "value" : {
+            "kind" : "plain",
+            "required" : false
+          }
+        }, {
+          "name" : "name",
+          "description" : "Attribute of `<input>`, passed through.",
+          "value" : {
+            "kind" : "plain",
+            "required" : false
+          }
+        }, {
+          "name" : "pattern",
+          "description" : "Attribute of `<input>`, passed through.",
+          "value" : {
+            "kind" : "plain",
+            "required" : false
+          }
+        }, {
+          "name" : "placeholder",
+          "description" : "Attribute of `<input>`, passed through.",
+          "value" : {
+            "kind" : "plain",
+            "required" : false
+          }
+        }, {
+          "name" : "popovertarget",
+          "description" : "Attribute of `<input>`, passed through.",
+          "value" : {
+            "kind" : "plain",
+            "required" : false
+          }
+        }, {
+          "name" : "popovertargetaction",
+          "description" : "Attribute of `<input>`, passed through.",
+          "value" : {
+            "kind" : "plain",
+            "required" : false
+          }
+        }, {
+          "name" : "readonly",
+          "description" : "Attribute of `<input>`, passed through.",
+          "value" : {
+            "kind" : "no-value",
+            "required" : false
+          }
+        }, {
+          "name" : "required",
+          "description" : "Attribute of `<input>`, passed through.",
+          "value" : {
+            "kind" : "no-value",
+            "required" : false
+          }
+        }, {
+          "name" : "size",
+          "description" : "Attribute of `<input>`, passed through.",
+          "value" : {
+            "kind" : "plain",
+            "required" : false
+          }
+        }, {
+          "name" : "src",
+          "description" : "Attribute of `<input>`, passed through.",
+          "value" : {
+            "kind" : "plain",
+            "required" : false
+          }
+        }, {
+          "name" : "step",
+          "description" : "Attribute of `<input>`, passed through.",
+          "value" : {
+            "kind" : "plain",
+            "required" : false
+          }
+        }, {
+          "name" : "type",
+          "description" : "Attribute of `<input>`, passed through.",
+          "value" : {
+            "kind" : "plain",
+            "required" : false
+          }
+        }, {
+          "name" : "value",
+          "description" : "Attribute of `<input>`, passed through.",
+          "value" : {
+            "kind" : "plain",
+            "required" : false
+          }
+        }, {
+          "name" : "width",
+          "description" : "Attribute of `<input>`, passed through.",
+          "value" : {
+            "kind" : "plain",
+            "required" : false
+          }
         } ]
       }, {
         "name" : "sl:form",
@@ -3406,6 +4596,69 @@
           "description" : "`validate` from a Thymeleaf expression, e.g. `th:validate=\"${...}\"`.",
           "value" : {
             "kind" : "expression",
+            "required" : false
+          }
+        }, {
+          "name" : "accept-charset",
+          "description" : "Attribute of `<form>`, passed through.",
+          "value" : {
+            "kind" : "plain",
+            "required" : false
+          }
+        }, {
+          "name" : "action",
+          "description" : "Attribute of `<form>`, passed through.",
+          "value" : {
+            "kind" : "plain",
+            "required" : false
+          }
+        }, {
+          "name" : "autocomplete",
+          "description" : "Attribute of `<form>`, passed through.",
+          "value" : {
+            "kind" : "plain",
+            "required" : false
+          }
+        }, {
+          "name" : "enctype",
+          "description" : "Attribute of `<form>`, passed through.",
+          "value" : {
+            "kind" : "plain",
+            "required" : false
+          }
+        }, {
+          "name" : "method",
+          "description" : "Attribute of `<form>`, passed through.",
+          "value" : {
+            "kind" : "plain",
+            "required" : false
+          }
+        }, {
+          "name" : "name",
+          "description" : "Attribute of `<form>`, passed through.",
+          "value" : {
+            "kind" : "plain",
+            "required" : false
+          }
+        }, {
+          "name" : "novalidate",
+          "description" : "Attribute of `<form>`, passed through.",
+          "value" : {
+            "kind" : "no-value",
+            "required" : false
+          }
+        }, {
+          "name" : "target",
+          "description" : "Attribute of `<form>`, passed through.",
+          "value" : {
+            "kind" : "plain",
+            "required" : false
+          }
+        }, {
+          "name" : "rel",
+          "description" : "Attribute of `<form>`, passed through.",
+          "value" : {
+            "kind" : "plain",
             "required" : false
           }
         } ]
@@ -3598,6 +4851,223 @@
             "kind" : "expression",
             "required" : false
           }
+        }, {
+          "name" : "accept",
+          "description" : "Attribute of `<input>`, passed through.",
+          "value" : {
+            "kind" : "plain",
+            "required" : false
+          }
+        }, {
+          "name" : "alt",
+          "description" : "Attribute of `<input>`, passed through.",
+          "value" : {
+            "kind" : "plain",
+            "required" : false
+          }
+        }, {
+          "name" : "autocomplete",
+          "description" : "Attribute of `<input>`, passed through.",
+          "value" : {
+            "kind" : "plain",
+            "required" : false
+          }
+        }, {
+          "name" : "checked",
+          "description" : "Attribute of `<input>`, passed through.",
+          "value" : {
+            "kind" : "no-value",
+            "required" : false
+          }
+        }, {
+          "name" : "dirname",
+          "description" : "Attribute of `<input>`, passed through.",
+          "value" : {
+            "kind" : "plain",
+            "required" : false
+          }
+        }, {
+          "name" : "disabled",
+          "description" : "Attribute of `<input>`, passed through.",
+          "value" : {
+            "kind" : "no-value",
+            "required" : false
+          }
+        }, {
+          "name" : "form",
+          "description" : "Attribute of `<input>`, passed through.",
+          "value" : {
+            "kind" : "plain",
+            "required" : false
+          }
+        }, {
+          "name" : "formaction",
+          "description" : "Attribute of `<input>`, passed through.",
+          "value" : {
+            "kind" : "plain",
+            "required" : false
+          }
+        }, {
+          "name" : "formenctype",
+          "description" : "Attribute of `<input>`, passed through.",
+          "value" : {
+            "kind" : "plain",
+            "required" : false
+          }
+        }, {
+          "name" : "formmethod",
+          "description" : "Attribute of `<input>`, passed through.",
+          "value" : {
+            "kind" : "plain",
+            "required" : false
+          }
+        }, {
+          "name" : "formnovalidate",
+          "description" : "Attribute of `<input>`, passed through.",
+          "value" : {
+            "kind" : "no-value",
+            "required" : false
+          }
+        }, {
+          "name" : "formtarget",
+          "description" : "Attribute of `<input>`, passed through.",
+          "value" : {
+            "kind" : "plain",
+            "required" : false
+          }
+        }, {
+          "name" : "height",
+          "description" : "Attribute of `<input>`, passed through.",
+          "value" : {
+            "kind" : "plain",
+            "required" : false
+          }
+        }, {
+          "name" : "list",
+          "description" : "Attribute of `<input>`, passed through.",
+          "value" : {
+            "kind" : "plain",
+            "required" : false
+          }
+        }, {
+          "name" : "max",
+          "description" : "Attribute of `<input>`, passed through.",
+          "value" : {
+            "kind" : "plain",
+            "required" : false
+          }
+        }, {
+          "name" : "maxlength",
+          "description" : "Attribute of `<input>`, passed through.",
+          "value" : {
+            "kind" : "plain",
+            "required" : false
+          }
+        }, {
+          "name" : "min",
+          "description" : "Attribute of `<input>`, passed through.",
+          "value" : {
+            "kind" : "plain",
+            "required" : false
+          }
+        }, {
+          "name" : "minlength",
+          "description" : "Attribute of `<input>`, passed through.",
+          "value" : {
+            "kind" : "plain",
+            "required" : false
+          }
+        }, {
+          "name" : "multiple",
+          "description" : "Attribute of `<input>`, passed through.",
+          "value" : {
+            "kind" : "no-value",
+            "required" : false
+          }
+        }, {
+          "name" : "name",
+          "description" : "Attribute of `<input>`, passed through.",
+          "value" : {
+            "kind" : "plain",
+            "required" : false
+          }
+        }, {
+          "name" : "pattern",
+          "description" : "Attribute of `<input>`, passed through.",
+          "value" : {
+            "kind" : "plain",
+            "required" : false
+          }
+        }, {
+          "name" : "placeholder",
+          "description" : "Attribute of `<input>`, passed through.",
+          "value" : {
+            "kind" : "plain",
+            "required" : false
+          }
+        }, {
+          "name" : "popovertarget",
+          "description" : "Attribute of `<input>`, passed through.",
+          "value" : {
+            "kind" : "plain",
+            "required" : false
+          }
+        }, {
+          "name" : "popovertargetaction",
+          "description" : "Attribute of `<input>`, passed through.",
+          "value" : {
+            "kind" : "plain",
+            "required" : false
+          }
+        }, {
+          "name" : "readonly",
+          "description" : "Attribute of `<input>`, passed through.",
+          "value" : {
+            "kind" : "no-value",
+            "required" : false
+          }
+        }, {
+          "name" : "required",
+          "description" : "Attribute of `<input>`, passed through.",
+          "value" : {
+            "kind" : "no-value",
+            "required" : false
+          }
+        }, {
+          "name" : "size",
+          "description" : "Attribute of `<input>`, passed through.",
+          "value" : {
+            "kind" : "plain",
+            "required" : false
+          }
+        }, {
+          "name" : "src",
+          "description" : "Attribute of `<input>`, passed through.",
+          "value" : {
+            "kind" : "plain",
+            "required" : false
+          }
+        }, {
+          "name" : "step",
+          "description" : "Attribute of `<input>`, passed through.",
+          "value" : {
+            "kind" : "plain",
+            "required" : false
+          }
+        }, {
+          "name" : "value",
+          "description" : "Attribute of `<input>`, passed through.",
+          "value" : {
+            "kind" : "plain",
+            "required" : false
+          }
+        }, {
+          "name" : "width",
+          "description" : "Attribute of `<input>`, passed through.",
+          "value" : {
+            "kind" : "plain",
+            "required" : false
+          }
         } ]
       }, {
         "name" : "sl:input-group",
@@ -3748,6 +5218,223 @@
             "kind" : "expression",
             "required" : false
           }
+        }, {
+          "name" : "accept",
+          "description" : "Attribute of `<input>`, passed through.",
+          "value" : {
+            "kind" : "plain",
+            "required" : false
+          }
+        }, {
+          "name" : "alt",
+          "description" : "Attribute of `<input>`, passed through.",
+          "value" : {
+            "kind" : "plain",
+            "required" : false
+          }
+        }, {
+          "name" : "autocomplete",
+          "description" : "Attribute of `<input>`, passed through.",
+          "value" : {
+            "kind" : "plain",
+            "required" : false
+          }
+        }, {
+          "name" : "checked",
+          "description" : "Attribute of `<input>`, passed through.",
+          "value" : {
+            "kind" : "no-value",
+            "required" : false
+          }
+        }, {
+          "name" : "dirname",
+          "description" : "Attribute of `<input>`, passed through.",
+          "value" : {
+            "kind" : "plain",
+            "required" : false
+          }
+        }, {
+          "name" : "disabled",
+          "description" : "Attribute of `<input>`, passed through.",
+          "value" : {
+            "kind" : "no-value",
+            "required" : false
+          }
+        }, {
+          "name" : "form",
+          "description" : "Attribute of `<input>`, passed through.",
+          "value" : {
+            "kind" : "plain",
+            "required" : false
+          }
+        }, {
+          "name" : "formaction",
+          "description" : "Attribute of `<input>`, passed through.",
+          "value" : {
+            "kind" : "plain",
+            "required" : false
+          }
+        }, {
+          "name" : "formenctype",
+          "description" : "Attribute of `<input>`, passed through.",
+          "value" : {
+            "kind" : "plain",
+            "required" : false
+          }
+        }, {
+          "name" : "formmethod",
+          "description" : "Attribute of `<input>`, passed through.",
+          "value" : {
+            "kind" : "plain",
+            "required" : false
+          }
+        }, {
+          "name" : "formnovalidate",
+          "description" : "Attribute of `<input>`, passed through.",
+          "value" : {
+            "kind" : "no-value",
+            "required" : false
+          }
+        }, {
+          "name" : "formtarget",
+          "description" : "Attribute of `<input>`, passed through.",
+          "value" : {
+            "kind" : "plain",
+            "required" : false
+          }
+        }, {
+          "name" : "height",
+          "description" : "Attribute of `<input>`, passed through.",
+          "value" : {
+            "kind" : "plain",
+            "required" : false
+          }
+        }, {
+          "name" : "list",
+          "description" : "Attribute of `<input>`, passed through.",
+          "value" : {
+            "kind" : "plain",
+            "required" : false
+          }
+        }, {
+          "name" : "max",
+          "description" : "Attribute of `<input>`, passed through.",
+          "value" : {
+            "kind" : "plain",
+            "required" : false
+          }
+        }, {
+          "name" : "maxlength",
+          "description" : "Attribute of `<input>`, passed through.",
+          "value" : {
+            "kind" : "plain",
+            "required" : false
+          }
+        }, {
+          "name" : "min",
+          "description" : "Attribute of `<input>`, passed through.",
+          "value" : {
+            "kind" : "plain",
+            "required" : false
+          }
+        }, {
+          "name" : "minlength",
+          "description" : "Attribute of `<input>`, passed through.",
+          "value" : {
+            "kind" : "plain",
+            "required" : false
+          }
+        }, {
+          "name" : "multiple",
+          "description" : "Attribute of `<input>`, passed through.",
+          "value" : {
+            "kind" : "no-value",
+            "required" : false
+          }
+        }, {
+          "name" : "name",
+          "description" : "Attribute of `<input>`, passed through.",
+          "value" : {
+            "kind" : "plain",
+            "required" : false
+          }
+        }, {
+          "name" : "pattern",
+          "description" : "Attribute of `<input>`, passed through.",
+          "value" : {
+            "kind" : "plain",
+            "required" : false
+          }
+        }, {
+          "name" : "placeholder",
+          "description" : "Attribute of `<input>`, passed through.",
+          "value" : {
+            "kind" : "plain",
+            "required" : false
+          }
+        }, {
+          "name" : "popovertarget",
+          "description" : "Attribute of `<input>`, passed through.",
+          "value" : {
+            "kind" : "plain",
+            "required" : false
+          }
+        }, {
+          "name" : "popovertargetaction",
+          "description" : "Attribute of `<input>`, passed through.",
+          "value" : {
+            "kind" : "plain",
+            "required" : false
+          }
+        }, {
+          "name" : "readonly",
+          "description" : "Attribute of `<input>`, passed through.",
+          "value" : {
+            "kind" : "no-value",
+            "required" : false
+          }
+        }, {
+          "name" : "required",
+          "description" : "Attribute of `<input>`, passed through.",
+          "value" : {
+            "kind" : "no-value",
+            "required" : false
+          }
+        }, {
+          "name" : "size",
+          "description" : "Attribute of `<input>`, passed through.",
+          "value" : {
+            "kind" : "plain",
+            "required" : false
+          }
+        }, {
+          "name" : "src",
+          "description" : "Attribute of `<input>`, passed through.",
+          "value" : {
+            "kind" : "plain",
+            "required" : false
+          }
+        }, {
+          "name" : "step",
+          "description" : "Attribute of `<input>`, passed through.",
+          "value" : {
+            "kind" : "plain",
+            "required" : false
+          }
+        }, {
+          "name" : "value",
+          "description" : "Attribute of `<input>`, passed through.",
+          "value" : {
+            "kind" : "plain",
+            "required" : false
+          }
+        }, {
+          "name" : "width",
+          "description" : "Attribute of `<input>`, passed through.",
+          "value" : {
+            "kind" : "plain",
+            "required" : false
+          }
         } ]
       }, {
         "name" : "sl:input-group-text",
@@ -3756,7 +5443,98 @@
       }, {
         "name" : "sl:input-group-textarea",
         "description" : "The textarea of a `sl:input-group`: a `sl:textarea` without a border of its own, as the group draws it, that grows with its content where the browser supports it. Addons go above or below it (`align` `block-start` or `block-end`). The content is the initial text, unless `th:field` sets it. Every attribute that is not a prop passes through; `class` is appended to `textarea`. With `th:field`, the textarea is marked `aria-invalid` when its field has errors. In a `sl:field`, it takes the field's `th:field`, id and `aria-describedby`.",
-        "attributes" : [ ]
+        "attributes" : [ {
+          "name" : "autocomplete",
+          "description" : "Attribute of `<textarea>`, passed through.",
+          "value" : {
+            "kind" : "plain",
+            "required" : false
+          }
+        }, {
+          "name" : "cols",
+          "description" : "Attribute of `<textarea>`, passed through.",
+          "value" : {
+            "kind" : "plain",
+            "required" : false
+          }
+        }, {
+          "name" : "dirname",
+          "description" : "Attribute of `<textarea>`, passed through.",
+          "value" : {
+            "kind" : "plain",
+            "required" : false
+          }
+        }, {
+          "name" : "disabled",
+          "description" : "Attribute of `<textarea>`, passed through.",
+          "value" : {
+            "kind" : "no-value",
+            "required" : false
+          }
+        }, {
+          "name" : "form",
+          "description" : "Attribute of `<textarea>`, passed through.",
+          "value" : {
+            "kind" : "plain",
+            "required" : false
+          }
+        }, {
+          "name" : "maxlength",
+          "description" : "Attribute of `<textarea>`, passed through.",
+          "value" : {
+            "kind" : "plain",
+            "required" : false
+          }
+        }, {
+          "name" : "minlength",
+          "description" : "Attribute of `<textarea>`, passed through.",
+          "value" : {
+            "kind" : "plain",
+            "required" : false
+          }
+        }, {
+          "name" : "name",
+          "description" : "Attribute of `<textarea>`, passed through.",
+          "value" : {
+            "kind" : "plain",
+            "required" : false
+          }
+        }, {
+          "name" : "placeholder",
+          "description" : "Attribute of `<textarea>`, passed through.",
+          "value" : {
+            "kind" : "plain",
+            "required" : false
+          }
+        }, {
+          "name" : "readonly",
+          "description" : "Attribute of `<textarea>`, passed through.",
+          "value" : {
+            "kind" : "no-value",
+            "required" : false
+          }
+        }, {
+          "name" : "required",
+          "description" : "Attribute of `<textarea>`, passed through.",
+          "value" : {
+            "kind" : "no-value",
+            "required" : false
+          }
+        }, {
+          "name" : "rows",
+          "description" : "Attribute of `<textarea>`, passed through.",
+          "value" : {
+            "kind" : "plain",
+            "required" : false
+          }
+        }, {
+          "name" : "wrap",
+          "description" : "Attribute of `<textarea>`, passed through.",
+          "value" : {
+            "kind" : "plain",
+            "required" : false
+          }
+        } ]
       }, {
         "name" : "sl:item",
         "description" : "A row of content: an `sl:item-media` (an icon, an avatar or an image), an `sl:item-content` with an `sl:item-title` and an `sl:item-description`, and `sl:item-actions`; `sl:item-header` and `sl:item-footer` take a line of their own. Group items in an `sl:item-group`, which makes them a list. For a form control with its label, use `sl:field` instead.",
@@ -3825,6 +5603,62 @@
           "description" : "`as` from a Thymeleaf expression, e.g. `th:as=\"${...}\"`.",
           "value" : {
             "kind" : "expression",
+            "required" : false
+          }
+        }, {
+          "name" : "href",
+          "description" : "Attribute of `<a>`, passed through when the component renders one.",
+          "value" : {
+            "kind" : "plain",
+            "required" : false
+          }
+        }, {
+          "name" : "target",
+          "description" : "Attribute of `<a>`, passed through when the component renders one.",
+          "value" : {
+            "kind" : "plain",
+            "required" : false
+          }
+        }, {
+          "name" : "download",
+          "description" : "Attribute of `<a>`, passed through when the component renders one.",
+          "value" : {
+            "kind" : "plain",
+            "required" : false
+          }
+        }, {
+          "name" : "ping",
+          "description" : "Attribute of `<a>`, passed through when the component renders one.",
+          "value" : {
+            "kind" : "plain",
+            "required" : false
+          }
+        }, {
+          "name" : "rel",
+          "description" : "Attribute of `<a>`, passed through when the component renders one.",
+          "value" : {
+            "kind" : "plain",
+            "required" : false
+          }
+        }, {
+          "name" : "hreflang",
+          "description" : "Attribute of `<a>`, passed through when the component renders one.",
+          "value" : {
+            "kind" : "plain",
+            "required" : false
+          }
+        }, {
+          "name" : "type",
+          "description" : "Attribute of `<a>`, passed through when the component renders one.",
+          "value" : {
+            "kind" : "plain",
+            "required" : false
+          }
+        }, {
+          "name" : "referrerpolicy",
+          "description" : "Attribute of `<a>`, passed through when the component renders one.",
+          "value" : {
+            "kind" : "plain",
             "required" : false
           }
         } ]
@@ -3947,7 +5781,14 @@
       }, {
         "name" : "sl:label",
         "description" : "A label for a form control. Point it at the control with `for` (the control's `id`; `th:field` gives the control an `id` equal to the field name), or put the control inside it.",
-        "attributes" : [ ]
+        "attributes" : [ {
+          "name" : "for",
+          "description" : "Attribute of `<label>`, passed through.",
+          "value" : {
+            "kind" : "plain",
+            "required" : false
+          }
+        } ]
       }, {
         "name" : "sl:month-view",
         "description" : "A month to look at, rendered on the server: each day shows content of its own (a badge, a short text, a count) from the `day` slot, which is rendered once per day and sees the day as `${slDay}` (`date`, a `LocalDate`, `iso`, `number`, `label`, `outside`, `today`), and can link to a page for that day. Nothing is picked: for a date in a form, use `sl:calendar`. The previous and next month are links to the same page with `?month=2026-09`, every other parameter kept, so it needs no JavaScript and works with htmx.",
@@ -4110,6 +5951,48 @@
             "kind" : "expression",
             "required" : false
           }
+        }, {
+          "name" : "autocomplete",
+          "description" : "Attribute of `<select>`, passed through.",
+          "value" : {
+            "kind" : "plain",
+            "required" : false
+          }
+        }, {
+          "name" : "disabled",
+          "description" : "Attribute of `<select>`, passed through.",
+          "value" : {
+            "kind" : "no-value",
+            "required" : false
+          }
+        }, {
+          "name" : "form",
+          "description" : "Attribute of `<select>`, passed through.",
+          "value" : {
+            "kind" : "plain",
+            "required" : false
+          }
+        }, {
+          "name" : "multiple",
+          "description" : "Attribute of `<select>`, passed through.",
+          "value" : {
+            "kind" : "no-value",
+            "required" : false
+          }
+        }, {
+          "name" : "name",
+          "description" : "Attribute of `<select>`, passed through.",
+          "value" : {
+            "kind" : "plain",
+            "required" : false
+          }
+        }, {
+          "name" : "required",
+          "description" : "Attribute of `<select>`, passed through.",
+          "value" : {
+            "kind" : "no-value",
+            "required" : false
+          }
         } ]
       }, {
         "name" : "sl:pagination",
@@ -4258,6 +6141,62 @@
             "kind" : "expression",
             "required" : false
           }
+        }, {
+          "name" : "href",
+          "description" : "Attribute of `<a>`, passed through.",
+          "value" : {
+            "kind" : "plain",
+            "required" : false
+          }
+        }, {
+          "name" : "target",
+          "description" : "Attribute of `<a>`, passed through.",
+          "value" : {
+            "kind" : "plain",
+            "required" : false
+          }
+        }, {
+          "name" : "download",
+          "description" : "Attribute of `<a>`, passed through.",
+          "value" : {
+            "kind" : "plain",
+            "required" : false
+          }
+        }, {
+          "name" : "ping",
+          "description" : "Attribute of `<a>`, passed through.",
+          "value" : {
+            "kind" : "plain",
+            "required" : false
+          }
+        }, {
+          "name" : "rel",
+          "description" : "Attribute of `<a>`, passed through.",
+          "value" : {
+            "kind" : "plain",
+            "required" : false
+          }
+        }, {
+          "name" : "hreflang",
+          "description" : "Attribute of `<a>`, passed through.",
+          "value" : {
+            "kind" : "plain",
+            "required" : false
+          }
+        }, {
+          "name" : "type",
+          "description" : "Attribute of `<a>`, passed through.",
+          "value" : {
+            "kind" : "plain",
+            "required" : false
+          }
+        }, {
+          "name" : "referrerpolicy",
+          "description" : "Attribute of `<a>`, passed through.",
+          "value" : {
+            "kind" : "plain",
+            "required" : false
+          }
         } ]
       }, {
         "name" : "sl:pagination-next",
@@ -4276,6 +6215,62 @@
             "kind" : "expression",
             "required" : false
           }
+        }, {
+          "name" : "href",
+          "description" : "Attribute of `<a>`, passed through.",
+          "value" : {
+            "kind" : "plain",
+            "required" : false
+          }
+        }, {
+          "name" : "target",
+          "description" : "Attribute of `<a>`, passed through.",
+          "value" : {
+            "kind" : "plain",
+            "required" : false
+          }
+        }, {
+          "name" : "download",
+          "description" : "Attribute of `<a>`, passed through.",
+          "value" : {
+            "kind" : "plain",
+            "required" : false
+          }
+        }, {
+          "name" : "ping",
+          "description" : "Attribute of `<a>`, passed through.",
+          "value" : {
+            "kind" : "plain",
+            "required" : false
+          }
+        }, {
+          "name" : "rel",
+          "description" : "Attribute of `<a>`, passed through.",
+          "value" : {
+            "kind" : "plain",
+            "required" : false
+          }
+        }, {
+          "name" : "hreflang",
+          "description" : "Attribute of `<a>`, passed through.",
+          "value" : {
+            "kind" : "plain",
+            "required" : false
+          }
+        }, {
+          "name" : "type",
+          "description" : "Attribute of `<a>`, passed through.",
+          "value" : {
+            "kind" : "plain",
+            "required" : false
+          }
+        }, {
+          "name" : "referrerpolicy",
+          "description" : "Attribute of `<a>`, passed through.",
+          "value" : {
+            "kind" : "plain",
+            "required" : false
+          }
         } ]
       }, {
         "name" : "sl:pagination-previous",
@@ -4292,6 +6287,62 @@
           "description" : "`disabled` from a Thymeleaf expression, e.g. `th:disabled=\"${...}\"`.",
           "value" : {
             "kind" : "expression",
+            "required" : false
+          }
+        }, {
+          "name" : "href",
+          "description" : "Attribute of `<a>`, passed through.",
+          "value" : {
+            "kind" : "plain",
+            "required" : false
+          }
+        }, {
+          "name" : "target",
+          "description" : "Attribute of `<a>`, passed through.",
+          "value" : {
+            "kind" : "plain",
+            "required" : false
+          }
+        }, {
+          "name" : "download",
+          "description" : "Attribute of `<a>`, passed through.",
+          "value" : {
+            "kind" : "plain",
+            "required" : false
+          }
+        }, {
+          "name" : "ping",
+          "description" : "Attribute of `<a>`, passed through.",
+          "value" : {
+            "kind" : "plain",
+            "required" : false
+          }
+        }, {
+          "name" : "rel",
+          "description" : "Attribute of `<a>`, passed through.",
+          "value" : {
+            "kind" : "plain",
+            "required" : false
+          }
+        }, {
+          "name" : "hreflang",
+          "description" : "Attribute of `<a>`, passed through.",
+          "value" : {
+            "kind" : "plain",
+            "required" : false
+          }
+        }, {
+          "name" : "type",
+          "description" : "Attribute of `<a>`, passed through.",
+          "value" : {
+            "kind" : "plain",
+            "required" : false
+          }
+        }, {
+          "name" : "referrerpolicy",
+          "description" : "Attribute of `<a>`, passed through.",
+          "value" : {
+            "kind" : "plain",
             "required" : false
           }
         } ]
@@ -4560,7 +6611,21 @@
       }, {
         "name" : "sl:progress",
         "description" : "A bar that shows how far a task has come: a native `progress` element, so the browser gives it the progressbar role and its value and range. `value` and `max` (100 unless set) pass through as attributes, as every attribute that is not a prop; `class` is appended to `progress`. Without a value it is indeterminate: an empty track. It needs an accessible name: an `aria-label`, or an `aria-labelledby` with the id of a visible label. Requires `aria-label` or `aria-labelledby`.",
-        "attributes" : [ ]
+        "attributes" : [ {
+          "name" : "value",
+          "description" : "Attribute of `<progress>`, passed through.",
+          "value" : {
+            "kind" : "plain",
+            "required" : false
+          }
+        }, {
+          "name" : "max",
+          "description" : "Attribute of `<progress>`, passed through.",
+          "value" : {
+            "kind" : "plain",
+            "required" : false
+          }
+        } ]
       }, {
         "name" : "sl:query-params",
         "description" : "Hidden inputs that copy the current request's query parameters into a `GET` form, so sending a search keeps the table's order, page size and other filters. Name the form's own fields in `except`, or they are sent twice. The page number is always left out, so a new search starts on the first page. Values are decoded once and escaped like any other attribute; a repeated parameter (several `sort` values) stays repeated. Renders no element of its own. Other attributes go to every input: `form=\"search\"` ties them to a form elsewhere on the page.",
@@ -4621,7 +6686,231 @@
       }, {
         "name" : "sl:radio-group-item",
         "description" : "One radio button in `sl:radio-group`: the browser's own, styled. Give it a `value` and the group's `name`, or `th:field` with a `value` or `th:value`; Spring then numbers the ids (`plan1`, `plan2`), so put the item inside its label. In a `sl:field-set` with `th:field`, the items take its field. Every attribute that is not a prop passes through; `class` is appended to `radio-group-item`. With `th:field`, the item is marked `aria-invalid` when its field has errors.",
-        "attributes" : [ ]
+        "attributes" : [ {
+          "name" : "accept",
+          "description" : "Attribute of `<input>`, passed through.",
+          "value" : {
+            "kind" : "plain",
+            "required" : false
+          }
+        }, {
+          "name" : "alt",
+          "description" : "Attribute of `<input>`, passed through.",
+          "value" : {
+            "kind" : "plain",
+            "required" : false
+          }
+        }, {
+          "name" : "autocomplete",
+          "description" : "Attribute of `<input>`, passed through.",
+          "value" : {
+            "kind" : "plain",
+            "required" : false
+          }
+        }, {
+          "name" : "checked",
+          "description" : "Attribute of `<input>`, passed through.",
+          "value" : {
+            "kind" : "no-value",
+            "required" : false
+          }
+        }, {
+          "name" : "dirname",
+          "description" : "Attribute of `<input>`, passed through.",
+          "value" : {
+            "kind" : "plain",
+            "required" : false
+          }
+        }, {
+          "name" : "disabled",
+          "description" : "Attribute of `<input>`, passed through.",
+          "value" : {
+            "kind" : "no-value",
+            "required" : false
+          }
+        }, {
+          "name" : "form",
+          "description" : "Attribute of `<input>`, passed through.",
+          "value" : {
+            "kind" : "plain",
+            "required" : false
+          }
+        }, {
+          "name" : "formaction",
+          "description" : "Attribute of `<input>`, passed through.",
+          "value" : {
+            "kind" : "plain",
+            "required" : false
+          }
+        }, {
+          "name" : "formenctype",
+          "description" : "Attribute of `<input>`, passed through.",
+          "value" : {
+            "kind" : "plain",
+            "required" : false
+          }
+        }, {
+          "name" : "formmethod",
+          "description" : "Attribute of `<input>`, passed through.",
+          "value" : {
+            "kind" : "plain",
+            "required" : false
+          }
+        }, {
+          "name" : "formnovalidate",
+          "description" : "Attribute of `<input>`, passed through.",
+          "value" : {
+            "kind" : "no-value",
+            "required" : false
+          }
+        }, {
+          "name" : "formtarget",
+          "description" : "Attribute of `<input>`, passed through.",
+          "value" : {
+            "kind" : "plain",
+            "required" : false
+          }
+        }, {
+          "name" : "height",
+          "description" : "Attribute of `<input>`, passed through.",
+          "value" : {
+            "kind" : "plain",
+            "required" : false
+          }
+        }, {
+          "name" : "list",
+          "description" : "Attribute of `<input>`, passed through.",
+          "value" : {
+            "kind" : "plain",
+            "required" : false
+          }
+        }, {
+          "name" : "max",
+          "description" : "Attribute of `<input>`, passed through.",
+          "value" : {
+            "kind" : "plain",
+            "required" : false
+          }
+        }, {
+          "name" : "maxlength",
+          "description" : "Attribute of `<input>`, passed through.",
+          "value" : {
+            "kind" : "plain",
+            "required" : false
+          }
+        }, {
+          "name" : "min",
+          "description" : "Attribute of `<input>`, passed through.",
+          "value" : {
+            "kind" : "plain",
+            "required" : false
+          }
+        }, {
+          "name" : "minlength",
+          "description" : "Attribute of `<input>`, passed through.",
+          "value" : {
+            "kind" : "plain",
+            "required" : false
+          }
+        }, {
+          "name" : "multiple",
+          "description" : "Attribute of `<input>`, passed through.",
+          "value" : {
+            "kind" : "no-value",
+            "required" : false
+          }
+        }, {
+          "name" : "name",
+          "description" : "Attribute of `<input>`, passed through.",
+          "value" : {
+            "kind" : "plain",
+            "required" : false
+          }
+        }, {
+          "name" : "pattern",
+          "description" : "Attribute of `<input>`, passed through.",
+          "value" : {
+            "kind" : "plain",
+            "required" : false
+          }
+        }, {
+          "name" : "placeholder",
+          "description" : "Attribute of `<input>`, passed through.",
+          "value" : {
+            "kind" : "plain",
+            "required" : false
+          }
+        }, {
+          "name" : "popovertarget",
+          "description" : "Attribute of `<input>`, passed through.",
+          "value" : {
+            "kind" : "plain",
+            "required" : false
+          }
+        }, {
+          "name" : "popovertargetaction",
+          "description" : "Attribute of `<input>`, passed through.",
+          "value" : {
+            "kind" : "plain",
+            "required" : false
+          }
+        }, {
+          "name" : "readonly",
+          "description" : "Attribute of `<input>`, passed through.",
+          "value" : {
+            "kind" : "no-value",
+            "required" : false
+          }
+        }, {
+          "name" : "required",
+          "description" : "Attribute of `<input>`, passed through.",
+          "value" : {
+            "kind" : "no-value",
+            "required" : false
+          }
+        }, {
+          "name" : "size",
+          "description" : "Attribute of `<input>`, passed through.",
+          "value" : {
+            "kind" : "plain",
+            "required" : false
+          }
+        }, {
+          "name" : "src",
+          "description" : "Attribute of `<input>`, passed through.",
+          "value" : {
+            "kind" : "plain",
+            "required" : false
+          }
+        }, {
+          "name" : "step",
+          "description" : "Attribute of `<input>`, passed through.",
+          "value" : {
+            "kind" : "plain",
+            "required" : false
+          }
+        }, {
+          "name" : "type",
+          "description" : "Attribute of `<input>`, passed through.",
+          "value" : {
+            "kind" : "plain",
+            "required" : false
+          }
+        }, {
+          "name" : "value",
+          "description" : "Attribute of `<input>`, passed through.",
+          "value" : {
+            "kind" : "plain",
+            "required" : false
+          }
+        }, {
+          "name" : "width",
+          "description" : "Attribute of `<input>`, passed through.",
+          "value" : {
+            "kind" : "plain",
+            "required" : false
+          }
+        } ]
       }, {
         "name" : "sl:select",
         "description" : "A select whose list is drawn in the page's style: a real `select` with `sl:select-item`, `sl:select-group` and `sl:select-separator` as content, so `th:field`, submitting and the keyboard work as for any select. Where the browser supports the customizable select (`appearance: base-select`) it draws the list itself; elsewhere `slSelect` puts a list box in its place once Alpine runs. Every attribute that is not a prop passes through to the `select`, except `class`, which goes to the wrapper around it. In a `sl:field`, it takes the field's `th:field`, id and `aria-describedby`.",
@@ -4660,6 +6949,48 @@
             "kind" : "expression",
             "required" : false
           }
+        }, {
+          "name" : "autocomplete",
+          "description" : "Attribute of `<select>`, passed through.",
+          "value" : {
+            "kind" : "plain",
+            "required" : false
+          }
+        }, {
+          "name" : "disabled",
+          "description" : "Attribute of `<select>`, passed through.",
+          "value" : {
+            "kind" : "no-value",
+            "required" : false
+          }
+        }, {
+          "name" : "form",
+          "description" : "Attribute of `<select>`, passed through.",
+          "value" : {
+            "kind" : "plain",
+            "required" : false
+          }
+        }, {
+          "name" : "multiple",
+          "description" : "Attribute of `<select>`, passed through.",
+          "value" : {
+            "kind" : "no-value",
+            "required" : false
+          }
+        }, {
+          "name" : "name",
+          "description" : "Attribute of `<select>`, passed through.",
+          "value" : {
+            "kind" : "plain",
+            "required" : false
+          }
+        }, {
+          "name" : "required",
+          "description" : "Attribute of `<select>`, passed through.",
+          "value" : {
+            "kind" : "no-value",
+            "required" : false
+          }
         } ]
       }, {
         "name" : "sl:select-group",
@@ -4678,11 +7009,46 @@
             "kind" : "expression",
             "required" : false
           }
+        }, {
+          "name" : "disabled",
+          "description" : "Attribute of `<optgroup>`, passed through.",
+          "value" : {
+            "kind" : "no-value",
+            "required" : false
+          }
         } ]
       }, {
         "name" : "sl:select-item",
         "description" : "An option in a `sl:select`: an `option` with a check mark that shows while it is chosen. `value` (or `th:value`) and `disabled` pass through; `th:field` on the select marks the bound one. Its content may start with an icon; always give it text, which is all an older browser keeps of it.",
-        "attributes" : [ ]
+        "attributes" : [ {
+          "name" : "disabled",
+          "description" : "Attribute of `<option>`, passed through.",
+          "value" : {
+            "kind" : "no-value",
+            "required" : false
+          }
+        }, {
+          "name" : "label",
+          "description" : "Attribute of `<option>`, passed through.",
+          "value" : {
+            "kind" : "plain",
+            "required" : false
+          }
+        }, {
+          "name" : "selected",
+          "description" : "Attribute of `<option>`, passed through.",
+          "value" : {
+            "kind" : "no-value",
+            "required" : false
+          }
+        }, {
+          "name" : "value",
+          "description" : "Attribute of `<option>`, passed through.",
+          "value" : {
+            "kind" : "plain",
+            "required" : false
+          }
+        } ]
       }, {
         "name" : "sl:select-separator",
         "description" : "A line between items or groups of a `sl:select`: an `hr`, which every current browser draws in a select's list.",
@@ -4808,6 +7174,13 @@
           "description" : "`show-close-button` from a Thymeleaf expression, e.g. `th:show-close-button=\"${...}\"`.",
           "value" : {
             "kind" : "expression",
+            "required" : false
+          }
+        }, {
+          "name" : "closedby",
+          "description" : "Attribute of `<dialog>`, passed through.",
+          "value" : {
+            "kind" : "plain",
             "required" : false
           }
         } ]
@@ -5145,6 +7518,146 @@
             "kind" : "expression",
             "required" : false
           }
+        }, {
+          "name" : "disabled",
+          "description" : "Attribute of `<button>`, passed through when the component renders one.",
+          "value" : {
+            "kind" : "no-value",
+            "required" : false
+          }
+        }, {
+          "name" : "form",
+          "description" : "Attribute of `<button>`, passed through when the component renders one.",
+          "value" : {
+            "kind" : "plain",
+            "required" : false
+          }
+        }, {
+          "name" : "formaction",
+          "description" : "Attribute of `<button>`, passed through when the component renders one.",
+          "value" : {
+            "kind" : "plain",
+            "required" : false
+          }
+        }, {
+          "name" : "formenctype",
+          "description" : "Attribute of `<button>`, passed through when the component renders one.",
+          "value" : {
+            "kind" : "plain",
+            "required" : false
+          }
+        }, {
+          "name" : "formmethod",
+          "description" : "Attribute of `<button>`, passed through when the component renders one.",
+          "value" : {
+            "kind" : "plain",
+            "required" : false
+          }
+        }, {
+          "name" : "formnovalidate",
+          "description" : "Attribute of `<button>`, passed through when the component renders one.",
+          "value" : {
+            "kind" : "no-value",
+            "required" : false
+          }
+        }, {
+          "name" : "formtarget",
+          "description" : "Attribute of `<button>`, passed through when the component renders one.",
+          "value" : {
+            "kind" : "plain",
+            "required" : false
+          }
+        }, {
+          "name" : "name",
+          "description" : "Attribute of `<button>`, passed through when the component renders one.",
+          "value" : {
+            "kind" : "plain",
+            "required" : false
+          }
+        }, {
+          "name" : "command",
+          "description" : "Attribute of `<button>`, passed through when the component renders one.",
+          "value" : {
+            "kind" : "plain",
+            "required" : false
+          }
+        }, {
+          "name" : "commandfor",
+          "description" : "Attribute of `<button>`, passed through when the component renders one.",
+          "value" : {
+            "kind" : "plain",
+            "required" : false
+          }
+        }, {
+          "name" : "popovertarget",
+          "description" : "Attribute of `<button>`, passed through when the component renders one.",
+          "value" : {
+            "kind" : "plain",
+            "required" : false
+          }
+        }, {
+          "name" : "popovertargetaction",
+          "description" : "Attribute of `<button>`, passed through when the component renders one.",
+          "value" : {
+            "kind" : "plain",
+            "required" : false
+          }
+        }, {
+          "name" : "value",
+          "description" : "Attribute of `<button>`, passed through when the component renders one.",
+          "value" : {
+            "kind" : "plain",
+            "required" : false
+          }
+        }, {
+          "name" : "href",
+          "description" : "Attribute of `<a>`, passed through when the component renders one.",
+          "value" : {
+            "kind" : "plain",
+            "required" : false
+          }
+        }, {
+          "name" : "target",
+          "description" : "Attribute of `<a>`, passed through when the component renders one.",
+          "value" : {
+            "kind" : "plain",
+            "required" : false
+          }
+        }, {
+          "name" : "download",
+          "description" : "Attribute of `<a>`, passed through when the component renders one.",
+          "value" : {
+            "kind" : "plain",
+            "required" : false
+          }
+        }, {
+          "name" : "ping",
+          "description" : "Attribute of `<a>`, passed through when the component renders one.",
+          "value" : {
+            "kind" : "plain",
+            "required" : false
+          }
+        }, {
+          "name" : "rel",
+          "description" : "Attribute of `<a>`, passed through when the component renders one.",
+          "value" : {
+            "kind" : "plain",
+            "required" : false
+          }
+        }, {
+          "name" : "hreflang",
+          "description" : "Attribute of `<a>`, passed through when the component renders one.",
+          "value" : {
+            "kind" : "plain",
+            "required" : false
+          }
+        }, {
+          "name" : "referrerpolicy",
+          "description" : "Attribute of `<a>`, passed through when the component renders one.",
+          "value" : {
+            "kind" : "plain",
+            "required" : false
+          }
         } ]
       }, {
         "name" : "sl:sidebar-group-content",
@@ -5254,6 +7767,146 @@
           "description" : "`show-on-hover` from a Thymeleaf expression, e.g. `th:show-on-hover=\"${...}\"`.",
           "value" : {
             "kind" : "expression",
+            "required" : false
+          }
+        }, {
+          "name" : "disabled",
+          "description" : "Attribute of `<button>`, passed through when the component renders one.",
+          "value" : {
+            "kind" : "no-value",
+            "required" : false
+          }
+        }, {
+          "name" : "form",
+          "description" : "Attribute of `<button>`, passed through when the component renders one.",
+          "value" : {
+            "kind" : "plain",
+            "required" : false
+          }
+        }, {
+          "name" : "formaction",
+          "description" : "Attribute of `<button>`, passed through when the component renders one.",
+          "value" : {
+            "kind" : "plain",
+            "required" : false
+          }
+        }, {
+          "name" : "formenctype",
+          "description" : "Attribute of `<button>`, passed through when the component renders one.",
+          "value" : {
+            "kind" : "plain",
+            "required" : false
+          }
+        }, {
+          "name" : "formmethod",
+          "description" : "Attribute of `<button>`, passed through when the component renders one.",
+          "value" : {
+            "kind" : "plain",
+            "required" : false
+          }
+        }, {
+          "name" : "formnovalidate",
+          "description" : "Attribute of `<button>`, passed through when the component renders one.",
+          "value" : {
+            "kind" : "no-value",
+            "required" : false
+          }
+        }, {
+          "name" : "formtarget",
+          "description" : "Attribute of `<button>`, passed through when the component renders one.",
+          "value" : {
+            "kind" : "plain",
+            "required" : false
+          }
+        }, {
+          "name" : "name",
+          "description" : "Attribute of `<button>`, passed through when the component renders one.",
+          "value" : {
+            "kind" : "plain",
+            "required" : false
+          }
+        }, {
+          "name" : "command",
+          "description" : "Attribute of `<button>`, passed through when the component renders one.",
+          "value" : {
+            "kind" : "plain",
+            "required" : false
+          }
+        }, {
+          "name" : "commandfor",
+          "description" : "Attribute of `<button>`, passed through when the component renders one.",
+          "value" : {
+            "kind" : "plain",
+            "required" : false
+          }
+        }, {
+          "name" : "popovertarget",
+          "description" : "Attribute of `<button>`, passed through when the component renders one.",
+          "value" : {
+            "kind" : "plain",
+            "required" : false
+          }
+        }, {
+          "name" : "popovertargetaction",
+          "description" : "Attribute of `<button>`, passed through when the component renders one.",
+          "value" : {
+            "kind" : "plain",
+            "required" : false
+          }
+        }, {
+          "name" : "value",
+          "description" : "Attribute of `<button>`, passed through when the component renders one.",
+          "value" : {
+            "kind" : "plain",
+            "required" : false
+          }
+        }, {
+          "name" : "href",
+          "description" : "Attribute of `<a>`, passed through when the component renders one.",
+          "value" : {
+            "kind" : "plain",
+            "required" : false
+          }
+        }, {
+          "name" : "target",
+          "description" : "Attribute of `<a>`, passed through when the component renders one.",
+          "value" : {
+            "kind" : "plain",
+            "required" : false
+          }
+        }, {
+          "name" : "download",
+          "description" : "Attribute of `<a>`, passed through when the component renders one.",
+          "value" : {
+            "kind" : "plain",
+            "required" : false
+          }
+        }, {
+          "name" : "ping",
+          "description" : "Attribute of `<a>`, passed through when the component renders one.",
+          "value" : {
+            "kind" : "plain",
+            "required" : false
+          }
+        }, {
+          "name" : "rel",
+          "description" : "Attribute of `<a>`, passed through when the component renders one.",
+          "value" : {
+            "kind" : "plain",
+            "required" : false
+          }
+        }, {
+          "name" : "hreflang",
+          "description" : "Attribute of `<a>`, passed through when the component renders one.",
+          "value" : {
+            "kind" : "plain",
+            "required" : false
+          }
+        }, {
+          "name" : "referrerpolicy",
+          "description" : "Attribute of `<a>`, passed through when the component renders one.",
+          "value" : {
+            "kind" : "plain",
             "required" : false
           }
         } ]
@@ -5406,6 +8059,139 @@
           "description" : "`tooltip` from a Thymeleaf expression, e.g. `th:tooltip=\"${...}\"`.",
           "value" : {
             "kind" : "expression",
+            "required" : false
+          }
+        }, {
+          "name" : "href",
+          "description" : "Attribute of `<a>`, passed through when the component renders one.",
+          "value" : {
+            "kind" : "plain",
+            "required" : false
+          }
+        }, {
+          "name" : "target",
+          "description" : "Attribute of `<a>`, passed through when the component renders one.",
+          "value" : {
+            "kind" : "plain",
+            "required" : false
+          }
+        }, {
+          "name" : "download",
+          "description" : "Attribute of `<a>`, passed through when the component renders one.",
+          "value" : {
+            "kind" : "plain",
+            "required" : false
+          }
+        }, {
+          "name" : "ping",
+          "description" : "Attribute of `<a>`, passed through when the component renders one.",
+          "value" : {
+            "kind" : "plain",
+            "required" : false
+          }
+        }, {
+          "name" : "rel",
+          "description" : "Attribute of `<a>`, passed through when the component renders one.",
+          "value" : {
+            "kind" : "plain",
+            "required" : false
+          }
+        }, {
+          "name" : "hreflang",
+          "description" : "Attribute of `<a>`, passed through when the component renders one.",
+          "value" : {
+            "kind" : "plain",
+            "required" : false
+          }
+        }, {
+          "name" : "referrerpolicy",
+          "description" : "Attribute of `<a>`, passed through when the component renders one.",
+          "value" : {
+            "kind" : "plain",
+            "required" : false
+          }
+        }, {
+          "name" : "form",
+          "description" : "Attribute of `<button>`, passed through when the component renders one.",
+          "value" : {
+            "kind" : "plain",
+            "required" : false
+          }
+        }, {
+          "name" : "formaction",
+          "description" : "Attribute of `<button>`, passed through when the component renders one.",
+          "value" : {
+            "kind" : "plain",
+            "required" : false
+          }
+        }, {
+          "name" : "formenctype",
+          "description" : "Attribute of `<button>`, passed through when the component renders one.",
+          "value" : {
+            "kind" : "plain",
+            "required" : false
+          }
+        }, {
+          "name" : "formmethod",
+          "description" : "Attribute of `<button>`, passed through when the component renders one.",
+          "value" : {
+            "kind" : "plain",
+            "required" : false
+          }
+        }, {
+          "name" : "formnovalidate",
+          "description" : "Attribute of `<button>`, passed through when the component renders one.",
+          "value" : {
+            "kind" : "no-value",
+            "required" : false
+          }
+        }, {
+          "name" : "formtarget",
+          "description" : "Attribute of `<button>`, passed through when the component renders one.",
+          "value" : {
+            "kind" : "plain",
+            "required" : false
+          }
+        }, {
+          "name" : "name",
+          "description" : "Attribute of `<button>`, passed through when the component renders one.",
+          "value" : {
+            "kind" : "plain",
+            "required" : false
+          }
+        }, {
+          "name" : "command",
+          "description" : "Attribute of `<button>`, passed through when the component renders one.",
+          "value" : {
+            "kind" : "plain",
+            "required" : false
+          }
+        }, {
+          "name" : "commandfor",
+          "description" : "Attribute of `<button>`, passed through when the component renders one.",
+          "value" : {
+            "kind" : "plain",
+            "required" : false
+          }
+        }, {
+          "name" : "popovertarget",
+          "description" : "Attribute of `<button>`, passed through when the component renders one.",
+          "value" : {
+            "kind" : "plain",
+            "required" : false
+          }
+        }, {
+          "name" : "popovertargetaction",
+          "description" : "Attribute of `<button>`, passed through when the component renders one.",
+          "value" : {
+            "kind" : "plain",
+            "required" : false
+          }
+        }, {
+          "name" : "value",
+          "description" : "Attribute of `<button>`, passed through when the component renders one.",
+          "value" : {
+            "kind" : "plain",
             "required" : false
           }
         } ]
@@ -5597,6 +8383,139 @@
             "kind" : "expression",
             "required" : false
           }
+        }, {
+          "name" : "href",
+          "description" : "Attribute of `<a>`, passed through when the component renders one.",
+          "value" : {
+            "kind" : "plain",
+            "required" : false
+          }
+        }, {
+          "name" : "target",
+          "description" : "Attribute of `<a>`, passed through when the component renders one.",
+          "value" : {
+            "kind" : "plain",
+            "required" : false
+          }
+        }, {
+          "name" : "download",
+          "description" : "Attribute of `<a>`, passed through when the component renders one.",
+          "value" : {
+            "kind" : "plain",
+            "required" : false
+          }
+        }, {
+          "name" : "ping",
+          "description" : "Attribute of `<a>`, passed through when the component renders one.",
+          "value" : {
+            "kind" : "plain",
+            "required" : false
+          }
+        }, {
+          "name" : "rel",
+          "description" : "Attribute of `<a>`, passed through when the component renders one.",
+          "value" : {
+            "kind" : "plain",
+            "required" : false
+          }
+        }, {
+          "name" : "hreflang",
+          "description" : "Attribute of `<a>`, passed through when the component renders one.",
+          "value" : {
+            "kind" : "plain",
+            "required" : false
+          }
+        }, {
+          "name" : "referrerpolicy",
+          "description" : "Attribute of `<a>`, passed through when the component renders one.",
+          "value" : {
+            "kind" : "plain",
+            "required" : false
+          }
+        }, {
+          "name" : "form",
+          "description" : "Attribute of `<button>`, passed through when the component renders one.",
+          "value" : {
+            "kind" : "plain",
+            "required" : false
+          }
+        }, {
+          "name" : "formaction",
+          "description" : "Attribute of `<button>`, passed through when the component renders one.",
+          "value" : {
+            "kind" : "plain",
+            "required" : false
+          }
+        }, {
+          "name" : "formenctype",
+          "description" : "Attribute of `<button>`, passed through when the component renders one.",
+          "value" : {
+            "kind" : "plain",
+            "required" : false
+          }
+        }, {
+          "name" : "formmethod",
+          "description" : "Attribute of `<button>`, passed through when the component renders one.",
+          "value" : {
+            "kind" : "plain",
+            "required" : false
+          }
+        }, {
+          "name" : "formnovalidate",
+          "description" : "Attribute of `<button>`, passed through when the component renders one.",
+          "value" : {
+            "kind" : "no-value",
+            "required" : false
+          }
+        }, {
+          "name" : "formtarget",
+          "description" : "Attribute of `<button>`, passed through when the component renders one.",
+          "value" : {
+            "kind" : "plain",
+            "required" : false
+          }
+        }, {
+          "name" : "name",
+          "description" : "Attribute of `<button>`, passed through when the component renders one.",
+          "value" : {
+            "kind" : "plain",
+            "required" : false
+          }
+        }, {
+          "name" : "command",
+          "description" : "Attribute of `<button>`, passed through when the component renders one.",
+          "value" : {
+            "kind" : "plain",
+            "required" : false
+          }
+        }, {
+          "name" : "commandfor",
+          "description" : "Attribute of `<button>`, passed through when the component renders one.",
+          "value" : {
+            "kind" : "plain",
+            "required" : false
+          }
+        }, {
+          "name" : "popovertarget",
+          "description" : "Attribute of `<button>`, passed through when the component renders one.",
+          "value" : {
+            "kind" : "plain",
+            "required" : false
+          }
+        }, {
+          "name" : "popovertargetaction",
+          "description" : "Attribute of `<button>`, passed through when the component renders one.",
+          "value" : {
+            "kind" : "plain",
+            "required" : false
+          }
+        }, {
+          "name" : "value",
+          "description" : "Attribute of `<button>`, passed through when the component renders one.",
+          "value" : {
+            "kind" : "plain",
+            "required" : false
+          }
         } ]
       }, {
         "name" : "sl:sidebar-menu-sub-item",
@@ -5771,6 +8690,62 @@
             "kind" : "expression",
             "required" : false
           }
+        }, {
+          "name" : "href",
+          "description" : "Attribute of `<a>`, passed through.",
+          "value" : {
+            "kind" : "plain",
+            "required" : false
+          }
+        }, {
+          "name" : "target",
+          "description" : "Attribute of `<a>`, passed through.",
+          "value" : {
+            "kind" : "plain",
+            "required" : false
+          }
+        }, {
+          "name" : "download",
+          "description" : "Attribute of `<a>`, passed through.",
+          "value" : {
+            "kind" : "plain",
+            "required" : false
+          }
+        }, {
+          "name" : "ping",
+          "description" : "Attribute of `<a>`, passed through.",
+          "value" : {
+            "kind" : "plain",
+            "required" : false
+          }
+        }, {
+          "name" : "rel",
+          "description" : "Attribute of `<a>`, passed through.",
+          "value" : {
+            "kind" : "plain",
+            "required" : false
+          }
+        }, {
+          "name" : "hreflang",
+          "description" : "Attribute of `<a>`, passed through.",
+          "value" : {
+            "kind" : "plain",
+            "required" : false
+          }
+        }, {
+          "name" : "type",
+          "description" : "Attribute of `<a>`, passed through.",
+          "value" : {
+            "kind" : "plain",
+            "required" : false
+          }
+        }, {
+          "name" : "referrerpolicy",
+          "description" : "Attribute of `<a>`, passed through.",
+          "value" : {
+            "kind" : "plain",
+            "required" : false
+          }
         } ]
       }, {
         "name" : "sl:spinner",
@@ -5813,6 +8788,223 @@
           "description" : "`size` from a Thymeleaf expression, e.g. `th:size=\"${...}\"`.",
           "value" : {
             "kind" : "expression",
+            "required" : false
+          }
+        }, {
+          "name" : "accept",
+          "description" : "Attribute of `<input>`, passed through.",
+          "value" : {
+            "kind" : "plain",
+            "required" : false
+          }
+        }, {
+          "name" : "alt",
+          "description" : "Attribute of `<input>`, passed through.",
+          "value" : {
+            "kind" : "plain",
+            "required" : false
+          }
+        }, {
+          "name" : "autocomplete",
+          "description" : "Attribute of `<input>`, passed through.",
+          "value" : {
+            "kind" : "plain",
+            "required" : false
+          }
+        }, {
+          "name" : "checked",
+          "description" : "Attribute of `<input>`, passed through.",
+          "value" : {
+            "kind" : "no-value",
+            "required" : false
+          }
+        }, {
+          "name" : "dirname",
+          "description" : "Attribute of `<input>`, passed through.",
+          "value" : {
+            "kind" : "plain",
+            "required" : false
+          }
+        }, {
+          "name" : "disabled",
+          "description" : "Attribute of `<input>`, passed through.",
+          "value" : {
+            "kind" : "no-value",
+            "required" : false
+          }
+        }, {
+          "name" : "form",
+          "description" : "Attribute of `<input>`, passed through.",
+          "value" : {
+            "kind" : "plain",
+            "required" : false
+          }
+        }, {
+          "name" : "formaction",
+          "description" : "Attribute of `<input>`, passed through.",
+          "value" : {
+            "kind" : "plain",
+            "required" : false
+          }
+        }, {
+          "name" : "formenctype",
+          "description" : "Attribute of `<input>`, passed through.",
+          "value" : {
+            "kind" : "plain",
+            "required" : false
+          }
+        }, {
+          "name" : "formmethod",
+          "description" : "Attribute of `<input>`, passed through.",
+          "value" : {
+            "kind" : "plain",
+            "required" : false
+          }
+        }, {
+          "name" : "formnovalidate",
+          "description" : "Attribute of `<input>`, passed through.",
+          "value" : {
+            "kind" : "no-value",
+            "required" : false
+          }
+        }, {
+          "name" : "formtarget",
+          "description" : "Attribute of `<input>`, passed through.",
+          "value" : {
+            "kind" : "plain",
+            "required" : false
+          }
+        }, {
+          "name" : "height",
+          "description" : "Attribute of `<input>`, passed through.",
+          "value" : {
+            "kind" : "plain",
+            "required" : false
+          }
+        }, {
+          "name" : "list",
+          "description" : "Attribute of `<input>`, passed through.",
+          "value" : {
+            "kind" : "plain",
+            "required" : false
+          }
+        }, {
+          "name" : "max",
+          "description" : "Attribute of `<input>`, passed through.",
+          "value" : {
+            "kind" : "plain",
+            "required" : false
+          }
+        }, {
+          "name" : "maxlength",
+          "description" : "Attribute of `<input>`, passed through.",
+          "value" : {
+            "kind" : "plain",
+            "required" : false
+          }
+        }, {
+          "name" : "min",
+          "description" : "Attribute of `<input>`, passed through.",
+          "value" : {
+            "kind" : "plain",
+            "required" : false
+          }
+        }, {
+          "name" : "minlength",
+          "description" : "Attribute of `<input>`, passed through.",
+          "value" : {
+            "kind" : "plain",
+            "required" : false
+          }
+        }, {
+          "name" : "multiple",
+          "description" : "Attribute of `<input>`, passed through.",
+          "value" : {
+            "kind" : "no-value",
+            "required" : false
+          }
+        }, {
+          "name" : "name",
+          "description" : "Attribute of `<input>`, passed through.",
+          "value" : {
+            "kind" : "plain",
+            "required" : false
+          }
+        }, {
+          "name" : "pattern",
+          "description" : "Attribute of `<input>`, passed through.",
+          "value" : {
+            "kind" : "plain",
+            "required" : false
+          }
+        }, {
+          "name" : "placeholder",
+          "description" : "Attribute of `<input>`, passed through.",
+          "value" : {
+            "kind" : "plain",
+            "required" : false
+          }
+        }, {
+          "name" : "popovertarget",
+          "description" : "Attribute of `<input>`, passed through.",
+          "value" : {
+            "kind" : "plain",
+            "required" : false
+          }
+        }, {
+          "name" : "popovertargetaction",
+          "description" : "Attribute of `<input>`, passed through.",
+          "value" : {
+            "kind" : "plain",
+            "required" : false
+          }
+        }, {
+          "name" : "readonly",
+          "description" : "Attribute of `<input>`, passed through.",
+          "value" : {
+            "kind" : "no-value",
+            "required" : false
+          }
+        }, {
+          "name" : "required",
+          "description" : "Attribute of `<input>`, passed through.",
+          "value" : {
+            "kind" : "no-value",
+            "required" : false
+          }
+        }, {
+          "name" : "src",
+          "description" : "Attribute of `<input>`, passed through.",
+          "value" : {
+            "kind" : "plain",
+            "required" : false
+          }
+        }, {
+          "name" : "step",
+          "description" : "Attribute of `<input>`, passed through.",
+          "value" : {
+            "kind" : "plain",
+            "required" : false
+          }
+        }, {
+          "name" : "type",
+          "description" : "Attribute of `<input>`, passed through.",
+          "value" : {
+            "kind" : "plain",
+            "required" : false
+          }
+        }, {
+          "name" : "value",
+          "description" : "Attribute of `<input>`, passed through.",
+          "value" : {
+            "kind" : "plain",
+            "required" : false
+          }
+        }, {
+          "name" : "width",
+          "description" : "Attribute of `<input>`, passed through.",
+          "value" : {
+            "kind" : "plain",
             "required" : false
           }
         } ]
@@ -5933,6 +9125,41 @@
           "description" : "`align` from a Thymeleaf expression, e.g. `th:align=\"${...}\"`.",
           "value" : {
             "kind" : "expression",
+            "required" : false
+          }
+        }, {
+          "name" : "colspan",
+          "description" : "Attribute of `<th>`, passed through.",
+          "value" : {
+            "kind" : "plain",
+            "required" : false
+          }
+        }, {
+          "name" : "rowspan",
+          "description" : "Attribute of `<th>`, passed through.",
+          "value" : {
+            "kind" : "plain",
+            "required" : false
+          }
+        }, {
+          "name" : "headers",
+          "description" : "Attribute of `<th>`, passed through.",
+          "value" : {
+            "kind" : "plain",
+            "required" : false
+          }
+        }, {
+          "name" : "scope",
+          "description" : "Attribute of `<th>`, passed through.",
+          "value" : {
+            "kind" : "plain",
+            "required" : false
+          }
+        }, {
+          "name" : "abbr",
+          "description" : "Attribute of `<th>`, passed through.",
+          "value" : {
+            "kind" : "plain",
             "required" : false
           }
         } ]
@@ -6120,11 +9347,242 @@
             "kind" : "expression",
             "required" : false
           }
+        }, {
+          "name" : "form",
+          "description" : "Attribute of `<button>`, passed through when the component renders one.",
+          "value" : {
+            "kind" : "plain",
+            "required" : false
+          }
+        }, {
+          "name" : "formaction",
+          "description" : "Attribute of `<button>`, passed through when the component renders one.",
+          "value" : {
+            "kind" : "plain",
+            "required" : false
+          }
+        }, {
+          "name" : "formenctype",
+          "description" : "Attribute of `<button>`, passed through when the component renders one.",
+          "value" : {
+            "kind" : "plain",
+            "required" : false
+          }
+        }, {
+          "name" : "formmethod",
+          "description" : "Attribute of `<button>`, passed through when the component renders one.",
+          "value" : {
+            "kind" : "plain",
+            "required" : false
+          }
+        }, {
+          "name" : "formnovalidate",
+          "description" : "Attribute of `<button>`, passed through when the component renders one.",
+          "value" : {
+            "kind" : "no-value",
+            "required" : false
+          }
+        }, {
+          "name" : "formtarget",
+          "description" : "Attribute of `<button>`, passed through when the component renders one.",
+          "value" : {
+            "kind" : "plain",
+            "required" : false
+          }
+        }, {
+          "name" : "name",
+          "description" : "Attribute of `<button>`, passed through when the component renders one.",
+          "value" : {
+            "kind" : "plain",
+            "required" : false
+          }
+        }, {
+          "name" : "command",
+          "description" : "Attribute of `<button>`, passed through when the component renders one.",
+          "value" : {
+            "kind" : "plain",
+            "required" : false
+          }
+        }, {
+          "name" : "commandfor",
+          "description" : "Attribute of `<button>`, passed through when the component renders one.",
+          "value" : {
+            "kind" : "plain",
+            "required" : false
+          }
+        }, {
+          "name" : "popovertarget",
+          "description" : "Attribute of `<button>`, passed through when the component renders one.",
+          "value" : {
+            "kind" : "plain",
+            "required" : false
+          }
+        }, {
+          "name" : "popovertargetaction",
+          "description" : "Attribute of `<button>`, passed through when the component renders one.",
+          "value" : {
+            "kind" : "plain",
+            "required" : false
+          }
+        }, {
+          "name" : "type",
+          "description" : "Attribute of `<button>` and `<a>`, passed through.",
+          "value" : {
+            "kind" : "plain",
+            "required" : false
+          }
+        }, {
+          "name" : "value",
+          "description" : "Attribute of `<button>`, passed through when the component renders one.",
+          "value" : {
+            "kind" : "plain",
+            "required" : false
+          }
+        }, {
+          "name" : "href",
+          "description" : "Attribute of `<a>`, passed through when the component renders one.",
+          "value" : {
+            "kind" : "plain",
+            "required" : false
+          }
+        }, {
+          "name" : "target",
+          "description" : "Attribute of `<a>`, passed through when the component renders one.",
+          "value" : {
+            "kind" : "plain",
+            "required" : false
+          }
+        }, {
+          "name" : "download",
+          "description" : "Attribute of `<a>`, passed through when the component renders one.",
+          "value" : {
+            "kind" : "plain",
+            "required" : false
+          }
+        }, {
+          "name" : "ping",
+          "description" : "Attribute of `<a>`, passed through when the component renders one.",
+          "value" : {
+            "kind" : "plain",
+            "required" : false
+          }
+        }, {
+          "name" : "rel",
+          "description" : "Attribute of `<a>`, passed through when the component renders one.",
+          "value" : {
+            "kind" : "plain",
+            "required" : false
+          }
+        }, {
+          "name" : "hreflang",
+          "description" : "Attribute of `<a>`, passed through when the component renders one.",
+          "value" : {
+            "kind" : "plain",
+            "required" : false
+          }
+        }, {
+          "name" : "referrerpolicy",
+          "description" : "Attribute of `<a>`, passed through when the component renders one.",
+          "value" : {
+            "kind" : "plain",
+            "required" : false
+          }
         } ]
       }, {
         "name" : "sl:textarea",
         "description" : "A multi-line text input that grows with its content where the browser supports it. The content is the initial text, unless `th:field` sets it. Every attribute that is not a prop passes through; `class` is appended to `textarea`. With `th:field`, the textarea is marked `aria-invalid` when its field has errors. In a `sl:field`, it takes the field's `th:field`, id and `aria-describedby`.",
-        "attributes" : [ ]
+        "attributes" : [ {
+          "name" : "autocomplete",
+          "description" : "Attribute of `<textarea>`, passed through.",
+          "value" : {
+            "kind" : "plain",
+            "required" : false
+          }
+        }, {
+          "name" : "cols",
+          "description" : "Attribute of `<textarea>`, passed through.",
+          "value" : {
+            "kind" : "plain",
+            "required" : false
+          }
+        }, {
+          "name" : "dirname",
+          "description" : "Attribute of `<textarea>`, passed through.",
+          "value" : {
+            "kind" : "plain",
+            "required" : false
+          }
+        }, {
+          "name" : "disabled",
+          "description" : "Attribute of `<textarea>`, passed through.",
+          "value" : {
+            "kind" : "no-value",
+            "required" : false
+          }
+        }, {
+          "name" : "form",
+          "description" : "Attribute of `<textarea>`, passed through.",
+          "value" : {
+            "kind" : "plain",
+            "required" : false
+          }
+        }, {
+          "name" : "maxlength",
+          "description" : "Attribute of `<textarea>`, passed through.",
+          "value" : {
+            "kind" : "plain",
+            "required" : false
+          }
+        }, {
+          "name" : "minlength",
+          "description" : "Attribute of `<textarea>`, passed through.",
+          "value" : {
+            "kind" : "plain",
+            "required" : false
+          }
+        }, {
+          "name" : "name",
+          "description" : "Attribute of `<textarea>`, passed through.",
+          "value" : {
+            "kind" : "plain",
+            "required" : false
+          }
+        }, {
+          "name" : "placeholder",
+          "description" : "Attribute of `<textarea>`, passed through.",
+          "value" : {
+            "kind" : "plain",
+            "required" : false
+          }
+        }, {
+          "name" : "readonly",
+          "description" : "Attribute of `<textarea>`, passed through.",
+          "value" : {
+            "kind" : "no-value",
+            "required" : false
+          }
+        }, {
+          "name" : "required",
+          "description" : "Attribute of `<textarea>`, passed through.",
+          "value" : {
+            "kind" : "no-value",
+            "required" : false
+          }
+        }, {
+          "name" : "rows",
+          "description" : "Attribute of `<textarea>`, passed through.",
+          "value" : {
+            "kind" : "plain",
+            "required" : false
+          }
+        }, {
+          "name" : "wrap",
+          "description" : "Attribute of `<textarea>`, passed through.",
+          "value" : {
+            "kind" : "plain",
+            "required" : false
+          }
+        } ]
       }, {
         "name" : "sl:theme-toggle",
         "description" : "Switches the page between the light and the dark theme, and remembers the choice in the browser under the key the theme script (`sl/layout :: theme-script`) reads before the first paint, so the next page starts in it. By default an icon button opening a menu with Light, Dark and System; with `as=\"button\"` one button that switches between light and dark. Its icon shows the theme the page is in. Needs Alpine; without JavaScript it is not shown. Every attribute that is not a prop passes through to the button.",

@@ -61,7 +61,8 @@ public record ComponentMetadata(String version, List<Component> components) {
         definition.description(),
         definition.declared(),
         definition.props().values().stream().map(ComponentMetadata::prop).toList(),
-        rule == null ? null : accessibleName(definition, rule));
+        rule == null ? null : accessibleName(definition, rule),
+        definition.renders());
   }
 
   /** The values in the order the prop declares them, or sorted when it declares none. */
@@ -93,13 +94,17 @@ public record ComponentMetadata(String version, List<Component> components) {
    *                       attribute
    * @param props          in declaration order
    * @param accessibleName when {@code aria-label} or {@code aria-labelledby} is required; absent when it never is
+   * @param renders        the native elements that receive the attributes that are no prop; written only when the
+   *                       template declares them
    */
   @JsonInclude(JsonInclude.Include.NON_NULL)
   public record Component(String name, String tag, String description, boolean declared, List<Prop> props,
-                          @Nullable AccessibleName accessibleName) {
+                          @Nullable AccessibleName accessibleName,
+                          @JsonInclude(JsonInclude.Include.NON_EMPTY) List<String> renders) {
 
     public Component {
       props = List.copyOf(props);
+      renders = List.copyOf(renders);
     }
   }
 

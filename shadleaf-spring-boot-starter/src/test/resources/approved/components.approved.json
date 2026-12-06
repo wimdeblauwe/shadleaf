@@ -40,7 +40,8 @@
       "defaultValue" : "false",
       "values" : [ ],
       "description" : "The section cannot be opened or closed: its trigger is out of the tab order and ignores the pointer, and a closed disabled section renders no content, so find-in-page cannot open it."
-    } ]
+    } ],
+    "renders" : [ "details" ]
   }, {
     "name" : "accordion-trigger",
     "tag" : "sl:accordion-trigger",
@@ -94,7 +95,8 @@
       "defaultValue" : "false",
       "values" : [ ],
       "description" : "Open the dialog as soon as it is on the page, for a dialog the server renders in answer to a request (an htmx swap). Needs Alpine."
-    } ]
+    } ],
+    "renders" : [ "dialog" ]
   }, {
     "name" : "alert-dialog-cancel",
     "tag" : "sl:alert-dialog-cancel",
@@ -291,7 +293,8 @@
     } ],
     "accessibleName" : {
       "values" : [ ]
-    }
+    },
+    "renders" : [ "button", "a" ]
   }, {
     "name" : "avatar",
     "tag" : "sl:avatar",
@@ -320,7 +323,8 @@
     "tag" : "sl:avatar-image",
     "description" : "The picture inside `sl:avatar`. Pass `src` or `th:src`; when it is empty or null, while the picture loads, and when it fails to load (marked by Shadleaf's script), the image is hidden and the `sl:avatar-fallback` shows instead. The avatar's `label` names it, so the image itself has an empty `alt`.",
     "declared" : true,
-    "props" : [ ]
+    "props" : [ ],
+    "renders" : [ "img" ]
   }, {
     "name" : "badge",
     "tag" : "sl:badge",
@@ -338,7 +342,8 @@
       "defaultValue" : "span",
       "values" : [ "span", "a" ],
       "description" : "Element to render: a `span`, or an anchor (`a`) for a badge that links somewhere. Only a linked badge reacts to hover."
-    } ]
+    } ],
+    "renders" : [ "span", "a" ]
   }, {
     "name" : "breadcrumb",
     "tag" : "sl:breadcrumb",
@@ -367,7 +372,8 @@
     "tag" : "sl:breadcrumb-link",
     "description" : "A link to a level above the page shown now. Give it an `href` or `th:href`. A level without a page of its own is plain text in its `sl:breadcrumb-item` instead.",
     "declared" : true,
-    "props" : [ ]
+    "props" : [ ],
+    "renders" : [ "a" ]
   }, {
     "name" : "breadcrumb-list",
     "tag" : "sl:breadcrumb-list",
@@ -431,7 +437,8 @@
     "accessibleName" : {
       "prop" : "size",
       "values" : [ "icon", "icon-xs", "icon-sm", "icon-lg" ]
-    }
+    },
+    "renders" : [ "button", "a", "label" ]
   }, {
     "name" : "calendar",
     "tag" : "sl:calendar",
@@ -882,7 +889,8 @@
       "defaultValue" : "false",
       "values" : [ ],
       "description" : "Start in the indeterminate state. HTML has no attribute for it, only the DOM property `indeterminate`: this renders `data-indeterminate`, from which Shadleaf's script sets the property when the page loads (or htmx swaps the checkbox in). A click clears it, as it does on every checkbox. A script can set the property on any checkbox; the minus follows it."
-    } ]
+    } ],
+    "renders" : [ "input" ]
   }, {
     "name" : "code-block",
     "tag" : "sl:code-block",
@@ -924,7 +932,8 @@
       "defaultValue" : "false",
       "values" : [ ],
       "description" : "It cannot be opened or closed: its trigger is out of the tab order and ignores the pointer, and closed it renders no content, so find-in-page cannot open it."
-    } ]
+    } ],
+    "renders" : [ "details" ]
   }, {
     "name" : "collapsible-content",
     "tag" : "sl:collapsible-content",
@@ -995,7 +1004,8 @@
       "type" : "string",
       "values" : [ ],
       "description" : "Ask the server for the options as you type: a `GET` to this URL with the text as `q`, answered with the HTML of `sl:combobox-item`s (and groups and separators), which replace the options that are not chosen. Needs JavaScript; without it, only the options in the page can be chosen."
-    } ]
+    } ],
+    "renders" : [ "select" ]
   }, {
     "name" : "combobox-group",
     "tag" : "sl:combobox-group",
@@ -1007,13 +1017,15 @@
       "values" : [ ],
       "description" : "The group's heading.",
       "required" : true
-    } ]
+    } ],
+    "renders" : [ "optgroup" ]
   }, {
     "name" : "combobox-item",
     "tag" : "sl:combobox-item",
     "description" : "An option in a `sl:combobox`: an `option`. `value` (or `th:value`) and `disabled` pass through; `th:field` on the combobox marks the bound one. The list shows its content, which may start with an icon, with a check mark while it is chosen; the input, the chips and the filter use its text, which is all an older browser keeps of it.",
     "declared" : true,
-    "props" : [ ]
+    "props" : [ ],
+    "renders" : [ "option" ]
   }, {
     "name" : "combobox-separator",
     "tag" : "sl:combobox-separator",
@@ -1065,7 +1077,8 @@
       "defaultValue" : "true",
       "values" : [ ],
       "description" : "A close button (an x) in the corner."
-    } ]
+    } ],
+    "renders" : [ "dialog" ]
   }, {
     "name" : "dialog-body",
     "tag" : "sl:dialog-body",
@@ -1221,7 +1234,8 @@
       "defaultValue" : "false",
       "values" : [ ],
       "description" : "Disable the item. The arrow keys skip it; a disabled link loses its `href`."
-    } ]
+    } ],
+    "renders" : [ "button", "a" ]
   }, {
     "name" : "dropdown-menu-label",
     "tag" : "sl:dropdown-menu-label",
@@ -1427,7 +1441,8 @@
     "tag" : "sl:field-label",
     "description" : "The label of a `sl:field`. Its `for` points at the field's control; a `for` of your own wins.",
     "declared" : true,
-    "props" : [ ]
+    "props" : [ ],
+    "renders" : [ "label" ]
   }, {
     "name" : "field-legend",
     "tag" : "sl:field-legend",
@@ -1450,7 +1465,8 @@
       "type" : "string",
       "values" : [ ],
       "description" : "As on `sl:field`: the fields whose rules report errors on this group, in a form validated as the user types."
-    } ]
+    } ],
+    "renders" : [ "fieldset" ]
   }, {
     "name" : "file-upload",
     "tag" : "sl:file-upload",
@@ -1494,7 +1510,8 @@
       "type" : "string",
       "values" : [ ],
       "description" : "The text of the Browse button. Defaults to \"Browse files\", or \"Browse\" without `multiple`."
-    } ]
+    } ],
+    "renders" : [ "input" ]
   }, {
     "name" : "form",
     "tag" : "sl:form",
@@ -1505,7 +1522,8 @@
       "type" : "string",
       "values" : [ ],
       "description" : "The URL of the endpoint that validates the form object and renders the form again, such as `th:validate=\"@{/bookings/validate}\"`. Needs htmx 4; without htmx the form posts as usual."
-    } ]
+    } ],
+    "renders" : [ "form" ]
   }, {
     "name" : "form-errors",
     "tag" : "sl:form-errors",
@@ -1571,7 +1589,8 @@
       "defaultValue" : "text",
       "values" : [ "text", "email", "password", "number", "search", "tel", "url", "date", "datetime-local", "month", "week", "time", "file" ],
       "description" : "Type of the input. Checkboxes and radio buttons have components of their own."
-    } ]
+    } ],
+    "renders" : [ "input" ]
   }, {
     "name" : "input-group",
     "tag" : "sl:input-group",
@@ -1629,7 +1648,8 @@
       "defaultValue" : "text",
       "values" : [ "text", "email", "password", "number", "search", "tel", "url", "date", "datetime-local", "month", "week", "time" ],
       "description" : "Type of the input."
-    } ]
+    } ],
+    "renders" : [ "input" ]
   }, {
     "name" : "input-group-text",
     "tag" : "sl:input-group-text",
@@ -1641,7 +1661,8 @@
     "tag" : "sl:input-group-textarea",
     "description" : "The textarea of a `sl:input-group`: a `sl:textarea` without a border of its own, as the group draws it, that grows with its content where the browser supports it. Addons go above or below it (`align` `block-start` or `block-end`). The content is the initial text, unless `th:field` sets it. Every attribute that is not a prop passes through; `class` is appended to `textarea`. With `th:field`, the textarea is marked `aria-invalid` when its field has errors. In a `sl:field`, it takes the field's `th:field`, id and `aria-describedby`.",
     "declared" : true,
-    "props" : [ ]
+    "props" : [ ],
+    "renders" : [ "textarea" ]
   }, {
     "name" : "item",
     "tag" : "sl:item",
@@ -1665,7 +1686,8 @@
       "defaultValue" : "div",
       "values" : [ "div", "a" ],
       "description" : "Element to render: a `div`, or an anchor (`a`, give it an `href`) that makes the whole item a link, tinted on hover. A link item holds no other links or buttons."
-    } ]
+    } ],
+    "renders" : [ "div", "a" ]
   }, {
     "name" : "item-actions",
     "tag" : "sl:item-actions",
@@ -1754,7 +1776,8 @@
     "tag" : "sl:label",
     "description" : "A label for a form control. Point it at the control with `for` (the control's `id`; `th:field` gives the control an `id` equal to the field name), or put the control inside it.",
     "declared" : true,
-    "props" : [ ]
+    "props" : [ ],
+    "renders" : [ "label" ]
   }, {
     "name" : "month-view",
     "tag" : "sl:month-view",
@@ -1816,7 +1839,8 @@
       "defaultValue" : "default",
       "values" : [ "sm", "default" ],
       "description" : "Height of the select. It replaces HTML's `size` attribute, which turns a select into a list box."
-    } ]
+    } ],
+    "renders" : [ "select" ]
   }, {
     "name" : "pagination",
     "tag" : "sl:pagination",
@@ -1890,7 +1914,8 @@
       "defaultValue" : "false",
       "values" : [ ],
       "description" : "There is nowhere to go: the link loses its `href`, gets `aria-disabled` and leaves the tab order, as a disabled `sl:button as=\"a\"`."
-    } ]
+    } ],
+    "renders" : [ "a" ]
   }, {
     "name" : "pagination-next",
     "tag" : "sl:pagination-next",
@@ -1902,7 +1927,8 @@
       "defaultValue" : "false",
       "values" : [ ],
       "description" : "There is no next page: the link loses its `href`, gets `aria-disabled` and leaves the tab order."
-    } ]
+    } ],
+    "renders" : [ "a" ]
   }, {
     "name" : "pagination-previous",
     "tag" : "sl:pagination-previous",
@@ -1914,7 +1940,8 @@
       "defaultValue" : "false",
       "values" : [ ],
       "description" : "There is no previous page: the link loses its `href`, gets `aria-disabled` and leaves the tab order."
-    } ]
+    } ],
+    "renders" : [ "a" ]
   }, {
     "name" : "pagination-size",
     "tag" : "sl:pagination-size",
@@ -2038,7 +2065,8 @@
     "props" : [ ],
     "accessibleName" : {
       "values" : [ ]
-    }
+    },
+    "renders" : [ "progress" ]
   }, {
     "name" : "query-params",
     "tag" : "sl:query-params",
@@ -2072,7 +2100,8 @@
     "tag" : "sl:radio-group-item",
     "description" : "One radio button in `sl:radio-group`: the browser's own, styled. Give it a `value` and the group's `name`, or `th:field` with a `value` or `th:value`; Spring then numbers the ids (`plan1`, `plan2`), so put the item inside its label. In a `sl:field-set` with `th:field`, the items take its field. Every attribute that is not a prop passes through; `class` is appended to `radio-group-item`. With `th:field`, the item is marked `aria-invalid` when its field has errors.",
     "declared" : true,
-    "props" : [ ]
+    "props" : [ ],
+    "renders" : [ "input" ]
   }, {
     "name" : "select",
     "tag" : "sl:select",
@@ -2089,7 +2118,8 @@
       "type" : "string",
       "values" : [ ],
       "description" : "Text shown while no option is chosen: a first option with an empty value, hidden from the list. A required select with it selected is invalid."
-    } ]
+    } ],
+    "renders" : [ "select" ]
   }, {
     "name" : "select-group",
     "tag" : "sl:select-group",
@@ -2101,13 +2131,15 @@
       "values" : [ ],
       "description" : "The group's heading.",
       "required" : true
-    } ]
+    } ],
+    "renders" : [ "optgroup" ]
   }, {
     "name" : "select-item",
     "tag" : "sl:select-item",
     "description" : "An option in a `sl:select`: an `option` with a check mark that shows while it is chosen. `value` (or `th:value`) and `disabled` pass through; `th:field` on the select marks the bound one. Its content may start with an icon; always give it text, which is all an older browser keeps of it.",
     "declared" : true,
-    "props" : [ ]
+    "props" : [ ],
+    "renders" : [ "option" ]
   }, {
     "name" : "select-separator",
     "tag" : "sl:select-separator",
@@ -2161,7 +2193,8 @@
       "defaultValue" : "true",
       "values" : [ ],
       "description" : "A close button (an x) in the corner."
-    } ]
+    } ],
+    "renders" : [ "dialog" ]
   }, {
     "name" : "sheet-body",
     "tag" : "sl:sheet-body",
@@ -2319,7 +2352,8 @@
     } ],
     "accessibleName" : {
       "values" : [ ]
-    }
+    },
+    "renders" : [ "button", "a" ]
   }, {
     "name" : "sidebar-group-content",
     "tag" : "sl:sidebar-group-content",
@@ -2388,7 +2422,8 @@
     } ],
     "accessibleName" : {
       "values" : [ ]
-    }
+    },
+    "renders" : [ "button", "a" ]
   }, {
     "name" : "sidebar-menu-badge",
     "tag" : "sl:sidebar-menu-badge",
@@ -2446,7 +2481,8 @@
       "type" : "string",
       "values" : [ ],
       "description" : "The label to show beside the button while the sidebar is collapsed to icons (`collapsible=\"icon\"`), on hover and on keyboard focus; usually the same words as the label. Not shown while the sidebar is expanded or on a phone. It repeats the button's name, so it is hidden from assistive technology and describes nothing (`sl:tooltip`'s `mode=\"label\"`)."
-    } ]
+    } ],
+    "renders" : [ "summary", "a", "button" ]
   }, {
     "name" : "sidebar-menu-item",
     "tag" : "sl:sidebar-menu-item",
@@ -2533,7 +2569,8 @@
       "defaultValue" : "false",
       "values" : [ ],
       "description" : "Disable it. A disabled link loses its `href` and leaves the tab order."
-    } ]
+    } ],
+    "renders" : [ "a", "button" ]
   }, {
     "name" : "sidebar-menu-sub-item",
     "tag" : "sl:sidebar-menu-sub-item",
@@ -2616,7 +2653,8 @@
       "defaultValue" : "main",
       "values" : [ ],
       "description" : "The `id` of the element it skips to, usually the `main`."
-    } ]
+    } ],
+    "renders" : [ "a" ]
   }, {
     "name" : "spinner",
     "tag" : "sl:spinner",
@@ -2639,7 +2677,8 @@
       "defaultValue" : "default",
       "values" : [ "sm", "default" ],
       "description" : "Size of the switch."
-    } ]
+    } ],
+    "renders" : [ "input" ]
   }, {
     "name" : "table",
     "tag" : "sl:table",
@@ -2696,7 +2735,8 @@
       "defaultValue" : "start",
       "values" : [ "start", "center", "end" ],
       "description" : "Where the label sits in the cell. Put the same `data-align` on the column's `td`s: `end` for amounts."
-    } ]
+    } ],
+    "renders" : [ "th" ]
   }, {
     "name" : "table-select-all",
     "tag" : "sl:table-select-all",
@@ -2791,13 +2831,15 @@
       "defaultValue" : "false",
       "values" : [ ],
       "description" : "The tab cannot be chosen; the arrow keys skip it. A disabled link loses its `href`."
-    } ]
+    } ],
+    "renders" : [ "button", "a" ]
   }, {
     "name" : "textarea",
     "tag" : "sl:textarea",
     "description" : "A multi-line text input that grows with its content where the browser supports it. The content is the initial text, unless `th:field` sets it. Every attribute that is not a prop passes through; `class` is appended to `textarea`. With `th:field`, the textarea is marked `aria-invalid` when its field has errors. In a `sl:field`, it takes the field's `th:field`, id and `aria-describedby`.",
     "declared" : true,
-    "props" : [ ]
+    "props" : [ ],
+    "renders" : [ "textarea" ]
   }, {
     "name" : "theme-toggle",
     "tag" : "sl:theme-toggle",

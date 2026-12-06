@@ -87,7 +87,9 @@ there instead of fetching from the web.
 - **Props.** A template declares its API in `<sl:props>` in its `<head>`: `<sl:description>`, `<sl:prop name type default
   values required>` (`type` string (the default), `boolean`, `number`, `object` (expression-only, passed through
   untouched); an enum when `values` is set), and `<sl:accessible-name required-when="size=icon icon-sm"/>` when an accessible name is
-  needed (always, without `required-when`). `<code>` in descriptions becomes backticks in the docs. A required prop
+  needed (always, without `required-when`). `<sl:renders elements="button a"/>` names the native elements that receive the
+  attributes that are no prop, so web-types offers their attributes (`href`, `target`, ...); the elements come from
+  `HtmlElements`, and an unknown one fails. `<code>` in descriptions becomes backticks in the docs. A required prop
   fails the render when missing or null. Prop names that clash with Spring's standard dialect are reserved (`class`,
   `src`, `value`, `errors`, ...), except the plain attribute setters (`th:size`, `th:type`, `th:disabled`); pick
   another name, as `active` for tabs. Literal prop values are HTML-unescaped; a boolean prop defaulting to true is an

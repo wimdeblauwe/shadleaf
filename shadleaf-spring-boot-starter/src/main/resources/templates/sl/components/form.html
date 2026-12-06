@@ -10,6 +10,7 @@
       come from a rule over several fields names them in its <code>depends-on</code>.</sl:description>
     <sl:prop name="validate">The URL of the endpoint that validates the form object and renders the form again, such as
       <code>th:validate="@{/bookings/validate}"</code>. Needs htmx 4; without htmx the form posts as usual.</sl:prop>
+    <sl:renders elements="form"/>
   </sl:props>
 </head>
 <body>

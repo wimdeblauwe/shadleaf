@@ -1,5 +1,6 @@
 package io.github.wimdeblauwe.shadleaf.metadata;
 
+import io.github.wimdeblauwe.shadleaf.component.HtmlElements;
 import io.github.wimdeblauwe.shadleaf.dialect.ShadleafDialect;
 import io.github.wimdeblauwe.shadleaf.metadata.ComponentMetadata.Component;
 import io.github.wimdeblauwe.shadleaf.metadata.ComponentMetadata.Prop;
@@ -8,6 +9,8 @@ import java.util.ArrayList;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.Set;
+import java.util.stream.Collectors;
 import tools.jackson.databind.json.JsonMapper;
 
 /**
@@ -20,6 +23,12 @@ import tools.jackson.databind.json.JsonMapper;
  * true), and the prop's text is the description. Every prop
  * is offered a second time as {@code th:<prop>}, for a value computed by an expression. The dialect's attribute
  * {@code sl:validate}, which goes on any form control, is a global attribute.
+ * <p>
+ * A component that declares {@code <sl:renders elements="button a">} also gets the native attributes of those
+ * elements ({@code href}, {@code target}, {@code formtarget}, ...), from {@link HtmlElements}, except those a prop
+ * already covers: the template passes them through to the element. Global attributes need no entry, the IDE knows
+ * them on every element. (The schema's {@code extends} would be the natural way, but IntelliJ does not inherit a
+ * standard element's attributes through it.)
  */
 public final class WebTypes {
 
@@ -79,8 +88,43 @@ public final class WebTypes {
     for (Prop prop : component.props()) {
       attributes.add(expressionAttribute(prop));
     }
+    attributes.addAll(nativeAttributes(component));
     element.put("attributes", attributes);
     return element;
+  }
+
+  /**
+   * The attributes of the elements the component renders, each once, in the order of the elements and of the HTML
+   * standard. One that only some of the elements take says which.
+   */
+  private static List<Object> nativeAttributes(Component component) {
+    Set<String> propNames = component.props().stream().map(Prop::name).collect(Collectors.toSet());
+    Map<String, List<String>> elementsByAttribute = new LinkedHashMap<>();
+    Map<String, Boolean> booleanByAttribute = new LinkedHashMap<>();
+    for (String element : component.renders()) {
+      List<HtmlElements.Attribute> elementAttributes = HtmlElements.attributes(element);
+      if (elementAttributes == null) {
+        continue;
+      }
+      for (HtmlElements.Attribute attribute : elementAttributes) {
+        if (propNames.contains(attribute.name())) {
+          continue;
+        }
+        elementsByAttribute.computeIfAbsent(attribute.name(), name -> new ArrayList<>()).add(element);
+        booleanByAttribute.merge(attribute.name(), attribute.booleanAttribute(), Boolean::logicalAnd);
+      }
+    }
+    List<Object> attributes = new ArrayList<>();
+    elementsByAttribute.forEach((name, elements) -> {
+      Map<String, Object> attribute = new LinkedHashMap<>();
+      attribute.put("name", name);
+      String on = elements.stream().map(element -> "`<" + element + ">`").collect(Collectors.joining(" and "));
+      attribute.put("description", "Attribute of " + on + ", passed through"
+          + (elements.size() < component.renders().size() ? " when the component renders one." : "."));
+      attribute.put("value", value(booleanByAttribute.get(name) ? "no-value" : "plain"));
+      attributes.add(attribute);
+    });
+    return attributes;
   }
 
   private static Map<String, Object> attribute(Prop prop) {

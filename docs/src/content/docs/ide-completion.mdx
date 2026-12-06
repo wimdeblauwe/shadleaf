@@ -45,4 +45,6 @@ The file for this version of the docs, describing the library's own components:
 
 For every component, the props its template declares: an enum's `values`, the `default`, a `boolean` prop as an
 attribute without a value, and the prop's description. Each prop is offered a second time as `th:<prop>`, for a value
-from an expression. The attribute tables in these docs are generated from the same data.
+from an expression. A component that passes its other attributes on to a native element, as
+`sl:button` does to its `button` or `a`, also offers that element's own attributes, such as `href`, `target` and
+`formtarget`; the global ones (`id`, `class`, `aria-*`, `data-*`) the IDE knows on every element. The attribute tables in these docs are generated from the same data.
