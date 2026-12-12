@@ -154,6 +154,18 @@ class DropdownMenuComponentTest {
   }
 
   @Test
+  void disabledLinkSendsNoHtmxRequest() {
+    assertThat(tester.render("""
+        <sl:dropdown-menu-item as="a" href="/a" hx-get="/a" data-hx-post="/b" th:hx-target="${'#main'}"
+                               data-id="1" disabled>Edit</sl:dropdown-menu-item>""")).root()
+        .hasAttribute("data-id", "1")
+        .hasNoAttribute("href", "hx-get", "data-hx-post", "hx-target");
+    assertThat(tester.render("""
+        <sl:dropdown-menu-item as="a" href="/a" hx-get="/a">Edit</sl:dropdown-menu-item>""")).root()
+        .hasAttribute("hx-get", "/a");
+  }
+
+  @Test
   void destructiveAndInset() {
     assertThat(tester.render("""
         <sl:dropdown-menu-item variant="destructive" inset>Delete</sl:dropdown-menu-item>""")).root()

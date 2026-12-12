@@ -9,7 +9,7 @@
       outline look.</sl:prop>
     <sl:prop name="size" default="icon" values="xs sm default lg icon icon-xs icon-sm icon-lg">Size of the link, as
       on <code>sl:button</code>: square by default, for a number.</sl:prop>
-    <sl:prop name="disabled" type="boolean">There is nowhere to go: the link loses its <code>href</code>, gets
+    <sl:prop name="disabled" type="boolean">There is nowhere to go: the link loses its <code>href</code> and <code>hx-*</code> attributes, gets
       <code>aria-disabled</code> and leaves the tab order, as a disabled <code>sl:button as="a"</code>.</sl:prop>
     <sl:renders elements="a"/>
   </sl:props>
@@ -26,6 +26,6 @@
             aria-disabled=${props.disabled ? 'true' : null},
             role=${props.disabled ? 'link' : null},
             tabindex=${props.disabled ? '-1' : null}"
-   sl:attrs="${props.disabled ? attrs.without('href') : attrs}"><sl:slot/></a>
+   sl:attrs="${props.disabled ? attrs.withoutActions() : attrs}"><sl:slot/></a>
 </body>
 </html>

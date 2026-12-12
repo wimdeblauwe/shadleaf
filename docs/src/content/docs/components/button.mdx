@@ -97,8 +97,8 @@ the control's state (`:has()`), as the file upload does.
 
 ## Disabled and loading
 
-A disabled button gets the native `disabled` attribute. A disabled link loses its `href`, leaves the tab order and is
-marked `aria-disabled`, so it cannot be followed. `loading` shows a spinner in place of the start icon, announces the
+A disabled button gets the native `disabled` attribute. A disabled link loses its `href` and its `hx-*` attributes,
+leaves the tab order and is marked `aria-disabled`, so it cannot be followed and sends no htmx request. `loading` shows a spinner in place of the start icon, announces the
 busy state with `aria-busy` and a visually hidden "Loading" label, and disables the button.
 
 <ComponentPreview id="button--disabled" />

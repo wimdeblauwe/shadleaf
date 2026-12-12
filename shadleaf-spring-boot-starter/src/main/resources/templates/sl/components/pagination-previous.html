@@ -6,7 +6,7 @@
       "Previous" (the message <code>sl.pagination.previous</code>), which content of its own replaces. Its name is "Go to
       previous page" (<code>sl.pagination.previous.label</code>); an <code>aria-label</code> replaces it. On a narrow screen
       only the chevron shows.</sl:description>
-    <sl:prop name="disabled" type="boolean">There is no previous page: the link loses its <code>href</code>, gets
+    <sl:prop name="disabled" type="boolean">There is no previous page: the link loses its <code>href</code> and <code>hx-*</code> attributes, gets
       <code>aria-disabled</code> and leaves the tab order.</sl:prop>
     <sl:renders elements="a"/>
   </sl:props>
@@ -20,7 +20,7 @@
             aria-disabled=${props.disabled ? 'true' : null},
             role=${props.disabled ? 'link' : null},
             tabindex=${props.disabled ? '-1' : null}"
-   sl:attrs="${props.disabled ? attrs.without('href') : attrs}"><span class="button-icon" data-icon="inline-start"><sl:icon
+   sl:attrs="${props.disabled ? attrs.withoutActions() : attrs}"><span class="button-icon" data-icon="inline-start"><sl:icon
     name="chevron-left"/></span><span class="pagination-previous-text"><sl:slot><th:block
     th:text="#{sl.pagination.previous}">Previous</th:block></sl:slot></span></a>
 </body>

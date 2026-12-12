@@ -14,7 +14,7 @@
     <sl:prop name="size" default="md" values="sm md">Text size: <code>sm</code> for a denser list.</sl:prop>
     <sl:prop name="type" default="button" values="button submit reset">Submit behaviour of a button; defaults to
       <code>button</code>.</sl:prop>
-    <sl:prop name="disabled" type="boolean">Disable it. A disabled link loses its <code>href</code> and leaves the
+    <sl:prop name="disabled" type="boolean">Disable it. A disabled link loses its <code>href</code> and <code>hx-*</code> attributes and leaves the
       tab order.</sl:prop>
     <sl:renders elements="a button"/>
   </sl:props>
@@ -29,7 +29,7 @@
               aria-disabled=${props.disabled ? 'true' : null},
               role=${props.disabled ? 'link' : null},
               tabindex=${props.disabled ? '-1' : null}"
-     sl:attrs="${props.disabled ? attrs.without('href') : attrs}"
+     sl:attrs="${props.disabled ? attrs.withoutActions() : attrs}"
      th:insert="~{sl/components/sidebar-menu-sub-button :: sidebar-menu-sub-button-content}"></a>
   <button th:unless="${props.as == 'a'}"
           class="sidebar-menu-sub-button"

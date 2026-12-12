@@ -128,7 +128,7 @@ A menu button is a link (`as="a"`, the default), or with `as="button"` a button,
 own; every attribute that is no prop passes through, so `hx-get` or `commandfor` work as on any button. `size` is
 `default`, `sm` (a dense list, such as the footer's) or `lg` (two lines, such as the application's name in the
 header), and `variant="outline"` adds a background and a border. `disabled` works as on `<sl:button>`: a disabled link
-loses its `href` and leaves the tab order.
+loses its `href` and `hx-*` attributes and leaves the tab order.
 
 <ComponentPreview id="sidebar--menu-button" />
 

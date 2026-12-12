@@ -22,7 +22,7 @@
       <code>sl:sidebar-header</code>.</sl:prop>
     <sl:prop name="type" default="button" values="button submit reset">Submit behaviour of a button; defaults to
       <code>button</code>.</sl:prop>
-    <sl:prop name="disabled" type="boolean">Disable it. A disabled link loses its <code>href</code> and leaves the
+    <sl:prop name="disabled" type="boolean">Disable it. A disabled link loses its <code>href</code> and <code>hx-*</code> attributes and leaves the
       tab order.</sl:prop>
     <sl:prop name="tooltip">The label to show beside the button while the sidebar is collapsed to icons
       (<code>collapsible="icon"</code>), on hover and on keyboard focus; usually the same words as the label. Not
@@ -53,7 +53,7 @@
               aria-disabled=${props.disabled ? 'true' : null},
               role=${props.disabled ? 'link' : null},
               tabindex=${props.disabled ? '-1' : null}"
-     sl:attrs="${props.disabled ? attrs.without('href') : attrs}"
+     sl:attrs="${props.disabled ? attrs.withoutActions() : attrs}"
      th:insert="~{sl/components/sidebar-menu-button :: sidebar-menu-button-content}"></a>
   <button th:if="${slSidebarMenuCollapsible != true and props.as != 'a'}"
           class="sidebar-menu-button"
