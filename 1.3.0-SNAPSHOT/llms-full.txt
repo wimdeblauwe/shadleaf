@@ -1476,8 +1476,8 @@ the control's state (`:has()`), as the file upload does.
 
 ### Disabled and loading
 
-A disabled button gets the native `disabled` attribute. A disabled link loses its `href`, leaves the tab order and is
-marked `aria-disabled`, so it cannot be followed. `loading` shows a spinner in place of the start icon, announces the
+A disabled button gets the native `disabled` attribute. A disabled link loses its `href` and its `hx-*` attributes,
+leaves the tab order and is marked `aria-disabled`, so it cannot be followed and sends no htmx request. `loading` shows a spinner in place of the start icon, announces the
 busy state with `aria-busy` and a visually hidden "Loading" label, and disables the button.
 
 **Example: Disabled.**
@@ -1534,7 +1534,7 @@ Attributes of `<sl:button>`: A button, or with `as="a"` an anchor that looks the
 | `size` | `xs`, `sm`, `default`, `lg`, `icon`, `icon-xs`, `icon-sm`, `icon-lg` | `default` | Size of the button. The `icon` sizes are square, for a button that holds only an icon, and need an `aria-label`. |
 | `as` | `button`, `a`, `label` | `button` | Element to render: a `button`, an anchor (`a`) for navigation, or a `label` for a visually hidden control (`for`), as `sl:file-upload`'s Browse button for its file input. A label takes no focus and no `disabled`: the control does. |
 | `type` | `button`, `submit`, `reset` | `button` | Submit behaviour. Defaults to `button`, unlike HTML, so a button in a form never submits by accident. |
-| `disabled` | *boolean* | — | Disable the button. A disabled anchor loses its `href` and leaves the tab order. |
+| `disabled` | *boolean* | — | Disable the button. A disabled anchor loses its `href` and `hx-*` attributes and leaves the tab order. |
 | `loading` | *boolean* | — | Show a spinner, announce the busy state and disable the button. |
 
 Every prop can also be set from an expression: `th:variant="${...}"`. Any other attribute passes through to the rendered element, and `class` is appended. An `aria-label` or `aria-labelledby` is required when `size` is `icon` or `icon-xs` or `icon-sm` or `icon-lg`; rendering fails without one.
@@ -8090,7 +8090,8 @@ anything a button or link does, and the menu closes once it is chosen, with focu
 | `<sl:dropdown-menu-item commandfor="rename-dialog" command="show-modal">` | Opens a [dialog](https://shadleaf.dev/1.3.0-SNAPSHOT/components/dialog.md); closing it returns focus to the menu's trigger. |
 
 `variant="destructive"` is for an item that deletes something. `disabled` disables an item: the arrow keys skip it, a
-disabled button cannot be clicked (htmx included), and a disabled link loses its `href`. `inset` indents an item (or a
+disabled button cannot be clicked (htmx included), and a disabled link loses its `href` and
+its `hx-*` attributes, so a click on it does nothing. `inset` indents an item (or a
 label) to line up with items that start with an icon.
 
 **Example: Icons and a destructive item.** An icon at the start of an item; variant="destructive" for one that deletes.
@@ -8303,7 +8304,7 @@ Attributes of `<sl:dropdown-menu-item>`: An action in a `sl:dropdown-menu-conten
 | `variant` | `default`, `destructive` | `default` | `destructive` for an item that deletes something. |
 | `type` | `button`, `submit`, `reset` | `button` | Submit behaviour of a button item. Defaults to `button`; `submit` submits the form it is in (or names with `form`). |
 | `inset` | *boolean* | — | Indent the item to line up with items that start with an icon. |
-| `disabled` | *boolean* | — | Disable the item. The arrow keys skip it; a disabled link loses its `href`. |
+| `disabled` | *boolean* | — | Disable the item. The arrow keys skip it; a disabled link loses its `href` and `hx-*` attributes, so a click does nothing. |
 
 Every prop can also be set from an expression: `th:as="${...}"`. Any other attribute passes through to the rendered element, and `class` is appended.
 
@@ -11210,7 +11211,7 @@ Attributes of `<sl:pagination-link>`: A link to one page, drawn as a ghost butto
 | --- | --- | --- | --- |
 | `active` | *boolean* | — | Whether it is the page shown now: `aria-current="page"` and the outline look. |
 | `size` | `xs`, `sm`, `default`, `lg`, `icon`, `icon-xs`, `icon-sm`, `icon-lg` | `icon` | Size of the link, as on `sl:button`: square by default, for a number. |
-| `disabled` | *boolean* | — | There is nowhere to go: the link loses its `href`, gets `aria-disabled` and leaves the tab order, as a disabled `sl:button as="a"`. |
+| `disabled` | *boolean* | — | There is nowhere to go: the link loses its `href` and `hx-*` attributes, gets `aria-disabled` and leaves the tab order, as a disabled `sl:button as="a"`. |
 
 Every prop can also be set from an expression: `th:active="${...}"`. Any other attribute passes through to the rendered element, and `class` is appended.
 
@@ -11220,7 +11221,7 @@ Attributes of `<sl:pagination-previous>`: The link to the previous page: a `sl:p
 
 | Attribute | Values | Default | Description |
 | --- | --- | --- | --- |
-| `disabled` | *boolean* | — | There is no previous page: the link loses its `href`, gets `aria-disabled` and leaves the tab order. |
+| `disabled` | *boolean* | — | There is no previous page: the link loses its `href` and `hx-*` attributes, gets `aria-disabled` and leaves the tab order. |
 
 Every prop can also be set from an expression: `th:disabled="${...}"`. Any other attribute passes through to the rendered element, and `class` is appended.
 
@@ -11230,7 +11231,7 @@ Attributes of `<sl:pagination-next>`: The link to the next page: a `sl:paginatio
 
 | Attribute | Values | Default | Description |
 | --- | --- | --- | --- |
-| `disabled` | *boolean* | — | There is no next page: the link loses its `href`, gets `aria-disabled` and leaves the tab order. |
+| `disabled` | *boolean* | — | There is no next page: the link loses its `href` and `hx-*` attributes, gets `aria-disabled` and leaves the tab order. |
 
 Every prop can also be set from an expression: `th:disabled="${...}"`. Any other attribute passes through to the rendered element, and `class` is appended.
 
@@ -12709,7 +12710,7 @@ A menu button is a link (`as="a"`, the default), or with `as="button"` a button,
 own; every attribute that is no prop passes through, so `hx-get` or `commandfor` work as on any button. `size` is
 `default`, `sm` (a dense list, such as the footer's) or `lg` (two lines, such as the application's name in the
 header), and `variant="outline"` adds a background and a border. `disabled` works as on `<sl:button>`: a disabled link
-loses its `href` and leaves the tab order.
+loses its `href` and `hx-*` attributes and leaves the tab order.
 
 **Example: Menu buttons.** The sizes, the outline variant, a button marked as the current one (aria-current="true"), and disabled entries.
 
@@ -13852,7 +13853,7 @@ Attributes of `<sl:sidebar-menu-button>`: A link (or button) in a `sl:sidebar-me
 | `variant` | `default`, `outline` | `default` | Visual style: `outline` adds a background and a border. |
 | `size` | `default`, `sm`, `lg` | `default` | Height: `sm` for a dense list, `lg` for an entry with two lines, such as the application's name in the `sl:sidebar-header`. |
 | `type` | `button`, `submit`, `reset` | `button` | Submit behaviour of a button; defaults to `button`. |
-| `disabled` | *boolean* | — | Disable it. A disabled link loses its `href` and leaves the tab order. |
+| `disabled` | *boolean* | — | Disable it. A disabled link loses its `href` and `hx-*` attributes and leaves the tab order. |
 | `tooltip` | *string* | — | The label to show beside the button while the sidebar is collapsed to icons (`collapsible="icon"`), on hover and on keyboard focus; usually the same words as the label. Not shown while the sidebar is expanded or on a phone. It repeats the button's name, so it is hidden from assistive technology and describes nothing (`sl:tooltip`'s `mode="label"`). |
 
 Every prop can also be set from an expression: `th:as="${...}"`. Any other attribute passes through to the rendered element, and `class` is appended.
@@ -13906,7 +13907,7 @@ Attributes of `<sl:sidebar-menu-sub-button>`: A link (or button) in a `sl:sideba
 | `active` | *boolean* | — | The current one: the link gets `aria-current="page"`, a button `aria-current="true"`, and both the active look. |
 | `size` | `sm`, `md` | `md` | Text size: `sm` for a denser list. |
 | `type` | `button`, `submit`, `reset` | `button` | Submit behaviour of a button; defaults to `button`. |
-| `disabled` | *boolean* | — | Disable it. A disabled link loses its `href` and leaves the tab order. |
+| `disabled` | *boolean* | — | Disable it. A disabled link loses its `href` and `hx-*` attributes and leaves the tab order. |
 
 Every prop can also be set from an expression: `th:as="${...}"`. Any other attribute passes through to the rendered element, and `class` is appended.
 
@@ -15343,7 +15344,7 @@ to show, such as ones loaded with htmx, so that arrowing past a tab does not loa
 </sl:tabs>
 ```
 
-A disabled button tab gets `disabled`; a disabled link tab loses its `href` and gets `aria-disabled`.
+A disabled button tab gets `disabled`; a disabled link tab loses its `href` and `hx-*` attributes and gets `aria-disabled`.
 
 ### Find in page
 
@@ -15422,7 +15423,7 @@ Attributes of `<sl:tabs-trigger>`: A tab in a `sl:tabs-list`, which shows the `s
 | Attribute | Values | Default | Description |
 | --- | --- | --- | --- |
 | `tab` | *string* | **required** | Which tab this is: the `tab` of its `sl:tabs-content`, and the value `sl:tabs`' `active` names. Part of the ids, so letters, digits and dashes. |
-| `disabled` | *boolean* | — | The tab cannot be chosen; the arrow keys skip it. A disabled link loses its `href`. |
+| `disabled` | *boolean* | — | The tab cannot be chosen; the arrow keys skip it. A disabled link loses its `href` and `hx-*` attributes. |
 
 Every prop can also be set from an expression: `th:tab="${...}"`. Any other attribute passes through to the rendered element, and `class` is appended.
 

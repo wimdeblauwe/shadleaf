@@ -266,7 +266,7 @@ Attributes of `<sl:pagination-link>`: A link to one page, drawn as a ghost butto
 | --- | --- | --- | --- |
 | `active` | *boolean* | — | Whether it is the page shown now: `aria-current="page"` and the outline look. |
 | `size` | `xs`, `sm`, `default`, `lg`, `icon`, `icon-xs`, `icon-sm`, `icon-lg` | `icon` | Size of the link, as on `sl:button`: square by default, for a number. |
-| `disabled` | *boolean* | — | There is nowhere to go: the link loses its `href`, gets `aria-disabled` and leaves the tab order, as a disabled `sl:button as="a"`. |
+| `disabled` | *boolean* | — | There is nowhere to go: the link loses its `href` and `hx-*` attributes, gets `aria-disabled` and leaves the tab order, as a disabled `sl:button as="a"`. |
 
 Every prop can also be set from an expression: `th:active="${...}"`. Any other attribute passes through to the rendered element, and `class` is appended.
 
@@ -276,7 +276,7 @@ Attributes of `<sl:pagination-previous>`: The link to the previous page: a `sl:p
 
 | Attribute | Values | Default | Description |
 | --- | --- | --- | --- |
-| `disabled` | *boolean* | — | There is no previous page: the link loses its `href`, gets `aria-disabled` and leaves the tab order. |
+| `disabled` | *boolean* | — | There is no previous page: the link loses its `href` and `hx-*` attributes, gets `aria-disabled` and leaves the tab order. |
 
 Every prop can also be set from an expression: `th:disabled="${...}"`. Any other attribute passes through to the rendered element, and `class` is appended.
 
@@ -286,7 +286,7 @@ Attributes of `<sl:pagination-next>`: The link to the next page: a `sl:paginatio
 
 | Attribute | Values | Default | Description |
 | --- | --- | --- | --- |
-| `disabled` | *boolean* | — | There is no next page: the link loses its `href`, gets `aria-disabled` and leaves the tab order. |
+| `disabled` | *boolean* | — | There is no next page: the link loses its `href` and `hx-*` attributes, gets `aria-disabled` and leaves the tab order. |
 
 Every prop can also be set from an expression: `th:disabled="${...}"`. Any other attribute passes through to the rendered element, and `class` is appended.
 

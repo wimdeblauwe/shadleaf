@@ -144,8 +144,8 @@ the control's state (`:has()`), as the file upload does.
 
 ## Disabled and loading
 
-A disabled button gets the native `disabled` attribute. A disabled link loses its `href`, leaves the tab order and is
-marked `aria-disabled`, so it cannot be followed. `loading` shows a spinner in place of the start icon, announces the
+A disabled button gets the native `disabled` attribute. A disabled link loses its `href` and its `hx-*` attributes,
+leaves the tab order and is marked `aria-disabled`, so it cannot be followed and sends no htmx request. `loading` shows a spinner in place of the start icon, announces the
 busy state with `aria-busy` and a visually hidden "Loading" label, and disables the button.
 
 **Example: Disabled.**
@@ -202,7 +202,7 @@ Attributes of `<sl:button>`: A button, or with `as="a"` an anchor that looks the
 | `size` | `xs`, `sm`, `default`, `lg`, `icon`, `icon-xs`, `icon-sm`, `icon-lg` | `default` | Size of the button. The `icon` sizes are square, for a button that holds only an icon, and need an `aria-label`. |
 | `as` | `button`, `a`, `label` | `button` | Element to render: a `button`, an anchor (`a`) for navigation, or a `label` for a visually hidden control (`for`), as `sl:file-upload`'s Browse button for its file input. A label takes no focus and no `disabled`: the control does. |
 | `type` | `button`, `submit`, `reset` | `button` | Submit behaviour. Defaults to `button`, unlike HTML, so a button in a form never submits by accident. |
-| `disabled` | *boolean* | — | Disable the button. A disabled anchor loses its `href` and leaves the tab order. |
+| `disabled` | *boolean* | — | Disable the button. A disabled anchor loses its `href` and `hx-*` attributes and leaves the tab order. |
 | `loading` | *boolean* | — | Show a spinner, announce the busy state and disable the button. |
 
 Every prop can also be set from an expression: `th:variant="${...}"`. Any other attribute passes through to the rendered element, and `class` is appended. An `aria-label` or `aria-labelledby` is required when `size` is `icon` or `icon-xs` or `icon-sm` or `icon-lg`; rendering fails without one.
