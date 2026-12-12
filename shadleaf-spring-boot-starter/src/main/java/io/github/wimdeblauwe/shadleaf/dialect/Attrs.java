@@ -3,6 +3,7 @@ package io.github.wimdeblauwe.shadleaf.dialect;
 import java.util.AbstractMap;
 import java.util.Collections;
 import java.util.LinkedHashMap;
+import java.util.Locale;
 import java.util.Map;
 import java.util.Set;
 import org.jspecify.annotations.Nullable;
@@ -59,6 +60,27 @@ public final class Attrs extends AbstractMap<String, @Nullable String> {
       remaining.remove(EXPRESSION_PREFIX + name);
     }
     return new Attrs(remaining);
+  }
+
+  /**
+   * Returns these attributes without the ones that make a link do something: {@code href} and every htmx attribute
+   * ({@code hx-*}, {@code data-hx-*} and the {@code hx:*} of htmx-spring-boot's dialect), each in both spellings.
+   * <p>
+   * For a disabled anchor, which must neither be followed nor send an htmx request when clicked:
+   * {@code sl:attrs="${props.disabled ? attrs.withoutActions() : attrs}"}.
+   */
+  public Attrs withoutActions() {
+    Map<String, @Nullable String> remaining = new LinkedHashMap<>(values);
+    remaining.keySet().removeIf(Attrs::isAction);
+    return new Attrs(remaining);
+  }
+
+  private static boolean isAction(String name) {
+    String plain = name.toLowerCase(Locale.ROOT);
+    if (plain.startsWith(EXPRESSION_PREFIX)) {
+      plain = plain.substring(EXPRESSION_PREFIX.length());
+    }
+    return plain.equals("href") || plain.startsWith("hx-") || plain.startsWith("data-hx-") || plain.startsWith("hx:");
   }
 
   /**

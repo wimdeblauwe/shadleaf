@@ -14,7 +14,7 @@
       </sl:prop>
     <sl:prop name="inset" type="boolean">Indent the item to line up with items that start with an icon.</sl:prop>
     <sl:prop name="disabled" type="boolean">Disable the item. The arrow keys skip it; a disabled link loses its
-      <code>href</code>.</sl:prop>
+      <code>href</code> and <code>hx-*</code> attributes, so a click does nothing.</sl:prop>
     <sl:renders elements="button a"/>
   </sl:props>
 </head>
@@ -26,7 +26,7 @@
   null for a plain item and true or false for one with a state. Two branches for `as`, as sl:button has. No tabindex:
   slDropdownMenu sets tabindex="-1" (the arrow keys move the focus, Tab leaves the menu), and without Alpine Tab
   reaches every item. A disabled button cannot be focused or clicked (htmx included); a
-  disabled link loses its href. class and role are in th:attr, which runs before sl:attrs appends the caller's
+  disabled link loses its href and its htmx attributes (attrs.withoutActions()). class and role are in th:attr, which runs before sl:attrs appends the caller's
   class. */-->
 <th:block th:fragment="menu-item(slRole, slChecked)">
   <button th:if="${props.as == 'button'}"
@@ -46,7 +46,7 @@
               aria-disabled=${props.disabled ? 'true' : null},
               data-variant=${slChecked == null ? props.unlessDefault('variant') : null},
               data-inset=${props.inset ? 'true' : null}"
-     sl:attrs="${props.disabled ? attrs.without('href') : attrs}"
+     sl:attrs="${props.disabled ? attrs.withoutActions() : attrs}"
      th:insert="~{sl/components/dropdown-menu-item :: menu-item-content(${slChecked})}"></a>
 </th:block>
 

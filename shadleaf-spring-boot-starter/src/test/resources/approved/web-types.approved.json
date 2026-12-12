@@ -1253,7 +1253,7 @@
           "default" : "button"
         }, {
           "name" : "disabled",
-          "description" : "Disable the button. A disabled anchor loses its `href` and leaves the tab order.",
+          "description" : "Disable the button. A disabled anchor loses its `href` and `hx-*` attributes and leaves the tab order.",
           "value" : {
             "kind" : "no-value",
             "required" : false
@@ -3617,7 +3617,7 @@
           }
         }, {
           "name" : "disabled",
-          "description" : "Disable the item. The arrow keys skip it; a disabled link loses its `href`.",
+          "description" : "Disable the item. The arrow keys skip it; a disabled link loses its `href` and `hx-*` attributes, so a click does nothing.",
           "value" : {
             "kind" : "no-value",
             "required" : false
@@ -6115,7 +6115,7 @@
           "default" : "icon"
         }, {
           "name" : "disabled",
-          "description" : "There is nowhere to go: the link loses its `href`, gets `aria-disabled` and leaves the tab order, as a disabled `sl:button as=\"a\"`.",
+          "description" : "There is nowhere to go: the link loses its `href` and `hx-*` attributes, gets `aria-disabled` and leaves the tab order, as a disabled `sl:button as=\"a\"`.",
           "value" : {
             "kind" : "no-value",
             "required" : false
@@ -6203,7 +6203,7 @@
         "description" : "The link to the next page: a `sl:pagination-link` with a chevron and the text \"Next\" (the message `sl.pagination.next`), which content of its own replaces. Its name is \"Go to next page\" (`sl.pagination.next.label`); an `aria-label` replaces it. On a narrow screen only the chevron shows.",
         "attributes" : [ {
           "name" : "disabled",
-          "description" : "There is no next page: the link loses its `href`, gets `aria-disabled` and leaves the tab order.",
+          "description" : "There is no next page: the link loses its `href` and `hx-*` attributes, gets `aria-disabled` and leaves the tab order.",
           "value" : {
             "kind" : "no-value",
             "required" : false
@@ -6277,7 +6277,7 @@
         "description" : "The link to the previous page: a `sl:pagination-link` with a chevron and the text \"Previous\" (the message `sl.pagination.previous`), which content of its own replaces. Its name is \"Go to previous page\" (`sl.pagination.previous.label`); an `aria-label` replaces it. On a narrow screen only the chevron shows.",
         "attributes" : [ {
           "name" : "disabled",
-          "description" : "There is no previous page: the link loses its `href`, gets `aria-disabled` and leaves the tab order.",
+          "description" : "There is no previous page: the link loses its `href` and `hx-*` attributes, gets `aria-disabled` and leaves the tab order.",
           "value" : {
             "kind" : "no-value",
             "required" : false
@@ -8000,7 +8000,7 @@
           "default" : "button"
         }, {
           "name" : "disabled",
-          "description" : "Disable it. A disabled link loses its `href` and leaves the tab order.",
+          "description" : "Disable it. A disabled link loses its `href` and `hx-*` attributes and leaves the tab order.",
           "value" : {
             "kind" : "no-value",
             "required" : false
@@ -8343,7 +8343,7 @@
           "default" : "button"
         }, {
           "name" : "disabled",
-          "description" : "Disable it. A disabled link loses its `href` and leaves the tab order.",
+          "description" : "Disable it. A disabled link loses its `href` and `hx-*` attributes and leaves the tab order.",
           "value" : {
             "kind" : "no-value",
             "required" : false
@@ -9328,7 +9328,7 @@
           }
         }, {
           "name" : "disabled",
-          "description" : "The tab cannot be chosen; the arrow keys skip it. A disabled link loses its `href`.",
+          "description" : "The tab cannot be chosen; the arrow keys skip it. A disabled link loses its `href` and `hx-*` attributes.",
           "value" : {
             "kind" : "no-value",
             "required" : false

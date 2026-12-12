@@ -97,7 +97,8 @@ anything a button or link does, and the menu closes once it is chosen, with focu
 | `<sl:dropdown-menu-item commandfor="rename-dialog" command="show-modal">` | Opens a [dialog](../dialog/); closing it returns focus to the menu's trigger. |
 
 `variant="destructive"` is for an item that deletes something. `disabled` disables an item: the arrow keys skip it, a
-disabled button cannot be clicked (htmx included), and a disabled link loses its `href`. `inset` indents an item (or a
+disabled button cannot be clicked (htmx included), and a disabled link loses its `href` and
+its `hx-*` attributes, so a click on it does nothing. `inset` indents an item (or a
 label) to line up with items that start with an icon.
 
 <ComponentPreview id="dropdown-menu--icons" />

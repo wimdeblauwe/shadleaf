@@ -16,7 +16,7 @@
       <code>disabled</code>: the control does.</sl:prop>
     <sl:prop name="type" default="button" values="button submit reset">Submit behaviour. Defaults to
       <code>button</code>, unlike HTML, so a button in a form never submits by accident.</sl:prop>
-    <sl:prop name="disabled" type="boolean">Disable the button. A disabled anchor loses its <code>href</code> and
+    <sl:prop name="disabled" type="boolean">Disable the button. A disabled anchor loses its <code>href</code> and <code>hx-*</code> attributes and
       leaves the tab order.</sl:prop>
     <sl:prop name="loading" type="boolean">Show a spinner, announce the busy state and disable the button.</sl:prop>
     <sl:accessible-name required-when="size=icon icon-xs icon-sm icon-lg"/>
@@ -51,7 +51,7 @@
               aria-disabled=${slInactive ? 'true' : null},
               role=${slInactive ? 'link' : null},
               tabindex=${slInactive ? '-1' : null}"
-     sl:attrs="${slInactive ? attrs.without('href') : attrs}"
+     sl:attrs="${slInactive ? attrs.withoutActions() : attrs}"
      th:insert="~{sl/components/button :: button-content}"></a>
   <label th:if="${props.as == 'label'}"
          class="button"

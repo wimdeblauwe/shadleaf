@@ -8,7 +8,7 @@
     <sl:prop name="tab" required>Which tab this is: the <code>tab</code> of its <code>sl:tabs-content</code>, and the
       value <code>sl:tabs</code>' <code>active</code> names. Part of the ids, so letters, digits and dashes.</sl:prop>
     <sl:prop name="disabled" type="boolean">The tab cannot be chosen; the arrow keys skip it. A disabled link loses its
-      <code>href</code>.</sl:prop>
+      <code>href</code> and <code>hx-*</code> attributes.</sl:prop>
     <sl:renders elements="button a"/>
   </sl:props>
 </head>
@@ -34,7 +34,7 @@
               aria-controls=${slTabId != null ? slTabId + '-content' : null},
               aria-selected=${slTabActive ? 'true' : 'false'},
               aria-disabled=${props.disabled ? 'true' : null}"
-     sl:attrs="${props.disabled ? attrs.without('href') : attrs}"><sl:slot/></a>
+     sl:attrs="${props.disabled ? attrs.withoutActions() : attrs}"><sl:slot/></a>
 </th:block>
 </body>
 </html>

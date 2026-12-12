@@ -426,7 +426,7 @@
       "type" : "boolean",
       "defaultValue" : "false",
       "values" : [ ],
-      "description" : "Disable the button. A disabled anchor loses its `href` and leaves the tab order."
+      "description" : "Disable the button. A disabled anchor loses its `href` and `hx-*` attributes and leaves the tab order."
     }, {
       "name" : "loading",
       "type" : "boolean",
@@ -1233,7 +1233,7 @@
       "type" : "boolean",
       "defaultValue" : "false",
       "values" : [ ],
-      "description" : "Disable the item. The arrow keys skip it; a disabled link loses its `href`."
+      "description" : "Disable the item. The arrow keys skip it; a disabled link loses its `href` and `hx-*` attributes, so a click does nothing."
     } ],
     "renders" : [ "button", "a" ]
   }, {
@@ -1913,7 +1913,7 @@
       "type" : "boolean",
       "defaultValue" : "false",
       "values" : [ ],
-      "description" : "There is nowhere to go: the link loses its `href`, gets `aria-disabled` and leaves the tab order, as a disabled `sl:button as=\"a\"`."
+      "description" : "There is nowhere to go: the link loses its `href` and `hx-*` attributes, gets `aria-disabled` and leaves the tab order, as a disabled `sl:button as=\"a\"`."
     } ],
     "renders" : [ "a" ]
   }, {
@@ -1926,7 +1926,7 @@
       "type" : "boolean",
       "defaultValue" : "false",
       "values" : [ ],
-      "description" : "There is no next page: the link loses its `href`, gets `aria-disabled` and leaves the tab order."
+      "description" : "There is no next page: the link loses its `href` and `hx-*` attributes, gets `aria-disabled` and leaves the tab order."
     } ],
     "renders" : [ "a" ]
   }, {
@@ -1939,7 +1939,7 @@
       "type" : "boolean",
       "defaultValue" : "false",
       "values" : [ ],
-      "description" : "There is no previous page: the link loses its `href`, gets `aria-disabled` and leaves the tab order."
+      "description" : "There is no previous page: the link loses its `href` and `hx-*` attributes, gets `aria-disabled` and leaves the tab order."
     } ],
     "renders" : [ "a" ]
   }, {
@@ -2475,7 +2475,7 @@
       "type" : "boolean",
       "defaultValue" : "false",
       "values" : [ ],
-      "description" : "Disable it. A disabled link loses its `href` and leaves the tab order."
+      "description" : "Disable it. A disabled link loses its `href` and `hx-*` attributes and leaves the tab order."
     }, {
       "name" : "tooltip",
       "type" : "string",
@@ -2568,7 +2568,7 @@
       "type" : "boolean",
       "defaultValue" : "false",
       "values" : [ ],
-      "description" : "Disable it. A disabled link loses its `href` and leaves the tab order."
+      "description" : "Disable it. A disabled link loses its `href` and `hx-*` attributes and leaves the tab order."
     } ],
     "renders" : [ "a", "button" ]
   }, {
@@ -2830,7 +2830,7 @@
       "type" : "boolean",
       "defaultValue" : "false",
       "values" : [ ],
-      "description" : "The tab cannot be chosen; the arrow keys skip it. A disabled link loses its `href`."
+      "description" : "The tab cannot be chosen; the arrow keys skip it. A disabled link loses its `href` and `hx-*` attributes."
     } ],
     "renders" : [ "button", "a" ]
   }, {
