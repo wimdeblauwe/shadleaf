@@ -59,6 +59,10 @@ it, and adds a hidden marker input, so a form with no item on clears the collect
 
 <ComponentPreview id="toggle-group--sizes" />
 
+On a touch screen an item below `lg` is at least 44 by 44 pixels to tap, without looking any bigger, like a
+[button](../button/#hit-area-on-a-touch-screen). Joined items (`spacing="0"`) only grow across the group, so a tap on
+the edge of one never presses its neighbour.
+
 ## Spacing
 
 `spacing` sets the gap between the items, in Tailwind's spacing steps: `2` (`0.5rem`) by default, `0` to join them

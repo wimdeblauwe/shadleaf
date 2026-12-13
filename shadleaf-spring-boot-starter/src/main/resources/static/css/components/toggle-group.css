@@ -54,4 +54,20 @@
   .toggle-group[data-spacing='0'][data-orientation='vertical'] > .tooltip:not(:first-child) > .toggle-group-item[data-variant='outline'] {
     @apply border-t-0;
   }
+
+  /*
+    The touch hit area (toggle.css) of joined items grows across the group only: along it, the next item's area would
+    cover the edge of the one before, and a tap that looks to be on one item would press its neighbour.
+  */
+  @media (pointer: coarse) {
+    .toggle-group[data-spacing='0']:not([data-orientation]) > .toggle-group-item > .toggle-input::after,
+    .toggle-group[data-spacing='0']:not([data-orientation]) > .tooltip > .toggle-group-item > .toggle-input::after {
+      @apply w-full;
+    }
+
+    .toggle-group[data-spacing='0'][data-orientation='vertical'] > .toggle-group-item > .toggle-input::after,
+    .toggle-group[data-spacing='0'][data-orientation='vertical'] > .tooltip > .toggle-group-item > .toggle-input::after {
+      @apply h-full;
+    }
+  }
 }

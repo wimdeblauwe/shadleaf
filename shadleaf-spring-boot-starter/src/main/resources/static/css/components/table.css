@@ -93,6 +93,24 @@
     inset-inline-end: -1px;
   }
 
+  /*
+    The touch hit areas of buttons, toggles, checkboxes and radios (an invisible ::after, see button.css) count as the
+    container's scrollable overflow. In the last column they grow from their end edge only, in the last row from their
+    bottom edge only (logical, so RTL works), so a table that fits does not scroll by a few pixels on a phone. The
+    margin on that side is 0, so the auto margin on the other side takes all the growth.
+  */
+  @media (pointer: coarse) {
+    .table-container > .table > :is(thead, tbody, tfoot) > tr > :is(th, td):last-child
+      :is(.button, .toggle-input, .checkbox, .radio-group-item)::after {
+      margin-inline-end: 0;
+    }
+
+    .table-container > .table > :is(thead, tbody, tfoot):last-child > tr:last-child > :is(th, td)
+      :is(.button, .toggle-input, .checkbox, .radio-group-item)::after {
+      margin-block-end: 0;
+    }
+  }
+
   @supports (animation-timeline: scroll()) {
     .table-container:has(> .table[data-sticky='first-column']) {
       --sl-table-scrolled: 0;
