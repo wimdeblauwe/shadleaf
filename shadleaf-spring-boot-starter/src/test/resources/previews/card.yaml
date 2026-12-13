@@ -19,6 +19,18 @@ scenarios:
         </sl:card-footer>
       </sl:card>
 
+  - id: action
+    title: Action
+    description: An action beside a title alone lines up with the title.
+    source: |-
+      <sl:card>
+        <sl:card-header>
+          <sl:card-title level="3">Products</sl:card-title>
+          <sl:card-action><sl:button variant="secondary" size="sm">Add product</sl:button></sl:card-action>
+        </sl:card-header>
+        <sl:card-content><p>Two posters and a set of postcards.</p></sl:card-content>
+      </sl:card>
+
   - id: small
     title: Small
     source: |-

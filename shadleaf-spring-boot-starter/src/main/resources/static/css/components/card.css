@@ -22,6 +22,19 @@
     @apply col-start-2 row-span-2 row-start-1 self-start justify-self-end;
   }
 
+  /*
+    Without a description the action stays in the title's row, and the row is centred: spanning two rows, the action
+    would open an empty second row, and the title would sit at the top of the first, above the action's text. A title
+    taller than the action keeps the action at the top (its own self-start).
+  */
+  .card-header:has(> .card-action):not(:has(> .card-description)) {
+    @apply items-center;
+  }
+
+  .card-header:not(:has(> .card-description)) > .card-action {
+    grid-row: 1;
+  }
+
   .card-footer {
     @apply flex items-center;
   }
