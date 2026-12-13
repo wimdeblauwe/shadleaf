@@ -269,6 +269,10 @@ See [Tooltip](https://shadleaf.dev/1.3.0-SNAPSHOT/components/tooltip.md).
   on any radio button or checkbox. The indeterminate state is the input's own (`indeterminate` prop, or the DOM
   property) and shows a minus; shadcn's checkbox shows its check mark for `checked="indeterminate"`.
 - `<sl:native-select>` takes `<option>` and `<optgroup>` as they are; there is no `NativeSelectOption`.
+- On a touch screen (`@media (pointer: coarse)`) input, textarea, native select, select, combobox and the input
+  group's control are at least 16px in every skin, so iOS does not zoom the page in when one gets the focus. shadcn
+  decides by width (`text-base md:text-sm`), which still zooms on an iPad, and its lyra and mira styles are smaller on
+  a phone too. With a mouse the skin's size stays.
 - A disabled checkbox fades as a whole, check mark included. In the lyra and nova skins a disabled native select and
   select get the same grey background as a disabled input (shadcn's lyra and nova only give it to input and textarea).
 

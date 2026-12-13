@@ -359,6 +359,10 @@ submit with the form without a hidden input of their own, <code dir="auto">th:fi
 on any radio button or checkbox. The indeterminate state is the input’s own (<code dir="auto">indeterminate</code> prop, or the DOM
 property) and shows a minus; shadcn’s checkbox shows its check mark for <code dir="auto">checked="indeterminate"</code>.</li>
 <li><code dir="auto">&lt;sl:native-select&gt;</code> takes <code dir="auto">&lt;option&gt;</code> and <code dir="auto">&lt;optgroup&gt;</code> as they are; there is no <code dir="auto">NativeSelectOption</code>.</li>
+<li>On a touch screen (<code dir="auto">@media (pointer: coarse)</code>) input, textarea, native select, select, combobox and the input
+group’s control are at least 16px in every skin, so iOS does not zoom the page in when one gets the focus. shadcn
+decides by width (<code dir="auto">text-base md:text-sm</code>), which still zooms on an iPad, and its lyra and mira styles are smaller on
+a phone too. With a mouse the skin’s size stays.</li>
 <li>A disabled checkbox fades as a whole, check mark included. In the lyra and nova skins a disabled native select and
 select get the same grey background as a disabled input (shadcn’s lyra and nova only give it to input and textarea).</li>
 </ul>
