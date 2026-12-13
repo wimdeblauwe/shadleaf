@@ -891,7 +891,12 @@
   }
 
   .native-select-wrapper[data-size='sm'] > .native-select:not([multiple]) {
-    @apply h-6 text-[0.625rem];
+    @apply h-6;
+  }
+
+  /* As specific as .native-select, so the 16px on a touch screen (base.css) wins over it. */
+  .native-select:where(.native-select-wrapper[data-size='sm'] > :not([multiple])) {
+    @apply text-[0.625rem];
   }
 
   .native-select-icon {

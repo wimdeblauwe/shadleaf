@@ -736,7 +736,7 @@
     two and basecoat's for the others.
   */
 
-  /* Input. text-base under md keeps iOS from zooming into a focused input. */
+  /* Input. shadcn's text-base md:text-sm; on a touch screen base.css makes it 16px, against iOS's zoom on focus. */
   .input {
     @apply h-8 rounded-lg border border-input bg-transparent px-2.5 py-1 text-base
       motion-safe:transition-colors
