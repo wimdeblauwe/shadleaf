@@ -725,7 +725,7 @@
     focus and its focus ring. An error (aria-invalid) still colours the border and ring; the background stays.
   */
 
-  /* Input. text-base under md keeps iOS from zooming into a focused input. */
+  /* Input. shadcn's text-base md:text-sm; on a touch screen base.css makes it 16px, against iOS's zoom on focus. */
   .input {
     @apply h-9 rounded-md border border-input bg-transparent px-2.5 py-1 text-base shadow-xs
       motion-safe:transition-[color,box-shadow]
