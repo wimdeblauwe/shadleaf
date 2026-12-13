@@ -210,7 +210,7 @@ to show, such as ones loaded with htmx, so that arrowing past a tab does not loa
 </sl:tabs>
 ```
 
-A disabled button tab gets `disabled`; a disabled link tab loses its `href` and gets `aria-disabled`.
+A disabled button tab gets `disabled`; a disabled link tab loses its `href` and `hx-*` attributes and gets `aria-disabled`.
 
 ## Find in page
 
@@ -289,7 +289,7 @@ Attributes of `<sl:tabs-trigger>`: A tab in a `sl:tabs-list`, which shows the `s
 | Attribute | Values | Default | Description |
 | --- | --- | --- | --- |
 | `tab` | *string* | **required** | Which tab this is: the `tab` of its `sl:tabs-content`, and the value `sl:tabs`' `active` names. Part of the ids, so letters, digits and dashes. |
-| `disabled` | *boolean* | — | The tab cannot be chosen; the arrow keys skip it. A disabled link loses its `href`. |
+| `disabled` | *boolean* | — | The tab cannot be chosen; the arrow keys skip it. A disabled link loses its `href` and `hx-*` attributes. |
 
 Every prop can also be set from an expression: `th:tab="${...}"`. Any other attribute passes through to the rendered element, and `class` is appended.
 

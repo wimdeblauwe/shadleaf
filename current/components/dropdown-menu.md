@@ -130,7 +130,8 @@ anything a button or link does, and the menu closes once it is chosen, with focu
 | `<sl:dropdown-menu-item commandfor="rename-dialog" command="show-modal">` | Opens a [dialog](https://shadleaf.dev/current/components/dialog.md); closing it returns focus to the menu's trigger. |
 
 `variant="destructive"` is for an item that deletes something. `disabled` disables an item: the arrow keys skip it, a
-disabled button cannot be clicked (htmx included), and a disabled link loses its `href`. `inset` indents an item (or a
+disabled button cannot be clicked (htmx included), and a disabled link loses its `href` and
+its `hx-*` attributes, so a click on it does nothing. `inset` indents an item (or a
 label) to line up with items that start with an icon.
 
 **Example: Icons and a destructive item.** An icon at the start of an item; variant="destructive" for one that deletes.
@@ -343,7 +344,7 @@ Attributes of `<sl:dropdown-menu-item>`: An action in a `sl:dropdown-menu-conten
 | `variant` | `default`, `destructive` | `default` | `destructive` for an item that deletes something. |
 | `type` | `button`, `submit`, `reset` | `button` | Submit behaviour of a button item. Defaults to `button`; `submit` submits the form it is in (or names with `form`). |
 | `inset` | *boolean* | — | Indent the item to line up with items that start with an icon. |
-| `disabled` | *boolean* | — | Disable the item. The arrow keys skip it; a disabled link loses its `href`. |
+| `disabled` | *boolean* | — | Disable the item. The arrow keys skip it; a disabled link loses its `href` and `hx-*` attributes, so a click does nothing. |
 
 Every prop can also be set from an expression: `th:as="${...}"`. Any other attribute passes through to the rendered element, and `class` is appended.
 

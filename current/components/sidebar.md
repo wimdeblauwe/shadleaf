@@ -294,7 +294,7 @@ A menu button is a link (`as="a"`, the default), or with `as="button"` a button,
 own; every attribute that is no prop passes through, so `hx-get` or `commandfor` work as on any button. `size` is
 `default`, `sm` (a dense list, such as the footer's) or `lg` (two lines, such as the application's name in the
 header), and `variant="outline"` adds a background and a border. `disabled` works as on `<sl:button>`: a disabled link
-loses its `href` and leaves the tab order.
+loses its `href` and `hx-*` attributes and leaves the tab order.
 
 **Example: Menu buttons.** The sizes, the outline variant, a button marked as the current one (aria-current="true"), and disabled entries.
 
@@ -1437,7 +1437,7 @@ Attributes of `<sl:sidebar-menu-button>`: A link (or button) in a `sl:sidebar-me
 | `variant` | `default`, `outline` | `default` | Visual style: `outline` adds a background and a border. |
 | `size` | `default`, `sm`, `lg` | `default` | Height: `sm` for a dense list, `lg` for an entry with two lines, such as the application's name in the `sl:sidebar-header`. |
 | `type` | `button`, `submit`, `reset` | `button` | Submit behaviour of a button; defaults to `button`. |
-| `disabled` | *boolean* | — | Disable it. A disabled link loses its `href` and leaves the tab order. |
+| `disabled` | *boolean* | — | Disable it. A disabled link loses its `href` and `hx-*` attributes and leaves the tab order. |
 | `tooltip` | *string* | — | The label to show beside the button while the sidebar is collapsed to icons (`collapsible="icon"`), on hover and on keyboard focus; usually the same words as the label. Not shown while the sidebar is expanded or on a phone. It repeats the button's name, so it is hidden from assistive technology and describes nothing (`sl:tooltip`'s `mode="label"`). |
 
 Every prop can also be set from an expression: `th:as="${...}"`. Any other attribute passes through to the rendered element, and `class` is appended.
@@ -1491,7 +1491,7 @@ Attributes of `<sl:sidebar-menu-sub-button>`: A link (or button) in a `sl:sideba
 | `active` | *boolean* | — | The current one: the link gets `aria-current="page"`, a button `aria-current="true"`, and both the active look. |
 | `size` | `sm`, `md` | `md` | Text size: `sm` for a denser list. |
 | `type` | `button`, `submit`, `reset` | `button` | Submit behaviour of a button; defaults to `button`. |
-| `disabled` | *boolean* | — | Disable it. A disabled link loses its `href` and leaves the tab order. |
+| `disabled` | *boolean* | — | Disable it. A disabled link loses its `href` and `hx-*` attributes and leaves the tab order. |
 
 Every prop can also be set from an expression: `th:as="${...}"`. Any other attribute passes through to the rendered element, and `class` is appended.
 
