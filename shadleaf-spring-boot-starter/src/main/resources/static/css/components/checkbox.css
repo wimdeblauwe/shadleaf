@@ -25,6 +25,22 @@
       forced-colors:appearance-auto;
   }
 
+  /*
+    A bigger hit area than the look on a touch screen: the input's invisible ::after, centred and 44px square (WCAG
+    2.5.5), as on a button. A checkbox's label already toggles it; this is for one on its own, as in a table row.
+    :where() keeps position: relative at no specificity.
+  */
+  @media (pointer: coarse) {
+    :where(.checkbox) {
+      position: relative;
+    }
+
+    .checkbox::after {
+      content: '';
+      @apply absolute inset-0 m-auto h-[max(100%,2.75rem)] w-[max(100%,2.75rem)];
+    }
+  }
+
   .checkbox-indicator,
   .checkbox-indeterminate-indicator {
     @apply pointer-events-none invisible forced-colors:hidden;

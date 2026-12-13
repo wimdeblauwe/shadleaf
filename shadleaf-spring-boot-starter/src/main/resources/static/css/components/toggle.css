@@ -22,6 +22,18 @@
       outline-none;
   }
 
+  /*
+    A bigger hit area than the look on a touch screen, below lg: the input's invisible ::after, centred and at least
+    44px square, as on a button (button.css has the neighbour rules). It is the input's, so a tap on it is a tap on
+    the input. A joined toggle group (toggle-group.css) grows its items across only.
+  */
+  @media (pointer: coarse) {
+    .toggle:not([data-size='lg']) > .toggle-input::after {
+      content: '';
+      @apply absolute inset-0 m-auto h-[max(100%,2.75rem)] w-[max(100%,2.75rem)];
+    }
+  }
+
   /* Important: the skins' pressed and hover backgrounds come later, with the same specificity. */
   .toggle:has(> .toggle-input:checked:enabled) {
     @apply forced-colors:border-[Highlight]! forced-colors:bg-[Highlight]! forced-colors:text-[HighlightText]!

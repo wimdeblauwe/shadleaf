@@ -18,4 +18,16 @@
       disabled:cursor-not-allowed disabled:opacity-50
       forced-colors:appearance-auto forced-colors:disabled:opacity-100;
   }
+
+  /* A bigger hit area than the look on a touch screen, as on a checkbox (checkbox.css). */
+  @media (pointer: coarse) {
+    :where(.radio-group-item) {
+      position: relative;
+    }
+
+    .radio-group-item::after {
+      content: '';
+      @apply absolute inset-0 m-auto h-[max(100%,2.75rem)] w-[max(100%,2.75rem)];
+    }
+  }
 }
