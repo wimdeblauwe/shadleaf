@@ -106,6 +106,9 @@ The check mark and the minus are icons inside a wrapper around the `<input>`, no
 under a strict `img-src` policy. `class` goes to that wrapper; every other attribute to the `<input>`. In Windows'
 high-contrast mode the browser draws its own checkbox, with its own dash when it is indeterminate.
 
+On a touch screen the checkbox is 44 by 44 pixels to tap, without looking any bigger, so one without a label beside it,
+as in a [table](https://shadleaf.dev/current/components/table.md) row, is easy to hit too.
+
 ## Attributes
 
 Attributes of `<sl:checkbox>`: A checkbox: the browser's own, styled. Every attribute that is not a prop (`th:field`, `name`, `value`, `checked`, `required`) passes through to the `input`, except `class`, which goes to the wrapper that holds the check mark. With `th:field`, Spring numbers the id (`terms1`), so put the checkbox inside its label, in a `sl:field` (which gives it the field's name as id), or give it an explicit `id`; the checkbox is marked `aria-invalid` when its field has errors. A checkbox in the indeterminate state (neither checked nor unchecked: some of a group selected) shows a minus.

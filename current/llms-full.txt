@@ -2,7 +2,7 @@
 
 > UI components for Thymeleaf, as a Spring Boot starter. The complete documentation.
 
-Shadleaf 1.2.1.
+Shadleaf 1.2.2.
 
 ## Shadleaf
 
@@ -57,7 +57,7 @@ Add the dependency to your `pom.xml` of your Spring Boot with Thymeleaf applicat
 <dependency>
   <groupId>io.github.wimdeblauwe</groupId>
   <artifactId>shadleaf-spring-boot-starter</artifactId>
-  <version>1.2.1</version>
+  <version>1.2.2</version>
 </dependency>
 ```
 
@@ -412,6 +412,10 @@ See [Tooltip](https://shadleaf.dev/current/components/tooltip.md).
   on any radio button or checkbox. The indeterminate state is the input's own (`indeterminate` prop, or the DOM
   property) and shows a minus; shadcn's checkbox shows its check mark for `checked="indeterminate"`.
 - `<sl:native-select>` takes `<option>` and `<optgroup>` as they are; there is no `NativeSelectOption`.
+- On a touch screen (`@media (pointer: coarse)`) input, textarea, native select, select, combobox and the input
+  group's control are at least 16px in every skin, so iOS does not zoom the page in when one gets the focus. shadcn
+  decides by width (`text-base md:text-sm`), which still zooms on an iPad, and its lyra and mira styles are smaller on
+  a phone too. With a mouse the skin's size stays.
 - A disabled checkbox fades as a whole, check mark included. In the lyra and nova skins a disabled native select and
   select get the same grey background as a disabled input (shadcn's lyra and nova only give it to input and textarea).
 
@@ -770,6 +774,9 @@ name. With one, it is announced as a single image with that name.
 
 `<sl:card-title level="3">` is announced as a heading, so screen reader users can jump between cards. Without a
 `level` it is plain text, as in shadcn. The same goes for `<sl:empty-title>`.
+
+In a card header without a description, the action lines up with the title. shadcn's `CardAction` always spans two
+rows, so beside a title alone it opens an empty second row and the title sits above the action's text.
 
 #### Badge
 
@@ -1411,11 +1418,14 @@ must have an `aria-label` (or `aria-labelledby`); rendering fails without one.
 
 #### Hit area on a touch screen
 
-The `icon`, `icon-xs` and `icon-sm` buttons are smaller than the 44 by 44 pixels that touch guidelines ask for. On a
-touch screen (`@media (pointer: coarse)`) such a button gets an invisible area around it, so that it is at least 44 by
-44 pixels to tap, without looking any bigger: a tap just outside the button still presses it. With a mouse, the hit area
-is the button itself. Buttons that touch each other (a row without a gap) only grow in height, so one never takes a tap
-from its neighbour, and a button in an `sl:input-group` is not enlarged. `icon-lg` is large enough as it is.
+Every size below `lg` and `icon-lg` is smaller than the 44 by 44 pixels that touch guidelines ask for. On a touch
+screen (`@media (pointer: coarse)`) such a button gets an invisible area around it, so that it is at least 44 by 44
+pixels to tap, without looking any bigger: a tap just outside the button still presses it. Most text buttons are wide
+enough already and only grow in height. With a mouse, the hit area is the button itself.
+
+The area grows evenly on every side, so buttons in a row or a column keep a gap of `gap-2` (`0.5rem`) between them to
+leave each its own; where two areas meet, the later button takes the tap. A button in an `sl:input-group` is not
+enlarged, and one in the last column or row of an `sl:table` grows inwards only, so the table does not scroll.
 
 ### With an icon
 
@@ -4780,6 +4790,9 @@ The check mark and the minus are icons inside a wrapper around the `<input>`, no
 under a strict `img-src` policy. `class` goes to that wrapper; every other attribute to the `<input>`. In Windows'
 high-contrast mode the browser draws its own checkbox, with its own dash when it is indeterminate.
 
+On a touch screen the checkbox is 44 by 44 pixels to tap, without looking any bigger, so one without a label beside it,
+as in a [table](https://shadleaf.dev/current/components/table.md) row, is easy to hit too.
+
 ### Attributes
 
 Attributes of `<sl:checkbox>`: A checkbox: the browser's own, styled. Every attribute that is not a prop (`th:field`, `name`, `value`, `checked`, `required`) passes through to the `input`, except `class`, which goes to the wrapper that holds the check mark. With `th:field`, Spring numbers the id (`terms1`), so put the checkbox inside its label, in a `sl:field` (which gives it the field's name as id), or give it an explicit `id`; the checkbox is marked `aria-invalid` when its field has errors. A checkbox in the indeterminate state (neither checked nor unchecked: some of a group selected) shows a minus.
@@ -4881,6 +4894,11 @@ A field with errors marks every item `aria-invalid="true"`.
   <sl:label><sl:radio-group-item th:field="*{delivery}" value="express"/>Express</sl:label>
 </sl:radio-group>
 ```
+
+### Touch screens
+
+On a touch screen each radio button is 44 by 44 pixels to tap, without looking any bigger. Its label selects it as
+well.
 
 ### Disabled
 
@@ -5115,6 +5133,9 @@ For several toggles that belong together, one of which (or any of which) can be 
 <sl:toggle size="lg" variant="outline" name="sizeLg">Large</sl:toggle>
 ```
 
+On a touch screen a toggle below `lg` is at least 44 by 44 pixels to tap, without looking any bigger, like a
+[button](https://shadleaf.dev/current/components/button.md#hit-area-on-a-touch-screen).
+
 ### In a form
 
 `th:field` on a boolean field checks the toggle when the field is `true`, as on a [checkbox](https://shadleaf.dev/current/components/checkbox.md): Spring
@@ -5292,6 +5313,10 @@ it, and adds a hidden marker input, so a form with no item on clears the collect
   <sl:toggle-group-item value="bottom">Bottom</sl:toggle-group-item>
 </sl:toggle-group>
 ```
+
+On a touch screen an item below `lg` is at least 44 by 44 pixels to tap, without looking any bigger, like a
+[button](https://shadleaf.dev/current/components/button.md#hit-area-on-a-touch-screen). Joined items (`spacing="0"`) only grow across the group, so a tap on
+the edge of one never presses its neighbour.
 
 ### Spacing
 
@@ -16073,6 +16098,23 @@ A card takes the width of its container; set it from your layout.
 ```html
 <sl:card>
   <sl:card-content><p>A card needs none of its parts but one.</p></sl:card-content>
+</sl:card>
+```
+
+### An action in the header
+
+`<sl:card-action>` puts a button, badge or menu at the end of the header. Beside a title and a description it sits at
+the top; beside a title alone it lines up with the title.
+
+**Example: Action.** An action beside a title alone lines up with the title.
+
+```html
+<sl:card>
+  <sl:card-header>
+    <sl:card-title level="3">Products</sl:card-title>
+    <sl:card-action><sl:button variant="secondary" size="sm">Add product</sl:button></sl:card-action>
+  </sl:card-header>
+  <sl:card-content><p>Two posters and a set of postcards.</p></sl:card-content>
 </sl:card>
 ```
 
