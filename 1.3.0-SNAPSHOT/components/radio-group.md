@@ -66,6 +66,11 @@ A field with errors marks every item `aria-invalid="true"`.
 </sl:radio-group>
 ```
 
+## Touch screens
+
+On a touch screen each radio button is 44 by 44 pixels to tap, without looking any bigger. Its label selects it as
+well.
+
 ## Disabled
 
 A disabled radio button and its label fade, and the keyboard skips it. To disable the whole group, put it in a

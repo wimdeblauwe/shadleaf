@@ -177,11 +177,14 @@ must have an `aria-label` (or `aria-labelledby`); rendering fails without one.
 
 #### Hit area on a touch screen
 
-The `icon`, `icon-xs` and `icon-sm` buttons are smaller than the 44 by 44 pixels that touch guidelines ask for. On a
-touch screen (`@media (pointer: coarse)`) such a button gets an invisible area around it, so that it is at least 44 by
-44 pixels to tap, without looking any bigger: a tap just outside the button still presses it. With a mouse, the hit area
-is the button itself. Buttons that touch each other (a row without a gap) only grow in height, so one never takes a tap
-from its neighbour, and a button in an `sl:input-group` is not enlarged. `icon-lg` is large enough as it is.
+Every size below `lg` and `icon-lg` is smaller than the 44 by 44 pixels that touch guidelines ask for. On a touch
+screen (`@media (pointer: coarse)`) such a button gets an invisible area around it, so that it is at least 44 by 44
+pixels to tap, without looking any bigger: a tap just outside the button still presses it. Most text buttons are wide
+enough already and only grow in height. With a mouse, the hit area is the button itself.
+
+The area grows evenly on every side, so buttons in a row or a column keep a gap of `gap-2` (`0.5rem`) between them to
+leave each its own; where two areas meet, the later button takes the tap. A button in an `sl:input-group` is not
+enlarged, and one in the last column or row of an `sl:table` grows inwards only, so the table does not scroll.
 
 ### With an icon
 
@@ -3546,6 +3549,9 @@ The check mark and the minus are icons inside a wrapper around the `<input>`, no
 under a strict `img-src` policy. `class` goes to that wrapper; every other attribute to the `<input>`. In Windows'
 high-contrast mode the browser draws its own checkbox, with its own dash when it is indeterminate.
 
+On a touch screen the checkbox is 44 by 44 pixels to tap, without looking any bigger, so one without a label beside it,
+as in a [table](https://shadleaf.dev/1.3.0-SNAPSHOT/components/table.md) row, is easy to hit too.
+
 ### Attributes
 
 Attributes of `<sl:checkbox>`: A checkbox: the browser's own, styled. Every attribute that is not a prop (`th:field`, `name`, `value`, `checked`, `required`) passes through to the `input`, except `class`, which goes to the wrapper that holds the check mark. With `th:field`, Spring numbers the id (`terms1`), so put the checkbox inside its label, in a `sl:field` (which gives it the field's name as id), or give it an explicit `id`; the checkbox is marked `aria-invalid` when its field has errors. A checkbox in the indeterminate state (neither checked nor unchecked: some of a group selected) shows a minus.
@@ -3647,6 +3653,11 @@ A field with errors marks every item `aria-invalid="true"`.
   <sl:label><sl:radio-group-item th:field="*{delivery}" value="express"/>Express</sl:label>
 </sl:radio-group>
 ```
+
+### Touch screens
+
+On a touch screen each radio button is 44 by 44 pixels to tap, without looking any bigger. Its label selects it as
+well.
 
 ### Disabled
 
@@ -3881,6 +3892,9 @@ For several toggles that belong together, one of which (or any of which) can be 
 <sl:toggle size="lg" variant="outline" name="sizeLg">Large</sl:toggle>
 ```
 
+On a touch screen a toggle below `lg` is at least 44 by 44 pixels to tap, without looking any bigger, like a
+[button](https://shadleaf.dev/1.3.0-SNAPSHOT/components/button.md#hit-area-on-a-touch-screen).
+
 ### In a form
 
 `th:field` on a boolean field checks the toggle when the field is `true`, as on a [checkbox](https://shadleaf.dev/1.3.0-SNAPSHOT/components/checkbox.md): Spring
@@ -4058,6 +4072,10 @@ it, and adds a hidden marker input, so a form with no item on clears the collect
   <sl:toggle-group-item value="bottom">Bottom</sl:toggle-group-item>
 </sl:toggle-group>
 ```
+
+On a touch screen an item below `lg` is at least 44 by 44 pixels to tap, without looking any bigger, like a
+[button](https://shadleaf.dev/1.3.0-SNAPSHOT/components/button.md#hit-area-on-a-touch-screen). Joined items (`spacing="0"`) only grow across the group, so a tap on
+the edge of one never presses its neighbour.
 
 ### Spacing
 

@@ -63,6 +63,9 @@ For several toggles that belong together, one of which (or any of which) can be 
 <sl:toggle size="lg" variant="outline" name="sizeLg">Large</sl:toggle>
 ```
 
+On a touch screen a toggle below `lg` is at least 44 by 44 pixels to tap, without looking any bigger, like a
+[button](https://shadleaf.dev/1.3.0-SNAPSHOT/components/button.md#hit-area-on-a-touch-screen).
+
 ## In a form
 
 `th:field` on a boolean field checks the toggle when the field is `true`, as on a [checkbox](https://shadleaf.dev/1.3.0-SNAPSHOT/components/checkbox.md): Spring
