@@ -14860,6 +14860,23 @@ A card takes the width of its container; set it from your layout.
 </sl:card>
 ```
 
+### An action in the header
+
+`<sl:card-action>` puts a button, badge or menu at the end of the header. Beside a title and a description it sits at
+the top; beside a title alone it lines up with the title.
+
+**Example: Action.** An action beside a title alone lines up with the title.
+
+```html
+<sl:card>
+  <sl:card-header>
+    <sl:card-title level="3">Products</sl:card-title>
+    <sl:card-action><sl:button variant="secondary" size="sm">Add product</sl:button></sl:card-action>
+  </sl:card-header>
+  <sl:card-content><p>Two posters and a set of postcards.</p></sl:card-content>
+</sl:card>
+```
+
 ### A title that is a heading
 
 `<sl:card-title>` is plain text unless you give it a `level`. With one, it is announced as a heading of that level, so
