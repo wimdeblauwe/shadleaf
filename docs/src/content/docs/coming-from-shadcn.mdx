@@ -631,6 +631,9 @@ name. With one, it is announced as a single image with that name.
 `<sl:card-title level="3">` is announced as a heading, so screen reader users can jump between cards. Without a
 `level` it is plain text, as in shadcn. The same goes for `<sl:empty-title>`.
 
+In a card header without a description, the action lines up with the title. shadcn's `CardAction` always spans two
+rows, so beside a title alone it opens an empty second row and the title sits above the action's text.
+
 ### Badge
 
 shadcn's ghost badge changes colour on hover even when it is a plain label. A Shadleaf badge only reacts to hover, and
